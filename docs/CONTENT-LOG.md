@@ -249,3 +249,40 @@ MHF4U 277→287, MCR3U 218→226, SCH4U 326→336. Each unit gets one Challenge 
 - c08 (u4): ICE table for N2O4 dissociation quadratic
 - c09 (u5): count cells above 1.00 V
 - c10 (u5): changes during a Zn/Cu voltaic cell
+
+## 2026-11-23 (weekly content refresh)
+MHF4U 297→307, MCR3U 234→242, SCH4U 346→356. One Challenge (`h2:1`) and one Application question per unit. All numeric answers independently recomputed (Python) and checked against the page data.
+
+**MHF4U** (`w261123h01`–`h10`)
+- h01 (u1): sum of squares of cubic's roots
+- h02 (u1): storage box dimensions from volume
+- h03 (u2): sum of roots, rational equation
+- h04 (u2): school trip cost per student
+- h05 (u3): sin x + cos x = 1 extraneous roots
+- h06 (u3): choosing buoy cosine model
+- h07 (u4): quadratic in log base 2
+- h08 (u4): monthly compounding time to $5000
+- h09 (u5): recover g from composition g∘f
+- h10 (u5): bike-share average rate of change
+
+**MCR3U** (`w261123f01`–`f08`)
+- f01 (u1): distance between parabola-line intersections
+- f02 (u1): inverse of Celsius-Fahrenheit conversion
+- f03 (u2): intersection of 4^x and 32(1/2)^x
+- f04 (u2): machine depreciation by systematic trial
+- f05 (u3): t10 from sum formula S_n
+- f06 (u3): total salary with 3% raises
+- f07 (u4): tower height from two elevations
+- f08 (u4): distance between ships using bearings
+
+**SCH4U** (`w261123c01`–`c10`)
+- c01 (u1): identify alkene from bromine addition
+- c02 (u1): final product, excess permanganate oxidation
+- c03 (u2): ionizing hydrogen from n = 2
+- c04 (u2): MgO versus NaCl melting point
+- c05 (u3): percent heat transferred to calorimeter water
+- c06 (u3): NO2 formation rate from stoichiometry
+- c07 (u4): pH partway through acetic acid titration
+- c08 (u4): K for halved equilibrium equation
+- c09 (u5): mass of HNO3 reduced by copper
+- c10 (u5): electrons transferred when aluminum reacts
