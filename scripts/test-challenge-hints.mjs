@@ -36,6 +36,18 @@ test('noticeHtml: shows label and text, through M', () => {
   assert.ok(html.includes('What to notice') && html.includes('TWO RATIOS GIVEN') && html.includes('notice'));
 });
 
+/* ---------- Task 2: audit rules ---------- */
+const { checkChallenge } = await import('./challenge-rules.mjs');
+const good = { id: 'c1', h2: 1, ind: 1, n: 'Two ratios are given.', h: ['topic', 'method', 'first step'] };
+test('rules: direct question with a string hint is fine', () => assert.deepEqual(checkChallenge({ id: 'c2', h2: 1, h: 'one hint' }), []));
+test('rules: a valid rewritten question is fine', () => assert.deepEqual(checkChallenge(good), []));
+test('rules: ind without n is a problem', () => assert.equal(checkChallenge({ ...good, n: undefined }).length, 1));
+test('rules: ind with a string hint is a problem', () => assert.ok(checkChallenge({ ...good, h: 'one hint' }).length >= 1));
+test('rules: ind without h2 is a problem', () => assert.ok(checkChallenge({ ...good, h2: undefined }).length >= 1));
+test('rules: hint array of four is a problem', () => assert.ok(checkChallenge({ ...good, h: ['a', 'b', 'c', 'd'] }).length >= 1));
+test('rules: hint array with an empty string is a problem', () => assert.ok(checkChallenge({ ...good, h: ['a', ''] }).length >= 1));
+test('rules: a blank n is a problem even without ind', () => assert.ok(checkChallenge({ id: 'c3', h2: 1, h: 'x', n: ' ' }).length >= 1));
+
 /* ---------- runner ---------- */
 let passed = 0, failed = 0;
 for (const [name, fn] of queue) {

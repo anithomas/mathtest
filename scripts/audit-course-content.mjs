@@ -3,6 +3,7 @@ import vm from 'node:vm';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { checkChallenge } from './challenge-rules.mjs';
 
 const courses = [
   ['MHF4U/index.html', 'MHF4U', 'var MHF4U', 'MHF4U'],
@@ -131,7 +132,8 @@ for (const [file, name, marker, variable] of courses) {
       else if (question.t === 'num') check(Number.isFinite(question.ans), `${name}: ${question.id} has numeric answer`);
       else if (question.t === 'write') check(question.model && Array.isArray(question.chk), `${name}: ${question.id} has model and rubric`);
       else check(false, `${name}: ${question.id} has supported question type`);
-      if (question.t !== 'write') check(question.h && Array.isArray(question.s) && question.s.length > 0, `${name}: ${question.id} has hint and worked solution`);
+      if (question.t !== 'write') check((Array.isArray(question.h) ? question.h.length > 0 : !!question.h) && Array.isArray(question.s) && question.s.length > 0, `${name}: ${question.id} has hint and worked solution`);
+      for (const problem of checkChallenge(question)) check(false, `${name}: ${question.id} ${problem}`);
     } else {
       const group = question.sec || 'unknown';
       buckets.set(group, (buckets.get(group) || 0) + 1);
