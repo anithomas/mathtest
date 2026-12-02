@@ -83,7 +83,7 @@ function loadCourse(course) {
   return context.__data;
 }
 // Minimum number of indirect (ind:1) Challenge questions per course, raised as the rewrite proceeds so it cannot silently shrink.
-const MIN_INDIRECT = { SCH4U: 22, MHF4U: 0, MCR3U: 0 };
+const MIN_INDIRECT = { SCH4U: 31, MHF4U: 0, MCR3U: 0 };
 for (const [course, min] of Object.entries(MIN_INDIRECT)) {
   test(`${course}: at least ${min} indirect Challenge questions`, () => {
     const q = loadCourse(course).Q.filter(x => x.ind);
