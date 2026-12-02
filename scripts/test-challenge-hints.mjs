@@ -136,6 +136,20 @@ test('mistake log: hides a choice saved before a question was rewritten', () => 
 test('mistake log: shows a choice saved after the rewrite', () => assert.ok(mistakeLog(mc, { n: 1, t: after, c: 1 }).includes('You answered')));
 test('mistake log: an untouched question keeps its old saved choice', () => assert.ok(mistakeLog({ ...mc, ind: undefined }, { n: 1, t: before, c: 1 }).includes('You answered')));
 
+/* Rewrites that became story problems belong in the "Word problems" quiz pool. */
+const STORY = { SCH4U: ['c106', 'c313', 'c509', 'c511'], MHF4U: ['m108', 'm111', 'm207', 'm411', 'm502', 'm508'],
+  MCR3U: ['r101', 'r107', 'r301', 'r303', 'r304', 'r305', 'r310', 'r405'] };
+for (const [course, ids] of Object.entries(STORY)) {
+  test(`${course}: story questions are tagged as word problems`, () => {
+    const untagged = ids.filter(qid => find(course, qid).w !== 1);
+    assert.deepEqual(untagged, []);
+  });
+}
+test('c110: asks for a positive amount, not a signed difference', () => {
+  const q = find('SCH4U', 'c110');
+  assert.ok(q.p.includes('How many kJ/mol less energy') && !/differ/.test(q.p) && q.ans > 0);
+});
+
 /* ---------- runner ---------- */
 let passed = 0, failed = 0;
 for (const [name, fn] of queue) {
