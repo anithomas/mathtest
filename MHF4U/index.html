@@ -8,6 +8,8 @@
 <script src="/clinic.js"></script>
 <script src="/usage.js"></script>
 <script>window.LMUsage = window.LMUsage || { SECTIONS: [], bump: function () {}, merge: function (a, b) { return Object.assign({}, a, b); } };</script>
+<script src="/hints.js"></script>
+<script>window.LMHints = window.LMHints || { list: function (q) { return q && typeof q.h === "string" && q.h ? [q.h] : Array.isArray(q && q.h) ? q.h.filter(function (x) { return typeof x === "string" && x; }) : []; }, canMore: function (q, n) { return (n | 0) < window.LMHints.list(q).length; }, boxHtml: function (q, n, M) { var l = window.LMHints.list(q); return (n | 0) > 0 && l.length ? '<div class="explain hintbox"><b>\u{1F4A1} Hint</b><br><span class="m">' + M(l.slice(0, n).join(" ")) + "</span></div>" : ""; }, noticeHtml: function () { return ""; } };</script>
 <title>MathTest Trail · MHF4U Advanced Functions</title>
 <style>
 :root{
@@ -275,6 +277,7 @@ footer.foot{margin-top:36px;text-align:center;font-size:.75rem;color:var(--ink-s
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;margin-top:6px;cursor:pointer}
 .chk input{margin-top:5px}
 .explain.hintbox{background:var(--teal-tint);border:1px solid #cde2e2}
+.explain.notice{background:var(--coral-tint);border:1px solid var(--line);margin:0 0 8px}
 details.sol summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:.85rem;margin-top:8px}
 .acc.sub{margin:10px 0;border-radius:12px;background:var(--parchment)}
 .acc.sub>button{font-size:.95rem;padding:12px 16px;text-align:left}
@@ -3063,7 +3066,7 @@ function cardDeck(){
   Object.keys(store.missed || {}).forEach(id => {
     const q = QB[id]; if (!q || q.t === "write") return;
     const ans = q.t === "mc" ? q.o[q.a] : q.ans + (q.un ? " " + q.un : "");
-    cards.push({ id: "q:" + id, deck: "missed", u: q.u, kind: "🔁 Missed question", front: q.p, back: "<b>Answer:</b> " + ans + (q.s ? "<br>" + q.s.join("<br>") : "") });
+    cards.push({ id: "q:" + id, deck: "missed", u: q.u, kind: "🔁 Missed question", front: q.p, back: "<b>Answer:</b> " + ans + (q.n ? "<br><b>What to notice:</b> " + q.n : "") + (q.s ? "<br>" + q.s.join("<br>") : "") });
   });
   return cards;
 }
@@ -3311,7 +3314,7 @@ function startSession(kind, questions, label){
   if (!adminMode && /Challenge/.test(label || "")){ LMUsage.bump(store, "challenge"); persist(); if (window.lmTrackEvent) window.lmTrackEvent("challenge_started"); }
   quizState = {
     kind, label,
-    qs: questions.map(q => ({ q, order: q.t === "mc" ? shuffle(q.o.map((_, i) => i)) : null, sel: null, val: "", correct: null, answered: false, hint: false, chk: {} })),
+    qs: questions.map(q => ({ q, order: q.t === "mc" ? shuffle(q.o.map((_, i) => i)) : null, sel: null, val: "", correct: null, answered: false, hint: 0, chk: {} })),
     i: 0, done: false, started: Date.now()
   };
   renderQuestion();
@@ -3353,7 +3356,7 @@ function renderQuestion(){
     else if (it.answered) c += st.kind === "quiz" ? (it.correct ? " ok" : " bad") : " done";
     return `<span class="${c}"></span>`;
   }).join("");
-  const steps = `<ol class="steps">${q.s ? q.s.map(x => `<li class="m">${M(x)}</li>`).join("") : ""}</ol>`;
+  const steps = LMHints.noticeHtml(q, M) + `<ol class="steps">${q.s ? q.s.map(x => `<li class="m">${M(x)}</li>`).join("") : ""}</ol>`;
   views.innerHTML = `
   <div class="qtop">
     <div class="qmeta">
@@ -3363,7 +3366,7 @@ function renderQuestion(){
       <span class="note mono">${st.i + 1} / ${st.qs.length}</span>
     </div>
     <span>
-      ${st.kind === "quiz" && q.h && !answered ? `<button class="toolbtn" id="tool-hint" title="Show a hint">💡</button>` : ""}
+      ${st.kind === "quiz" && LMHints.canMore(q, item.hint | 0) && !answered ? `<button class="toolbtn" id="tool-hint" title="${item.hint ? "Show another hint" : "Show a hint"}">💡</button>` : ""}
       <button class="toolbtn" id="tool-calc" title="Scientific calculator">🧮</button>
       <button class="toolbtn" id="tool-fs" title="Formula reference">📐</button>
       <button class="toolbtn ${store.notes.some(n => n.qid === q.id) ? "hasnote" : ""}" id="tool-note" ${st.kind === "mock" && !answered ? "disabled" : ""} title="${st.kind === "mock" && !answered ? "Notes unlock after you answer" : "Save a note about this question"}">📝</button>
@@ -3373,7 +3376,7 @@ function renderQuestion(){
   <div class="qprog">${dots}</div>
   <div class="card" style="margin-top:14px">
     <div class="qtext m">${M(q.p)}</div>
-    ${item.hint && !answered ? `<div class="explain hintbox"><b>💡 Hint</b><br><span class="m">${M(q.h)}</span></div><div class="spacer"></div>` : ""}
+    ${(item.hint | 0) > 0 && !answered && LMHints.list(q).length ? LMHints.boxHtml(q, item.hint | 0, M) + `<div class="spacer"></div>` : ""}
     ${answerBody(item, showFeedback, st)}
     ${showFeedback ? `<div class="explain ${item.correct ? "good celebrate" : "bad"}"><b>${item.correct ? "Nailed it! ✔" : "Not quite — and that's how we learn."}</b>${item.correct && st.kind === "quiz" ? `<span class="xpfloat">+10 XP</span>` : ""}${steps}</div>${item.correct ? "" : CL.dxHTML(q, q.t === "mc" ? item.order[item.sel] : null) + (q.t === "write" ? "" : CL.recoverHTML(q))}` : ""}
     <div class="qactions">
@@ -3414,7 +3417,7 @@ function renderQuestion(){
     item.chk[c.dataset.chk] = c.checked;
     item.correct = q.chk.every((_, i) => item.chk[i]);
   });
-  const hb = $("#tool-hint"); if (hb) hb.onclick = () => { item.hint = true; renderQuestion(); };
+  const hb = $("#tool-hint"); if (hb) hb.onclick = () => { item.hint = Math.min(LMHints.list(q).length, (item.hint | 0) + 1); renderQuestion(); };
   CL.wire(views);
   $("#btn-next").onclick = () => { if (st.i === st.qs.length - 1) finishSession(); else { st.i++; renderQuestion(); window.scrollTo({ top: 0 }); } };
   const back = $("#btn-back"); if (back) back.onclick = () => { st.i--; renderQuestion(); };
@@ -3483,7 +3486,7 @@ function renderResults(a, st){
     return `<div class="review-item ${it.correct ? "right" : ""}">
       <div class="rq m">${i + 1}. ${M(q.p)}</div>
       <div class="ra">${it.correct ? "✔ You answered correctly: <span class='m'>" + yours + "</span>" : "✘ Your answer: <span class='m'>" + yours + "</span> · Correct: <b class='m'>" + right + "</b>"}</div>
-      ${q.t === "write" ? `<div class="note m" style="margin-top:6px">${M(q.model)}</div>` : `<details class="sol" ${it.correct ? "" : "open"}><summary>Worked solution</summary><ol class="steps">${q.s.map(x => `<li class="m">${M(x)}</li>`).join("")}</ol></details>`}
+      ${q.t === "write" ? `<div class="note m" style="margin-top:6px">${M(q.model)}</div>` : `<details class="sol" ${it.correct ? "" : "open"}><summary>Worked solution</summary>${LMHints.noticeHtml(q, M)}<ol class="steps">${q.s.map(x => `<li class="m">${M(x)}</li>`).join("")}</ol></details>`}
     </div>`;
   }).join("");
   views.innerHTML = `

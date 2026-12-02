@@ -48,6 +48,30 @@ test('rules: hint array of four is a problem', () => assert.ok(checkChallenge({ 
 test('rules: hint array with an empty string is a problem', () => assert.ok(checkChallenge({ ...good, h: ['a', ''] }).length >= 1));
 test('rules: a blank n is a problem even without ind', () => assert.ok(checkChallenge({ id: 'c3', h2: 1, h: 'x', n: ' ' }).length >= 1));
 
+/* ---------- Task 3: pages use the helper ---------- */
+for (const course of ['SCH4U', 'MHF4U', 'MCR3U']) {
+  const src = fs.readFileSync(new URL(`../${course}/index.html`, import.meta.url), 'utf8');
+  test(`${course}: loads /hints.js and has an inline fallback`, () => {
+    assert.ok(src.includes('<script src="/hints.js"></script>'));
+    assert.ok(src.includes('window.LMHints = window.LMHints ||'));
+  });
+  test(`${course}: hint state is a count and the click adds one hint`, () => {
+    assert.ok(src.includes('hint: 0, chk: {}'));
+    assert.ok(!src.includes('item.hint = true'));
+    assert.ok(src.includes('item.hint = Math.min(LMHints.list(q).length, (item.hint | 0) + 1)'));
+  });
+  test(`${course}: button and box use the helper`, () => {
+    assert.ok(src.includes('LMHints.canMore(q, item.hint | 0)'));
+    assert.ok(src.includes('LMHints.boxHtml(q, item.hint | 0, M)'));
+  });
+  test(`${course}: What to notice shows in practice, review and missed card`, () => {
+    assert.ok(src.includes('const steps = LMHints.noticeHtml(q, M) +'));
+    assert.ok(src.includes('<summary>Worked solution</summary>${LMHints.noticeHtml(q, M)}'));
+    assert.ok(src.includes('"<br><b>What to notice:</b> " + q.n'));
+  });
+  test(`${course}: notice box has a style`, () => assert.ok(src.includes('.explain.notice{')));
+}
+
 /* ---------- runner ---------- */
 let passed = 0, failed = 0;
 for (const [name, fn] of queue) {
