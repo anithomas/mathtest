@@ -72,6 +72,26 @@ for (const course of ['SCH4U', 'MHF4U', 'MCR3U']) {
   test(`${course}: notice box has a style`, () => assert.ok(src.includes('.explain.notice{')));
 }
 
+/* ---------- Tasks 5+: rewritten questions ---------- */
+import vm from 'node:vm';
+function loadCourse(course) {
+  const html = fs.readFileSync(new URL(`../${course}/index.html`, import.meta.url), 'utf8');
+  const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(b => b.includes(`var ${course}`));
+  const context = { module: { exports: {} }, console, globalThis: null };
+  context.globalThis = context;
+  vm.runInNewContext(`${source}\nglobalThis.__data = ${course};`, context, { timeout: 5000 });
+  return context.__data;
+}
+// Minimum number of indirect (ind:1) Challenge questions per course, raised as the rewrite proceeds so it cannot silently shrink.
+const MIN_INDIRECT = { SCH4U: 9, MHF4U: 0, MCR3U: 0 };
+for (const [course, min] of Object.entries(MIN_INDIRECT)) {
+  test(`${course}: at least ${min} indirect Challenge questions`, () => {
+    const q = loadCourse(course).Q.filter(x => x.ind);
+    assert.ok(q.length >= min, `found ${q.length}`);
+    for (const x of q) assert.equal(x.h2, 1, `${x.id} is ind but not h2:1`);
+  });
+}
+
 /* ---------- runner ---------- */
 let passed = 0, failed = 0;
 for (const [name, fn] of queue) {
