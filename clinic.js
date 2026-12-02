@@ -18,6 +18,8 @@
 (function (global) {
   "use strict";
   const DAY = 864e5, BOX = [1, 3, 7, 21], HALF = 7 * DAY, LOG_CAP = 120, H_CAP = 6;
+  // Indirect questions (q.ind) were rewritten in place on this date, so choices saved earlier belong to the old wording.
+  const REWRITTEN_AT = Date.parse("2026-12-02T12:00:00Z");
   const CSS = `
 .mx-block,.mx-card{border:1px solid var(--line,#e2ddd0);border-radius:12px;background:var(--card,#fff);margin:8px 0}
 .mx-block>summary,.mx-card>summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--teal-deep,#14574f);list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -186,8 +188,8 @@
       const ids = unresolved().sort((a, b) => s.mlog[b].t - s.mlog[a].t).slice(0, 8).filter(id => map[id]);
       if (!ids.length) return `<details class="mx-block" data-mxlog="1"><summary>📒 My mistake log (0)</summary><p class="note" style="padding:0 14px">Questions you miss are saved here until you get them right.</p></details>`;
       return `<details class="mx-block" data-mxlog="1" ${openSet.has("log") ? "open" : ""}><summary>📒 My mistake log (${unresolved().length})</summary><div class="mx-log" style="padding:0 10px 10px">${ids.map(id => {
-        const v = view(map[id]), e = s.mlog[id];
-        const mine = v.options && typeof e.c === "number" ? v.options[e.c] : (e.c != null && v.type === "num" ? e.c : null);
+        const v = view(map[id]), e = s.mlog[id], stale = map[id].ind && !(e.t >= REWRITTEN_AT);
+        const mine = stale ? null : v.options && typeof e.c === "number" ? v.options[e.c] : (e.c != null && v.type === "num" ? e.c : null);
         const right = v.options ? v.options[v.correct] : v.answerText;
         return `<div class="li"><div class="q m">${fmt(v.prompt)}</div>
           ${mine != null ? `<div class="a">You answered: <b class="m">${fmt(String(mine))}</b></div>` : ""}

@@ -89,7 +89,7 @@ Many Challenge (`h2:1`) questions are written indirectly: the student has to rec
 - `n` is the "What to notice" line shown after answering: the clue that points to the method and the trap to avoid.
 - `h` is an array of staged hints (topic, method, first step), revealed one at a time. A plain string still works for direct questions.
 
-Rewrite rules: wording stays precise with one correct answer (never vague or trick-worded); techniques include not naming the method, describing a graph or experiment, running the calculation backwards, context where the function or reaction must be identified, and restricted domains or extraneous roots. Question ids never change; every changed answer is re-derived independently. `scripts/challenge-rules.mjs` (run by the content audit) enforces the fields, and `scripts/test-challenge-hints.mjs` keeps a minimum indirect count per course. Design: `docs/superpowers/specs/2026-12-01-indirect-challenge-design.md`.
+Rewrite rules: wording stays precise with one correct answer (never vague or trick-worded); techniques include not naming the method, describing a graph or experiment, running the calculation backwards, context where the function or reaction must be identified, and restricted domains or extraneous roots. Question ids never change; every changed answer is re-derived independently. If questions are rewritten in place again, update `REWRITTEN_AT` in `clinic.js` so the mistake log does not show choices saved against the old wording. `scripts/challenge-rules.mjs` (run by the content audit) enforces the fields, and `scripts/test-challenge-hints.mjs` keeps a minimum indirect count per course. Design: `docs/superpowers/specs/2026-12-01-indirect-challenge-design.md`.
 
 ### Course stress-check and rollback
 

@@ -92,6 +92,50 @@ for (const [course, min] of Object.entries(MIN_INDIRECT)) {
   });
 }
 
+/* ---------- Final review findings ---------- */
+const find = (course, qid) => loadCourse(course).Q.find(x => x.id === qid);
+const tolOf = q => q.tol || Math.max(0.005, Math.abs(q.ans) * 0.001); // same rule as the pages
+for (const course of ['SCH4U', 'MHF4U', 'MCR3U']) {
+  test(`${course}: the scientific-notation example in a prompt is not accepted as the answer`, () => {
+    for (const q of loadCourse(course).Q.filter(x => x.t === 'num')) {
+      const m = q.p.match(/ as ([\d.]+)\*10\^-(\d+)/);
+      if (m) assert.ok(Math.abs(Number(m[1]) * 10 ** -Number(m[2]) - q.ans) > tolOf(q), `${q.id}: example ${m[0]} would be marked correct`);
+    }
+  });
+}
+test('r207: the final figure in the worked solution is accepted', () => {
+  const q = find('MCR3U', 'r207');
+  const shown = Number(q.s.at(-1).match(/\$([\d.]+\d)/)[1]);
+  assert.ok(Math.abs(shown - q.ans) <= tolOf(q), `solution shows ${shown}, answer is ${q.ans}`);
+});
+test('MCR3U: no rewritten question asks for logarithms (not in the course)', () => {
+  for (const q of loadCourse('MCR3U').Q.filter(x => x.ind)) {
+    const text = [q.p, q.n, ...q.h, ...(q.s || [])].join(' ');
+    assert.ok(!/\blog(arithms?|\s*[\d{])/i.test(text), `${q.id} uses logarithms`);
+  }
+});
+test('r304: forgetting the minus one is not accepted', () => {
+  const q = find('MCR3U', 'r304');
+  assert.ok(Math.abs(3072 - q.ans) > tolOf(q));
+});
+
+/* Mistake log: an answer saved against the old wording of a rewritten question must not be shown. */
+function mistakeLog(question, entry) {
+  const win = {};
+  vm.runInNewContext(fs.readFileSync(new URL('../clinic.js', import.meta.url), 'utf8'), { window: win, document: { getElementById: () => ({}) } });
+  const store = { mlog: { [question.id]: entry } };
+  const view = q => ({ id: q.id, unit: 'u1', prompt: q.p, options: q.o, correct: q.a, explain: [], type: q.t, answerText: q.o ? undefined : String(q.ans) });
+  return win.LMClinic.create({ cards: [], store: () => store, persist() {}, questions: () => [question], view }).sectionHTML();
+}
+const mc = { id: 'q1', t: 'mc', p: 'Which?', o: ['alpha', 'beta'], a: 0, ind: 1 };
+const before = Date.parse('2026-11-30T00:00:00Z'), after = Date.parse('2026-12-10T00:00:00Z');
+test('mistake log: hides a choice saved before a question was rewritten', () => {
+  const html = mistakeLog(mc, { n: 1, t: before, c: 1 });
+  assert.ok(!html.includes('You answered') && html.includes('Correct:'));
+});
+test('mistake log: shows a choice saved after the rewrite', () => assert.ok(mistakeLog(mc, { n: 1, t: after, c: 1 }).includes('You answered')));
+test('mistake log: an untouched question keeps its old saved choice', () => assert.ok(mistakeLog({ ...mc, ind: undefined }, { n: 1, t: before, c: 1 }).includes('You answered')));
+
 /* ---------- runner ---------- */
 let passed = 0, failed = 0;
 for (const [name, fn] of queue) {
