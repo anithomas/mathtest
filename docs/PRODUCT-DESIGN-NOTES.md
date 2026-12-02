@@ -81,6 +81,16 @@ Current course-specific observations and opportunities:
 - **LMCA (Lakehead Math Competency):** A separate course from MPT, added for Lakehead University's own internal Mathematics Competency Assessment (Primary/Junior division, EDUC 0450) — distinct from EQAO's province-wide MPT that `/MPT/` already covers correctly. Scoped to Grade 6/7-level content across the five strands named in Lakehead's own prep materials: Number Sense & Numeration, Measurement, Patterning & Algebra, Data Management & Probability, and Commercial & Financial Math (no pedagogy component, since that isn't part of what this assessment tests). Built on the same shared engine as MPT/MHF4U. The real assessment's format is confirmed from Lakehead's own "Making Sense of the MCA" materials: 15 open-response questions worth 3 marks each (45 total), a 2-hour limit, no calculator or formula sheet (manipulatives are provided), and a 75% pass line, with students encouraged to show at least two solution strategies per question. The course's own question bank stays original and multiple-choice for quick self-checking — it does not reproduce any official Lakehead question — and the UI states clearly, wherever the format is discussed, that this is an independent study aid, not affiliated with or endorsed by Lakehead University. The practice-set lengths (15 full / 10 mini) and the Study Hub/Cheatsheet copy were updated to this confirmed format; the on-screen calculator and formula-sheet overlay are labelled as practice-only conveniences since the real exam permits neither.
   Its original practice bank now has 104 questions (counted from the code, including 24 that rehearse the Mistake Clinic cards), with an interactive fraction bar and written-response strategies; these self-check questions remain clearly distinguished from the real assessment's open-response format.
 
+### Indirect Challenge questions (SCH4U, MHF4U, MCR3U)
+
+Many Challenge (`h2:1`) questions are written indirectly: the student has to recognise which idea applies and set up the problem. Fields:
+
+- `ind:1` marks an indirect question (Challenge only).
+- `n` is the "What to notice" line shown after answering: the clue that points to the method and the trap to avoid.
+- `h` is an array of staged hints (topic, method, first step), revealed one at a time. A plain string still works for direct questions.
+
+Rewrite rules: wording stays precise with one correct answer (never vague or trick-worded); techniques include not naming the method, describing a graph or experiment, running the calculation backwards, context where the function or reaction must be identified, and restricted domains or extraneous roots. Question ids never change; every changed answer is re-derived independently. `scripts/challenge-rules.mjs` (run by the content audit) enforces the fields, and `scripts/test-challenge-hints.mjs` keeps a minimum indirect count per course. Design: `docs/superpowers/specs/2026-12-01-indirect-challenge-design.md`.
+
 ### Course stress-check and rollback
 
 - Added `scripts/audit-course-content.mjs` to check all four embedded banks for unique IDs, valid answer schemas, distinct multiple-choice options, valid course strands, solution feedback, and inline JavaScript syntax; it also exercises the new fraction and equilibrium sliders.

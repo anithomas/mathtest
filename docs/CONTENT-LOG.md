@@ -1,5 +1,8 @@
 # Weekly content log
 
+## 2026-12-02 (indirect Challenge rewrites)
+Existing Challenge questions rewritten in place (same ids) to be indirect, with "What to notice" and staged hints: SCH4U 39/89, MHF4U 39/85, MCR3U 28/68. Changed numeric answers re-derived by script. Question counts unchanged. The weekly agent now writes its new Challenge questions the same way.
+
 ## 2026-11-16 (weekly content refresh)
 MHF4U 287→297, MCR3U 226→234, SCH4U 336→346. One Challenge (`h2:1`) and one Knowledge question per unit. All numeric answers independently recomputed (sympy/Python) and checked against the page data.
 
