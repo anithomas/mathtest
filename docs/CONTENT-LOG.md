@@ -1,5 +1,42 @@
 # Weekly content log
 
+## 2026-12-07 (weekly content refresh)
+MHF4U 307→317, MCR3U 242→250, SCH4U 356→366. One indirect Challenge (`h2:1`, `ind:1`) and one Thinking question per unit. All numeric answers independently recomputed in Python and checked against the page data.
+
+**MHF4U** (`w261207h01`–`h10`)
+- h01 (u1): integers where polynomial is non-positive
+- h02 (u1): cubic from zero orders, find f(0)
+- h03 (u2): rational inequality integers, excluded restriction
+- h04 (u2): intercept plus asymptote after cancelling hole
+- h05 (u3): sinusoid from maximum and minimum, find f(0)
+- h06 (u3): cos θ from csc θ in quadrant III
+- h07 (u4): intersection of exponentials, different bases
+- h08 (u4): half-life from 60% remaining
+- h09 (u5): combined transformation of a given point
+- h10 (u5): intercepts after horizontal compression and shift
+
+**MCR3U** (`w261207f01`–`f08`)
+- f01 (u1): parabola coefficient from maximum value
+- f02 (u1): transformed point on y = 2f(x−3)+1
+- f03 (u2): exponential function from two values
+- f04 (u2): bacteria tripling every four hours
+- f05 (u3): geometric three numbers, given sum, product
+- f06 (u3): present value, semi-annual compounding
+- f07 (u4): side length from area and acute angle
+- f08 (u4): sine law on triangular plot
+
+**SCH4U** (`w261207c01`–`c10`)
+- c01 (u1): ethanol needed for target ester yield
+- c02 (u1): hydrogen needed for diene saturation
+- c03 (u2): lowest vapour pressure among similar-mass liquids
+- c04 (u2): unpaired electrons in Fe3+
+- c05 (u3): final temperature, cold pack dissolving
+- c06 (u3): average formation rate from stoichiometry
+- c07 (u4): pH at ammonia–HCl equivalence point
+- c08 (u4): Kb from pH of weak base
+- c09 (u5): identify anode metal from cell potential
+- c10 (u5): H+ coefficient balancing permanganate-oxalate
+
 ## 2026-12-02 (indirect Challenge rewrites)
 Existing Challenge questions rewritten in place (same ids) to be indirect, with "What to notice" and staged hints: SCH4U 39/89, MHF4U 39/85, MCR3U 28/68. Changed numeric answers re-derived by script. Question counts unchanged. The weekly agent now writes its new Challenge questions the same way.
 
