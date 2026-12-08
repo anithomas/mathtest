@@ -29,7 +29,7 @@ Turn the site into a multi-course study product that makes learning engaging, he
 - Added a course-specific join screen and auth decision path to both `MPT/index.html` and `MHF4U/index.html`.
 - The `PUBLIC_ENROLLMENT_ENABLED` flag is deliberately `false` in both apps. The existing invite-only sign-in/access flow remains in effect until the candidate Firestore rules are reviewed, emulator-tested, and deployed together with the app. The join button cannot safely work against the currently deployed rules.
 - Added per-course progress paths: new MPT progress moves to `mpt/{uid}` and MHF4U progress uses `mhf4u/{uid}`. MPT can read its legacy fields from `users/{uid}` and migrate them on the first public-mode sign-in. The candidate rules retain legacy allowlist access during transition.
-- The candidate rules keep `aniphilip@hotmail.com` and `aniphilip@gmail.com` as the super-admin accounts. The previous `2kevinthomas@gmail.com` entry has been removed from the candidate rules.
+- Super-admin accounts are no longer named in the rules. They are documents in the `superAdmins/{email}` collection, which only the owner can manage from the Firebase console.
 - No payment or package checkout is implemented. A future package should grant several course entitlements rather than merge courses into one inseparable record.
 
 ### First public pilot: free self-enrollment

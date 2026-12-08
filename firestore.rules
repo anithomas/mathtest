@@ -6,12 +6,12 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email != null;
     }
 
+    // Super-admins are listed as documents in `superAdmins/{lowercase email}`, created by the
+    // owner in the Firebase console. No client can read or write that collection (see the
+    // match block below), so an in-app admin can never promote someone to super-admin.
     function isSuperAdmin() {
       return isSignedIn()
-        && request.auth.token.email.lower() in [
-          'aniphilip@hotmail.com',
-          'aniphilip@gmail.com'
-        ];
+        && exists(/databases/$(database)/documents/superAdmins/$(request.auth.token.email.lower()));
     }
 
     function isLegacyAllowed() {
@@ -142,6 +142,11 @@ service cloud.firestore {
 
     match /allowedUsers/{email} {
       allow read, write: if isAdmin();
+    }
+
+    match /superAdmins/{email} {
+      // Managed only in the Firebase console (or Admin SDK); never from the app.
+      allow read, write: if false;
     }
 
     match /{document=**} {
