@@ -5,3 +5,4 @@ firebase-debug.log
 firebase-debug.*.log
 firestore-debug.log
 remotion/out/
+films/chalk/out/

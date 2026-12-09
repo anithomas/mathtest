@@ -1,0 +1,16 @@
+MathTest Trail lesson films (chalkboard style)
+
+ENGINE
+- js/chalk.js, hand.js, hz.js, r2d.js, stage.js, post.js, props.js, lab.js, app.js: from the Chalkboard style of
+  Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar, commit 439b98a), code under the MIT License
+  (LICENSE-engine-MIT.txt). app.js and props.js are adapted (no painted grids or wet streak; film chosen by ?film=;
+  no glow at the chalk front). js/kit.js and films/*.js are ours.
+- Rendering uses the library's core/render tools (MIT), not vendored here: see README.md.
+
+FONTS (SIL Open Font License 1.1, fonts/OFL-EMS.txt)
+- EMS Delight (teacher's hand) and EMS Casual Hand (pupil's hand), single-stroke SVG fonts: derivatives of Delius
+  (Natalia Raices) and Covered By Your Grace (Kimberly Geswein); SVG conversion by Sheldon B. Michaels and
+  Windell H. Oskay, gitlab.com/oskay/svg-fonts.
+
+IMAGES, SOUND, VOICE
+- None. Board, wall, chalk and writing are drawn in code. The films are silent.
