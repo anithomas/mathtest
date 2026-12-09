@@ -57,7 +57,7 @@ explainer. Every course app's footer links directly to every other live course, 
 
 ## Stack
 
-Static HTML with no build step · GitHub Pages · Firebase Auth + Firestore · GoDaddy DNS.
+Static HTML with no build step · GitHub Pages · Firebase Auth + Firestore · Cloudflare DNS (DNS-only, not proxied).
 
 The site uses system fonts, LogicManse branding and a teal / coral / sage / gold palette on warm parchment. MHF4U links to the optional Desmos graphing calculator; opening it contacts Desmos directly.
 
@@ -83,8 +83,15 @@ Public-enrollment architecture and rollout notes are in [docs/PRODUCT-DESIGN-NOT
 
 `firebase.json` points the Firebase CLI at the checked-in `firestore.rules`, and `.firebaserc` selects the
 `mathtest-logicmanse` project. After installing Firebase CLI and signing in with an authorized Firebase account,
-review the rules and deploy them with `firebase deploy --only firestore:rules`. Do not commit Firebase tokens,
-service-account keys, or other credentials.
+review the rules and deploy them with `firebase deploy --only firestore:rules`.
+
+**Super-admins** are not listed in the rules or anywhere in this repo. Each one is a document in the
+`superAdmins` collection whose ID is the account's lowercase Google email, created in the Firebase console
+(Firestore → Start collection → `superAdmins`; any single field such as `role: "owner"` is fine). The rules block all app access to that collection, so only the
+owner can change it. Create these documents **before** deploying rules that use them, or the founder accounts
+will lose admin access until they are added.
+
+Do not commit Firebase tokens, service-account keys, or other credentials.
 
 ## Question bank
 
