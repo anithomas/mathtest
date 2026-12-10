@@ -7,7 +7,7 @@ A private study platform with a course catalogue at **https://mathtest.logicmans
 **MPT prep:** https://mathtest.logicmanse.ca/MPT/.
 
 **Grade 12 Advanced Functions (MHF4U):** https://mathtest.logicmanse.ca/MHF4U/. It has the same
-engine, sign-in and allowlist, with 38 lessons, worked examples, 317 practice questions (including a 90-question Challenge tier), interactive graphing
+engine, sign-in and allowlist, with 43 lessons, worked examples, 317 practice questions (including a 90-question Challenge tier), interactive graphing
 tools, step-checked guided problems, spaced-review flashcards, unit concept maps and an 8-week plan. See [MHF4U-SETUP.md](MHF4U-SETUP.md).
 
 **Lakehead Math Competency (LMCA):** https://mathtest.logicmanse.ca/LMCA/. An independent study aid for
@@ -22,7 +22,7 @@ official question or a claimed simulation of the written format. Five short chal
 working backwards, the mean and outliers, markup vs margin) take on common mistakes; source in [films/chalk/](films/chalk/README.md).
 
 **Grade 12 University Chemistry (SCH4U):** https://mathtest.logicmanse.ca/SCH4U/. Same engine, sign-in and
-allowlist, with 41 lessons, 22 worked examples, 366 practice questions, interactive chemistry calculators,
+allowlist, with 47 lessons, 22 worked examples, 366 practice questions, interactive chemistry calculators,
 interactive models (energy diagrams, titration curves, galvanic cells, VSEPR shapes, unit concept maps),
 step-checked guided problems, spaced-review flashcards, a score-trend chart, an 8-week plan and seven short lesson animations
 (six rendered with Remotion, source in [remotion/](remotion/README.md); one chalkboard film, source in [films/chalk/](films/chalk/README.md)). See [SCH4U-SETUP.md](SCH4U-SETUP.md).
