@@ -336,6 +336,11 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
 .fraction-fill{height:100%;width:0;background:var(--teal);opacity:.78;transition:width .18s ease}
 #mpt-frac-num,#mpt-frac-den{display:block;width:100%;accent-color:var(--teal);margin:6px 0 12px}
 @media(prefers-reduced-motion:reduce){.fraction-fill{transition:none}}
+.lm-vid{margin:12px 0}
+.lm-vid video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#0b1f3a}
+.lm-vid figcaption{font-size:.88rem;color:var(--ink-soft);margin-top:6px}
+.lm-vid-desc{font-size:.9rem;margin-top:4px}
+.lm-vid-desc summary{cursor:pointer;color:var(--teal-deep);font-weight:600}
 </style>
 <link rel="stylesheet" href="/brand.css">
 </head>
@@ -2443,6 +2448,13 @@ function renderProgress(){
 }
 
 /* ================= study hub ================= */
+/* Short self-hosted chalkboard animation (silent, never autoplays) with a poster and a text description. Source: /films/chalk. */
+function lessonVid(f, alt, desc){
+  const src = "/MPT/media/" + f;
+  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${alt}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>🎬 Watch:</b> ${alt}</figcaption>
+    <details class="lm-vid-desc"><summary>Text description of the animation</summary><p>${desc}</p></details></figure>`;
+}
 const STUDY = [
 { title: "🗓 The 8-Week Trail Plan (paced your way)", body: `
   <p style="font-size:.9rem">Eight gentle weeks to the summit. The golden rules: <b>sessions of 15–25 minutes</b>, <b>skip days freely</b> (the trail waits), and <b>never cram</b>. Pick your start date below and the Home page will always show which week you're in.</p>
@@ -2454,6 +2466,7 @@ const STUDY = [
   <li>Add/subtract: common denominator first. <span class="formula">5/8 + 1/4 = 5/8 + 2/8 = 7/8</span></li>
   <li>Multiply: straight across, then simplify. Divide: multiply by the reciprocal.</li>
   <li>Compare by converting to decimals or common denominators.</li></ul>
+  ${lessonVid("multiply", "Animation: does multiplying always make a number bigger?", "A chalkboard. The column 6 × 3 = 18, 6 × 2 = 12, 6 × 1 = 6 is written, and a pupil adds underneath: “× always makes it bigger!” The claim is wiped away and the column continues in the same place: 6 × ½ = 3, smaller. On the second board a number line from 0 to 12 shows three hops from 0: 6 × 2 lands on 12, 6 × 1 on 6, and 6 × ½ (in orange) only reaches 3. The rule is written underneath: multiplying by a number less than 1 makes it smaller.")}
   <h4>Percents</h4><ul><li>Find 10% first, then build: 15% of 80 → 8 + 4 = 12.</li>
   <li>Percent change = <span class="formula">change ÷ original × 100</span></li></ul>
   <h4>Integers</h4><ul><li>Same signs multiply/divide to positive; different signs to negative.</li>

@@ -18,13 +18,14 @@ same engine. Not affiliated with or endorsed by Lakehead University. The real as
 Lakehead's own "Making Sense of the MCA" materials) to be 15 open-response questions worth 3 marks each
 (45 marks total), 2 hours, no calculator or formula sheet, with manipulatives provided and a 75% pass line —
 this app's practice sets are original multiple-choice questions for quick self-checking, not a copy of any
-official question or a claimed simulation of the written format.
+official question or a claimed simulation of the written format. Five short chalkboard films in the Study Hub (fractions, percents,
+working backwards, the mean and outliers, markup vs margin) take on common mistakes; source in [films/chalk/](films/chalk/README.md).
 
 **Grade 12 University Chemistry (SCH4U):** https://mathtest.logicmanse.ca/SCH4U/. Same engine, sign-in and
 allowlist, with 41 lessons, 22 worked examples, 366 practice questions, interactive chemistry calculators,
 interactive models (energy diagrams, titration curves, galvanic cells, VSEPR shapes, unit concept maps),
-step-checked guided problems, spaced-review flashcards, a score-trend chart, an 8-week plan and six short lesson animations
-(rendered with Remotion; source in [remotion/](remotion/README.md)). See [SCH4U-SETUP.md](SCH4U-SETUP.md).
+step-checked guided problems, spaced-review flashcards, a score-trend chart, an 8-week plan and seven short lesson animations
+(six rendered with Remotion, source in [remotion/](remotion/README.md); one chalkboard film, source in [films/chalk/](films/chalk/README.md)). See [SCH4U-SETUP.md](SCH4U-SETUP.md).
 
 **Grade 11 Functions (MCR3U):** https://mathtest.logicmanse.ca/MCR3U/. Same engine, sign-in and allowlist, with
 32 lessons, 12 worked examples, 250 practice questions (including a 72-question Challenge tier), an interactive

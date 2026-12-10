@@ -337,6 +337,11 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
 .fraction-fill{height:100%;width:0;background:var(--teal);opacity:.78;transition:width .18s ease}
 #lmca-frac-num,#lmca-frac-den{display:block;width:100%;accent-color:var(--teal);margin:6px 0 12px}
 @media(prefers-reduced-motion:reduce){.fraction-fill{transition:none}}
+.lm-vid{margin:12px 0}
+.lm-vid video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#0b1f3a}
+.lm-vid figcaption{font-size:.88rem;color:var(--ink-soft);margin-top:6px}
+.lm-vid-desc{font-size:.9rem;margin-top:4px}
+.lm-vid-desc summary{cursor:pointer;color:var(--teal-deep);font-weight:600}
 </style>
 <link rel="stylesheet" href="/brand.css">
 </head>
@@ -2171,6 +2176,13 @@ function renderProgress(){
 }
 
 /* ================= study hub ================= */
+/* Short self-hosted chalkboard animation (silent, never autoplays) with a poster and a text description. Source: /films/chalk. */
+function lessonVid(f, alt, desc){
+  const src = "/LMCA/media/" + f;
+  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${alt}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>🎬 Watch:</b> ${alt}</figcaption>
+    <details class="lm-vid-desc"><summary>Text description of the animation</summary><p>${desc}</p></details></figure>`;
+}
 const STUDY = [
 { title: `🗓 The ${PLAN_WEEKS.length}-Week Trail Plan (paced your way)`, body: `
   <p style="font-size:.9rem">${PLAN_WEEKS.length} gentle weeks of steady practice. The golden rules: <b>sessions of 15–25 minutes</b>, <b>skip days freely</b> (the trail waits), and <b>never cram</b>. Pick your start date below and the Home page will always show which week you're in.</p>
@@ -2182,11 +2194,13 @@ const STUDY = [
   <li>Add/subtract: common denominator first. <span class="formula">5/8 + 1/4 = 5/8 + 2/8 = 7/8</span></li>
   <li>Multiply: straight across, then simplify. Divide: multiply by the reciprocal.</li>
   <li>Compare by converting to decimals, percents, or common denominators — this is a core "connections" skill Lakehead names directly.</li></ul>
+  ${lessonVid("fractions", "Animation: which is bigger, 1/3 or 1/4?", "A chalkboard asks: 1/3 or 1/4? A pupil writes “1/4, 4 is bigger!” The answer is wiped and replaced: 1/3 is bigger, because more parts means smaller parts. On the second board two equal bars are drawn, one cut into 3 equal parts and one into 4, with one part of each shaded. A line dropped from the end of the third shows it reaches past the quarter: with the same whole, 1/3 > 1/4.")}
   <h4>Ratios &amp; unit rates</h4><ul>
   <li>Scale both parts of a ratio equally: <span class="formula">3:4 = 6:8 = 9:12</span></li>
   <li>Unit rates make comparisons easy — price per 100 g, distance per hour. A <b>ratio table</b> (two rows, scaled together) is often the fastest way to show your thinking for these.</li></ul>
   <h4>Percents</h4><ul><li>Find 10% first, then build: 15% of 80 → 8 + 4 = 12.</li>
   <li>Percent change = <span class="formula">change ÷ original × 100</span> — and know the difference between percent increase and percent decrease.</li></ul>
+  ${lessonVid("percent", "Animation: up 50%, then down 50%: back to the start?", "A chalkboard shows $100, then + 50% gives $150, then − 50% gives… A pupil writes “$100! back to the start”. That is wiped, and the answer $75 is written. The second board explains why: 50% of $100 is $50, but 50% of $150 is $75, because the second percent is taken of a new, bigger amount.")}
   <h4>Mental, non-calculator arithmetic</h4><ul><li>Integers: same signs multiply/divide to positive; different signs to negative.</li>
   <li>BEDMAS: Brackets, Exponents, Divide/Multiply, Add/Subtract — practice these by hand, since the real assessment doesn't allow a calculator.</li></ul>
   <div class="linkrow"><a href="https://www.youtube.com/user/mathantics" target="_blank" rel="noopener">▶ Math Antics</a><a href="https://www.khanacademy.org/math/arithmetic" target="_blank" rel="noopener">Khan Academy</a></div>`},
@@ -2206,6 +2220,7 @@ const STUDY = [
   <h4>Working backwards</h4><ul>
   <li>Many MCA-style word problems describe a chain of steps ("doubled, then added 5, giving 23") and ask for the start. Reverse each step in the opposite order: undo the last operation first.</li>
   <li><span class="formula">Result → undo "+5" → undo "×2" → start</span></li></ul>
+  ${lessonVid("backwards", "Animation: working backwards from the answer", "A chalkboard shows a chain: a starting number, times 2, plus 5, gives 23. A pupil tries 23 ÷ 2 − 5. That is wiped and replaced with: undo the last step first, so subtract 5, then divide by 2. The second board works it: 23 − 5 = 18, 18 ÷ 2 = 9, so the start is 9. Check: 9 × 2 + 5 = 23.")}
   <h4>Pattern rules</h4><ul><li>Find the constant difference between terms; write the rule using the term number n, e.g. <span class="formula">term = 3n + 1</span>.</li>
   <li>From a table of x/y values: the constant difference in y, divided by the step in x, gives the rule's multiplier.</li></ul>
   <div class="linkrow"><a href="https://www.khanacademy.org/math/algebra-basics" target="_blank" rel="noopener">Khan: Algebra Basics</a></div>`},
@@ -2214,6 +2229,7 @@ const STUDY = [
   <li>Mean = sum ÷ count · Median = middle of ordered list · Mode = most frequent · Range = max − min.</li>
   <li>Missing-value problems: if you know the mean and all-but-one value, multiply the mean by the count to get the total, then subtract the known values.</li>
   <li>Outliers drag the <b>mean</b>; the median resists them.</li></ul>
+  ${lessonVid("mean", "Animation: how one outlier drags the mean", "A chalkboard lists the data 4, 5, 5, 6, 30, with 30 in orange. A pupil guesses the mean is about 5. That is wiped and worked out: the total is 50, so the mean is 50 ÷ 5 = 10, while the median is 5. The second board draws a dot plot from 0 to 30: four dots sit near 5 and one orange dot sits at 30. The median is marked at 5 and the mean at 10: an outlier drags the mean, while the median stays put.")}
   <h4>Theoretical probability</h4><ul>
   <li><span class="formula">P = favourable outcomes ÷ total outcomes</span>, always between 0 and 1 — this applies just as well to 3D solids (cubes, spheres, pyramid-shaped dice) as it does to coins and cards.</li>
   <li>Complement: P(not A) = 1 − P(A). Theoretical probability doesn't change based on trial results — experimental probability (observed ÷ trials) is a different idea.</li></ul>
@@ -2225,6 +2241,7 @@ const STUDY = [
   <li><b>Markup</b> is the profit expressed as a percent of the <b>cost</b>: <span class="formula">markup % = profit ÷ cost × 100</span></li>
   <li><b>Profit margin</b> is the profit expressed as a percent of the <b>selling price</b>: <span class="formula">margin % = profit ÷ selling price × 100</span></li>
   <li>These give different numbers for the same sale — always check which one a question is asking for.</li></ul>
+  ${lessonVid("markup", "Animation: markup vs profit margin", "A chalkboard shows an item that costs $40 and sells for $50, so the profit is $10. A pupil writes that markup and margin are both 25%. That is wiped and corrected: markup = 10 ÷ 40 = 25% (divide by the cost), margin = 10 ÷ 50 = 20% (divide by the selling price). The second board sums up: same $10 of profit, two different percents.")}
   <h4>Unit cost</h4><ul>
   <li><span class="formula">unit cost = total price ÷ quantity</span> — convert to the same unit (mL, g, kg) before comparing two products.</li></ul>
   <div class="linkrow"><a href="https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates" target="_blank" rel="noopener">Khan: Ratios &amp; Rates</a></div>`},

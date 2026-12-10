@@ -1,5 +1,11 @@
 # Weekly content log
 
+
+## 2026-12-09 (chalkboard lesson films)
+Seven short silent chalkboard films (1280×720, 30 fps, 23–36 s), each with a poster and a text description, using the SCH4U lesson-video pattern (no autoplay, `preload="none"`). Each writes a common mistake in a pupil's hand, wipes it, and writes the correct idea in the same place, then shows the evidence on a second board. Source and render script in `films/chalk/` (engine from the Lemo-Opuscar Chalkboard style, MIT).
+- SCH4U 2.12: how sodium and chlorine become ions (`SCH4U/media/ions-chalk.*`).
+- MPT Study Hub → Number → Fractions: multiplying by a number less than 1 (`MPT/media/multiply.*`). MPT gained the `lessonVid` helper and `.lm-vid` styles.
+- LMCA Study Hub: comparing 1/3 and 1/4, +50% then −50%, working backwards, an outlier and the mean, markup vs margin (`LMCA/media/*`). LMCA gained the same helper and styles.
 ## 2026-12-07 (weekly content refresh)
 MHF4U 307→317, MCR3U 242→250, SCH4U 356→366. One indirect Challenge (`h2:1`, `ind:1`) and one Thinking question per unit. All numeric answers independently recomputed in Python and checked against the page data.
 

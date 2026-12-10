@@ -1,0 +1,29 @@
+# Lesson films (chalkboard)
+
+Short, silent chalkboard animations shown in course lessons. Only the rendered `<COURSE>/media/<name>.mp4` and
+`.jpg` files are deployed; nothing here runs in a student's browser.
+
+| Film (`films/<name>.js`) | Course · where | Deployed as |
+|---|---|---|
+| `ions` | SCH4U · lesson 2.12 Ions | `SCH4U/media/ions-chalk.mp4` |
+| `multiply` | MPT · Study Hub → Number → Fractions | `MPT/media/multiply.mp4` |
+| `fractions` | LMCA · Study Hub → Number → Fractions | `LMCA/media/fractions.mp4` |
+| `percent` | LMCA · Study Hub → Number → Percents | `LMCA/media/percent.mp4` |
+| `backwards` | LMCA · Study Hub → Algebra → Working backwards | `LMCA/media/backwards.mp4` |
+| `mean` | LMCA · Study Hub → Data → Central tendency | `LMCA/media/mean.mp4` |
+| `markup` | LMCA · Study Hub → Commercial → Markup vs margin | `LMCA/media/markup.mp4` |
+
+## Render
+
+Needs the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) with its core tier installed
+(`sh plugin/skills/lemo-opuscar/scripts/setup.sh deps`), Node 20+ and ffmpeg.
+
+```sh
+LIB=~/lemo-opuscar sh films/chalk/build.sh multiply        # out/multiply.mp4 (1280×720, silent) + out/multiply.jpg
+LIB=~/lemo-opuscar sh films/chalk/build.sh ions 30.5       # second argument: poster time in seconds
+```
+
+Preview stills: `cd $LIB && node core/render/still.mjs <repo>/films/chalk 5 12 --q film=ions`.
+Each film is data in `films/<name>.js` (strokes, times, camera); `js/kit.js` holds the maths-line writer
+(×, ÷, →, ✓, stacked fractions `{1/2}`, raised charges `e^-`). Treatments: `TREATMENTS.md`. Credits: `CREDITS`.
+`out/` is not committed.

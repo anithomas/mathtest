@@ -1,0 +1,79 @@
+# Treatments
+
+Each film: a claim written on the board, one wipe, the correct idea written in the same place, then the evidence on the second board and a wide shot of the classroom wall. Silent (the portal's lesson clips play muted); the board carries the words. Orange chalk is reserved for the one thing each lesson tracks; pale yellow is the pupil's hand.
+
+## How sodium and chlorine become ions (Chalkboard)
+
+For: MathTest Trail SCH4U, lesson 2.12 (Ions, isoelectronic species). Silent, English, 1920×1080 at 30 fps, shown at 1280×720 inside the lesson (the portal's lesson videos are silent, muted, never autoplay, with a text description). No voice, no subtitles: the board carries the words, so they are few and large.
+
+## Three structures
+1. **Misconception wiped** – a pupil writes "Na⁺ gained a +", one wipe, the truth "lost 1 e⁻" in the same place, then the counts on two boards and the attraction.
+2. **Two boards in dialogue** – Na on the left, Cl on the right, electron counts side by side, an accent line carries the electron across the seam.
+3. **Proof line by line** – a single board deriving electrons = Z − charge for Na⁺ and Cl⁻.
+
+**Chosen: 1 opening into 2.** The commonest error in this lesson is reading the "+" as something gained. Starting on that mistake is the hook; the two-board count then shows why, and the sewing line is the electron itself.
+
+## Logline and arc
+A pupil thinks Na⁺ gained something positive; the board wipes it and shows sodium *lost* one electron to chlorine, so both end up charged and attract.
+Setup (wrong claim) → turn (wipe, "lost 1 e⁻") → ending (Na⁺ and Cl⁻ side by side, "+ and − attract").
+
+## Benchmark
+Learn: a teacher's real board order (claim, correct, count, conclude); one accent colour for one tracked thing.
+Don't take: any textbook figure, any channel's layout.
+
+## Shots
+1. Close, front panel left: "Na → Na⁺" written; pupil chalk "gained a + ?" under it. Reason: the claim at reading size.
+2. Same frame: one wipe, "lost 1 e⁻" written in place (e⁻ in accent). Same frame = judgement.
+3. Pull back to medium on both panels: left "Na: 11 p⁺ 11 e⁻ → 10 e⁻", right "Cl: 17 p⁺ 17 e⁻ → 18 e⁻"; accent arc from left e⁻ to right across the seam.
+4. Slow pan / push to the bottom line: "Na⁺ Cl⁻ → NaCl", "+ and − attract".
+5. Wide room shot: the whole wall, lesson complete.
+
+## Accent
+Orange = the electron, only. White = structure. Pale yellow = the pupil's wrong claim.
+
+## Sound
+None: the portal plays these lesson clips silent. Noted as a deliberate change from the style's sound palette.
+
+## "Multiplying always makes it bigger?" (Chalkboard)
+
+For: MathTest Trail MPT, Study Hub → Number → Fractions. Silent, English, 1920×1080 at 30 fps, shown at 1280×720. No voice, no subtitles: few, large words on the board.
+
+## Three structures
+1. **Pattern that breaks** – 6 × 3 = 18, 6 × 2 = 12, 6 × 1 = 6 ... the pupil claims "× makes it bigger"; wipe; 6 × ½ = 3 continues the same pattern.
+2. **Misconception first** – open on the claim, wipe at once, then the examples.
+3. **Number line measure** – chalk measures 6 along a line, then takes half of it.
+
+**Chosen: 1, ending on 3's number line.** The pattern lets the viewer predict the answer themselves before the board says it (good pedagogy for a future teacher), and the number line makes "smaller" visible, not just told.
+
+## Logline and arc
+The column 6 × 3, 6 × 2, 6 × 1 tempts a pupil to write "× always makes it bigger"; the board wipes it and continues the column to 6 × ½ = 3, then shows it on a number line.
+Setup (pattern + claim) → turn (wipe, 6 × ½ = 3) → ending (rule: × by a number less than 1 → smaller).
+
+## Benchmark
+Learn: a primary teacher's board: a column of facts, a prediction, a correction in the same spot.
+Don't take: any textbook figure or channel layout.
+
+## Shots
+1. Close on the column: three facts written top to bottom.
+2. Same frame, pupil chalk under the column: "× always makes it bigger!"
+3. One wipe; in the same place, white "6 × ½ = 3" with ½ in accent.
+4. Pan right to the second panel: number line 0 to 18, accent bracket covering 0–3 ("half of 6").
+5. Pull back wide on the room: rule written at the bottom: "× by less than 1 → smaller".
+
+## Accent
+Orange = the multiplier being tracked (½ and the half-of-6 measure), only. White = structure. Pale yellow = the pupil.
+
+## Sound
+None: the portal plays these lesson clips silent.
+
+## Lakehead Math Competency (LMCA) set
+
+| Film | Claim wiped | What replaces it | Evidence board | Orange tracks |
+|---|---|---|---|---|
+| `fractions` | "1/4, 4 is bigger!" | 1/3 is bigger; more parts → smaller parts | equal bars cut into 3 and 4, guide line from the end of the third | the third |
+| `percent` | "$100! back to the start" | $75 | 50% of $100 = $50, 50% of $150 = $75; the % is of a new amount | $75 |
+| `backwards` | 23 ÷ 2 − 5 | undo the last step first: − 5, then ÷ 2 | 23 − 5 = 18, 18 ÷ 2 = 9, check 9 × 2 + 5 = 23 | the unknown start |
+| `mean` | "mean is about 5" | mean = 50 ÷ 5 = 10; median = 5 | dot plot 0–30, median and mean marked; an outlier drags the mean | the outlier 30 |
+| `markup` | "markup = margin = 25%" | markup = 10 ÷ 40 = 25%; margin = 10 ÷ 50 = 20% | markup ÷ cost, margin ÷ selling price | the divisor |
+
+Each matches a heading in the LMCA Study Hub notes and is placed under it.
