@@ -77,3 +77,11 @@ None: the portal plays these lesson clips silent.
 | `markup` | "markup = margin = 25%" | markup = 10 ÷ 40 = 25%; margin = 10 ÷ 50 = 20% | markup ÷ cost, margin ÷ selling price | the divisor |
 
 Each matches a heading in the LMCA Study Hub notes and is placed under it.
+
+## Q vs K, log laws, and scaling area (Chalkboard, 2026-12-10)
+
+Same structure as the films above: the claim on the board, one wipe, the right idea in the same place, the evidence on the second board, then the wide shot. Silent; orange marks the one thing each film tracks.
+
+- **qk** (SCH4U 4.8): K = 49, Q = 25; the pupil writes "Q < K so it shifts left"; wiped to "Q < K → goes forward, makes more product". Second board: a number line with Q climbing to K (orange), then the three rules. Orange = K and "forward".
+- **logs** (MHF4U 4.4): "log a + log b = ?"; the pupil writes log(a + b); wiped to log(a × b). Second board checks with 100 and 1000 (both sides give 5), and notes that log 1100 is only about 3. Orange = the product a × b.
+- **area** (MPT, Spatial Sense): a 3 × 3 square, sides doubled; the pupil writes "area doubles to 18"; wiped to "area = 36 (× 4)". Second board: the 6 × 6 square split into four 3 × 3 squares, then "sides × 2 → area × 4". Orange = the ×4 and the split lines.

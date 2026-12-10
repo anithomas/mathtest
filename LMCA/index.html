@@ -335,7 +335,9 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
 
 .fraction-track{height:28px;border:2px solid var(--teal);border-radius:8px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--card) 0,var(--card) calc(100% / var(--parts, 8) - 1px),var(--line) calc(100% / var(--parts, 8) - 1px),var(--line) calc(100% / var(--parts, 8)));margin:10px 0}
 .fraction-fill{height:100%;width:0;background:var(--teal);opacity:.78;transition:width .18s ease}
-#lmca-frac-num,#lmca-frac-den{display:block;width:100%;accent-color:var(--teal);margin:6px 0 12px}
+#lmca-frac-num,#lmca-frac-den,#lmca-pct{display:block;width:100%;accent-color:var(--teal);margin:6px 0 12px}
+.pct-svg{width:100%;max-width:360px;height:auto;display:block;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.pct-svg .bar{fill:var(--teal);fill-opacity:.7}.pct-svg .bar.end{fill:var(--coral)}.pct-svg .ref{stroke:var(--ink-soft);stroke-dasharray:4 4}.pct-svg text{font-size:12px;fill:var(--ink);font-family:var(--font-body)}
 @media(prefers-reduced-motion:reduce){.fraction-fill{transition:none}}
 .lm-vid{margin:12px 0}
 .lm-vid video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#0b1f3a}
@@ -2201,6 +2203,10 @@ const STUDY = [
   <h4>Percents</h4><ul><li>Find 10% first, then build: 15% of 80 → 8 + 4 = 12.</li>
   <li>Percent change = <span class="formula">change ÷ original × 100</span> — and know the difference between percent increase and percent decrease.</li></ul>
   ${lessonVid("percent", "Animation: up 50%, then down 50%: back to the start?", "A chalkboard shows $100, then + 50% gives $150, then − 50% gives… A pupil writes “$100! back to the start”. That is wiped, and the answer $75 is written. The second board explains why: 50% of $100 is $50, but 50% of $150 is $75, because the second percent is taken of a new, bigger amount.")}
+  <h4>Interactive: up, then down by the same percent</h4><p>Start with $100, raise it by a percent, then lower it by the same percent. Predict the final price before you move the slider.</p>
+  <label for="lmca-pct">Percent: <output id="lmca-pct-out">50</output>%</label><input id="lmca-pct" type="range" min="10" max="90" step="10" value="50" aria-label="Percent increase, then the same percent decrease">
+  <svg id="lmca-pct-svg" class="pct-svg" viewBox="0 0 300 200" role="img" aria-label="Bars for the start price, the raised price and the final price"></svg>
+  <p id="lmca-pct-readout" aria-live="polite"></p>
   <h4>Mental, non-calculator arithmetic</h4><ul><li>Integers: same signs multiply/divide to positive; different signs to negative.</li>
   <li>BEDMAS: Brackets, Exponents, Divide/Multiply, Add/Subtract — practice these by hand, since the real assessment doesn't allow a calculator.</li></ul>
   <div class="linkrow"><a href="https://www.youtube.com/user/mathantics" target="_blank" rel="noopener">▶ Math Antics</a><a href="https://www.khanacademy.org/math/arithmetic" target="_blank" rel="noopener">Khan Academy</a></div>`},
@@ -2298,6 +2304,20 @@ function renderStudy(){
     };
   }
   wireLmcaFractionModel();
+  wireLmcaPercentModel();
+}
+function wireLmcaPercentModel(){
+  const p = $("#lmca-pct"), svg = $("#lmca-pct-svg");
+  if (!p || !svg) return;
+  const update = () => {
+    const r = Number(p.value), up = 100 + r, change = up * r / 100, end = up - change;
+    $("#lmca-pct-out").value = r;
+    const Y = v => 170 - v * 0.8, bar = (x, v, lab, cls = "") => `<rect class="bar ${cls}" x="${x}" y="${Y(v)}" width="60" height="${170 - Y(v)}"/><text x="${x + 30}" y="${Y(v) - 6}" text-anchor="middle">$${v}</text><text x="${x + 30}" y="188" text-anchor="middle">${lab}</text>`;
+    svg.innerHTML = `<line class="ref" x1="20" y1="${Y(100)}" x2="290" y2="${Y(100)}"/>` + bar(30, 100, "start") + bar(120, up, `+ ${r}%`) + bar(210, end, `− ${r}%`, "end");
+    svg.setAttribute("aria-label", `$100 rises to $${up}, then falls to $${end}`);
+    $("#lmca-pct-readout").innerHTML = `$100 + ${r}% of $100 = <b>$${up}</b>. Then ${r}% of $${up} is $${change}, so $${up} − $${change} = <b>$${end}</b>. The second ${r}% is taken of a bigger amount, so you end <b>$${100 - end} below</b> where you started.`;
+  };
+  p.oninput = update; update();
 }
 function wireLmcaFractionModel(){
   const n = $("#lmca-frac-num"), d = $("#lmca-frac-den");

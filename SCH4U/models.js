@@ -306,6 +306,53 @@ function qnumModel(el){
   nextSet();
 }
 
+/* ---------------- 6. Buffer vs pure water ---------------- */
+// exact charge balance for 1.0 L holding c mol CH3COOH + c mol CH3COONa, after adding n mol NaOH (n > 0) or HCl (n < 0):
+// [H+] + [Na+] = [OH−] + [A−] + [Cl−]
+function bufferPH(c, n, Ka = 1.8e-5){
+  const Na = c + Math.max(n, 0), Cl = Math.max(-n, 0), CT = 2 * c;
+  const f = h => h + Na - KW / h - CT * Ka / (Ka + h) - Cl;
+  let lo = -15, hi = 1;
+  for (let i = 0; i < 80; i++){ const mid = (lo + hi) / 2; if (f(10 ** mid) > 0) hi = mid; else lo = mid; }
+  return -(lo + hi) / 2;
+}
+// pure water with n mol strong base (n > 0) or strong acid (n < 0) in 1.0 L
+const waterPH = n => { const h = (-n + Math.sqrt(n * n + 4 * KW)) / 2; return -Math.log10(h); };
+function bufferModel(el){
+  el.innerHTML = `
+    <p>Two beakers hold 1.0 L each: pure water, and a buffer of ethanoic acid (CH<sub>3</sub>COOH) with sodium ethanoate (CH<sub>3</sub>COO<sup>−</sup>), K<sub>a</sub> = 1.8 × 10<sup>−5</sup>. Add strong acid or strong base and compare the pH.</p>
+    <div class="mdl-controls two">
+      <label>Buffer strength: <output id="bf-c-o">0.10</output> mol of each<input id="bf-c" type="range" min="0.02" max="0.30" step="0.01" value="0.10"></label>
+      <label>Added: <output id="bf-n-o">none</output><input id="bf-n" type="range" min="-0.40" max="0.40" step="0.005" value="0" aria-describedby="bf-n-h"></label>
+    </div>
+    <p class="note" id="bf-n-h">Slide left to add HCl (strong acid), right to add NaOH (strong base).</p>
+    <svg id="bf-svg" viewBox="0 0 380 240" role="img" aria-labelledby="bf-t" class="mdl-svg"><title id="bf-t">pH against moles of strong acid or base added, for the buffer and for pure water</title></svg>
+    <div class="mdl-readout" id="bf-read" aria-live="polite"></div>`;
+  const cS = el.querySelector("#bf-c"), nS = el.querySelector("#bf-n");
+  const X = n => 36 + (n + 0.4) / 0.8 * 325, Y = p => 210 - p * 14;
+  function draw(){
+    const c = +cS.value, n = +nS.value;
+    el.querySelector("#bf-c-o").textContent = c.toFixed(2);
+    el.querySelector("#bf-n-o").textContent = n === 0 ? "none" : `${Math.abs(n).toFixed(3)} mol ${n < 0 ? "HCl" : "NaOH"}`;
+    let dB = "", dW = "";
+    for (let i = 0; i <= 160; i++){ const x = -0.4 + i * 0.005; dB += (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(bufferPH(c, x)).toFixed(1); dW += (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(waterPH(x)).toFixed(1); }
+    let ticks = ""; for (let p = 0; p <= 14; p += 2) ticks += `<text x="18" y="${Y(p) + 4}" class="mdl-lbl">${p}</text><line x1="36" y1="${Y(p)}" x2="361" y2="${Y(p)}" class="mdl-grid"/>`;
+    for (const v of [-0.4, -0.2, 0, 0.2, 0.4]) ticks += `<text x="${X(v) - 10}" y="226" class="mdl-lbl">${v === 0 ? "0" : Math.abs(v).toFixed(1)}</text>`;
+    const pB = bufferPH(c, n), pW = waterPH(n), pB0 = bufferPH(c, 0);
+    el.querySelector("#bf-svg").innerHTML = `<title>pH against moles of strong acid or base added, for the buffer and for pure water</title>${ticks}
+      <rect x="${X(-c)}" y="8" width="${X(c) - X(-c)}" height="202" class="mdl-band"/>
+      <path d="M36 8V210H361" class="mdl-axis"/><text x="40" y="238" class="mdl-lbl">← mol HCl</text><text x="290" y="238" class="mdl-lbl">mol NaOH →</text><text x="42" y="16" class="mdl-lbl b">pH</text>
+      <path d="${dW}" class="mdl-curve ghost"/><path d="${dB}" class="mdl-curve main"/>
+      <line x1="60" y1="30" x2="80" y2="30" class="mdl-curve main"/><text x="86" y="34" class="mdl-lbl b">buffer</text><line x1="60" y1="46" x2="80" y2="46" class="mdl-curve ghost"/><text x="86" y="50" class="mdl-lbl">pure water</text>
+      <circle cx="${X(n)}" cy="${Y(pW)}" r="5" class="mdl-dot gold"/><circle cx="${X(n)}" cy="${Y(pB)}" r="6" class="mdl-dot now"/>`;
+    const over = Math.abs(n) > c;
+    const used = n === 0 ? "" : n < 0 ? `The added H<sub>3</sub>O<sup>+</sup> reacts with CH<sub>3</sub>COO<sup>−</sup>: ${fmt(Math.max(c + n, 0), 3)} mol of the base is left.` : `The added OH<sup>−</sup> reacts with CH<sub>3</sub>COOH: ${fmt(Math.max(c - n, 0), 3)} mol of the acid is left.`;
+    el.querySelector("#bf-read").innerHTML = `<b>Buffer pH:</b> ${fmt(pB)} (started at ${fmt(pB0)}, change ${fmt(pB - pB0)}) · <b>Water pH:</b> ${fmt(pW)} (started at 7.00, change ${fmt(pW - 7)})<br>${used}${over ? " <b>Capacity exceeded:</b> one member of the pair is used up, so the pH now changes as fast as in water." : ""}<br>🔍 The shaded band is the buffer's capacity: inside it, the pH barely moves. A stronger buffer (more of each) has a wider band, but the same starting pH, because pH depends on the <i>ratio</i> of acid to base.`;
+  }
+  [cS, nS].forEach(c => c.addEventListener("input", draw));
+  draw();
+}
+
 /* ---------------- 5. Unit concept maps ---------------- */
 // nodes: [id, label (\n for a second line), column 0–2, row, lessonId]; edges: [from, to, label]
 const MAPS = {
@@ -347,10 +394,10 @@ function conceptMap(el){
   });
 }
 
-const MODELS = { energy: energyModel, titration: titrationModel, cell: cellModel, vsepr: vseprModel, qnum: qnumModel };
+const MODELS = { energy: energyModel, titration: titrationModel, cell: cellModel, vsepr: vseprModel, qnum: qnumModel, buffer: bufferModel };
 
 export function mountAll(root){
   root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }
-export { titrationPH, tailFraction };
+export { titrationPH, tailFraction, bufferPH, waterPH };

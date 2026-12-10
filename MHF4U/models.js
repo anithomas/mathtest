@@ -1,6 +1,40 @@
 /* MHF4U concept maps. Self-contained (plain SVG + DOM, no dependencies); the course page loads this with a dynamic
    import and calls mountAll(root) after rendering the Study Hub. MHF4U's interactive graphs live in its Tools tab. */
 
+/* ---------------- Ferris wheel: when is the rider above a height? ---------------- */
+const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+function ferrisModel(el){
+  el.innerHTML = `
+    <p>A Ferris wheel 20 m across, with its lowest point 2 m above the ground: h(t) = −10 cos(<span class="fr"><span>2π</span><span>P</span></span>t) + 12. Choose a height and the time for one turn, and see when the rider is above that height.</p>
+    <div class="mdl-controls two">
+      <label>Height of interest: <output id="fw-h-o">17</output> m<input id="fw-h" type="range" min="2.5" max="21.5" step="0.5" value="17"></label>
+      <label>Time for one turn, P: <output id="fw-p-o">40</output> s<input id="fw-p" type="range" min="20" max="80" step="4" value="40"></label>
+    </div>
+    <svg id="fw-svg" viewBox="0 0 380 240" role="img" aria-labelledby="fw-t" class="mdl-svg"><title id="fw-t">Height of the rider over two turns, with the times above the chosen height shaded</title></svg>
+    <div class="mdl-readout" id="fw-read" aria-live="polite"></div>`;
+  const hS = el.querySelector("#fw-h"), pS = el.querySelector("#fw-p");
+  function draw(){
+    const H = +hS.value, P = +pS.value, T = 2 * P, X = t => 36 + t / T * 325, Y = h => 210 - h * 9;
+    el.querySelector("#fw-h-o").textContent = H; el.querySelector("#fw-p-o").textContent = P;
+    const h = t => -10 * Math.cos(2 * Math.PI * t / P) + 12;
+    let d = ""; for (let i = 0; i <= 240; i++){ const t = i / 240 * T; d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(h(t)).toFixed(1); }
+    const th = Math.acos((12 - H) / 10), t1 = th * P / (2 * Math.PI), t2 = P - t1;
+    let ticks = ""; for (let v = 0; v <= 22; v += 4) ticks += `<text x="14" y="${Y(v) + 4}" class="mdl-lbl">${v}</text><line x1="36" y1="${Y(v)}" x2="361" y2="${Y(v)}" class="mdl-grid"/>`;
+    for (let k = 0; k <= 4; k++) ticks += `<text x="${X(k * T / 4) - 6}" y="226" class="mdl-lbl">${k * T / 4}</text>`;
+    const bands = [0, P].map(o => `<rect x="${X(o + t1)}" y="8" width="${X(o + t2) - X(o + t1)}" height="202" class="mdl-band"/>`).join("");
+    el.querySelector("#fw-svg").innerHTML = `<title>Height of the rider over two turns, with the times above the chosen height shaded</title>${ticks}${bands}
+      <path d="M36 8V210H361" class="mdl-axis"/><text x="336" y="200" class="mdl-lbl">t (s)</text><text x="42" y="16" class="mdl-lbl b">h (m)</text>
+      <line x1="36" y1="${Y(H)}" x2="361" y2="${Y(H)}" class="mdl-guide strong"/>
+      <path d="${d}" class="mdl-curve main"/>
+      <circle cx="${X(t1)}" cy="${Y(H)}" r="5" class="mdl-dot now"/><circle cx="${X(t2)}" cy="${Y(H)}" r="5" class="mdl-dot now"/>`;
+    const above = t2 - t1;
+    el.querySelector("#fw-read").innerHTML = `cos(<span class="fr"><span>2π</span><span>${P}</span></span>t) = <span class="fr"><span>12 − ${H}</span><span>10</span></span> = ${fmt((12 - H) / 10, 2).replace("-", "−")}, so in the first turn the rider is at ${H} m at <b>t ≈ ${fmt(t1)} s</b> and <b>t ≈ ${fmt(t2)} s</b>.<br>Above ${H} m for <b>${fmt(above)} s</b> of every ${P} s turn (${Math.round(100 * above / P)}%), shaded.<br>🔍 The two times are symmetric about the top of the ride (t = ${fmt(P / 2)} s): the second time is P minus the first. Add ${P} s for each later turn.`;
+  }
+  [hS, pS].forEach(c => c.addEventListener("input", draw));
+  draw();
+}
+const MODELS = { ferris: ferrisModel };
+
 // nodes: [id, label (\n for a second line), column 0–2, row, lessonId]; edges: [from, to, label]
 const MAPS = {
   u1: { n: [["deg", "Degree &\nend behaviour", 0, 0, "u1-1"], ["zer", "Zeros &\nmultiplicity", 1, 0, "u1-2"], ["eo", "Even & odd\nsymmetry", 2, 0, "u1-3"], ["fd", "Finite\ndifferences", 0, 1, "u1-4"], ["rem", "Division &\nRemainder Thm", 1, 1, "u1-5"], ["fac", "Factor\nTheorem", 2, 1, "u1-6"], ["sol", "Equations &\ninequalities", 1, 2, "u1-8"], ["fam", "Families of\npolynomials", 2, 2, "u1-7"], ["wp", "Word problems\nbox · profit", 0, 2, "u1-9"]],
@@ -42,5 +76,6 @@ function conceptMap(el){
 }
 
 export function mountAll(root){
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }

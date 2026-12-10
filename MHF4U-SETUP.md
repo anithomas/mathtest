@@ -50,6 +50,10 @@ All MHF4U content is in the `MHF4U` object inside `MHF4U/index.html`:
   a score-trend chart on Progress, 6 step-checked guided problems in the Study Hub (`MHF4U.GUIDED`), a clickable
   concept map at the top of each unit (`MHF4U/models.js`), and correct-answer / results animations that respect
   reduced-motion settings.
+- **Ferris-wheel model** (lesson 3.10 and the Study Hub's Interactive models): sliders for a height and the period
+  show when the rider is above that height and for how long. **Lesson film**: lesson 4.4 carries a silent chalkboard
+  film on log(ab) = log a + log b (file `MHF4U/media/logs.mp4`, source `films/chalk/`), shown with the same
+  `vid:{f,alt,desc}` pattern as SCH4U.
 - 15 worked examples, a formula sheet, a glossary and an 8-week plan.
 
 ## Adding courses
