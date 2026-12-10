@@ -506,7 +506,7 @@ text.a-teal,text.a-coral,text.a-gold{stroke:none;font-weight:700}
     </svg>
     <h1>MathTest Trail</h1>
     <p><b>MHF4U · Grade 12 Advanced Functions.</b><br>Build confidence with guided lessons, worked examples, interactive graphing and exam-style practice.</p>
-    <div class="signin-proof" aria-label="Course contents"><span><b>38</b> lessons</span><span><b>317</b> questions</span><span><b>15</b> worked examples</span></div>
+    <div class="signin-proof" aria-label="Course contents"><span><b>43</b> lessons</span><span><b>317</b> questions</span><span><b>15</b> worked examples</span></div>
     <button id="btn-google" class="gbtn">
       <img alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
       Continue with Google
@@ -963,6 +963,39 @@ MHF4U.LESSONS = [
  watch:'Graphing tools give approximate answers. Round sensibly and say that you rounded.',
  check:{p:'The data 3, 6, 12, 24, 48 is best modelled by',o:['a linear function','a quadratic function','an exponential function','a sinusoidal function'],a:2,why:'Each value is double the one before: a constant ratio of 2.'}}
 ];
+/* ---------- New lessons (2026-12-10): applying each unit to word problems ---------- */
+MHF4U.LESSONS = MHF4U.LESSONS.concat([
+{id:'u1-9',u:'u1',t:'Polynomial word problems: boxes, revenue and profit',
+ big:'Many problems lead to a polynomial: the volume of a box, revenue = price × quantity, and profit = revenue − cost. Write the function, state the domain that makes sense, then solve with the Factor Theorem (lesson 1.6) or a sign chart (lesson 1.8).',
+ how:['Define the variable, with units. Draw a diagram if there is one.','Write each dimension or quantity in terms of the variable, then multiply or subtract to build the polynomial.','State the domain: lengths must be positive and quantities cannot be negative.','Solve by factoring or graphing. For "at least" or "more than", use a sign chart.','Reject any solution outside the domain, then answer in a sentence with units.'],
+ ex:{p:'Squares of side x cm are cut from the corners of a 20 cm by 12 cm sheet, and the sides are folded up to make an open box. For what values of x is the volume 192 cm^{3}?',s:['V(x) = x(20 − 2x)(12 − 2x). Every side must be positive, so 0 < x < 6.','Set V(x) = 192 and expand: 4x^{3} − 64x^{2} + 240x − 192 = 0, or x^{3} − 16x^{2} + 60x − 48 = 0.','Test factors of 48: P(4) = 64 − 256 + 240 − 48 = 0, so (x − 4) is a factor.','Divide: (x − 4)(x^{2} − 12x + 12) = 0. The quadratic formula gives x = 6 ± 2√6, so x ≈ 1.10 or x ≈ 10.90.','x ≈ 10.90 is outside 0 < x < 6, so reject it. The box holds 192 cm^{3} when x = 4 cm or x ≈ 1.10 cm.']},
+ watch:'x ≈ 10.90 solves the equation, but cutting 21.8 cm from a 12 cm side is impossible. Always check each answer against the domain.',
+ check:{p:'An open box is made from a 30 cm by 18 cm sheet, so V(x) = x(30 − 2x)(18 − 2x). What is the domain?',o:['0 < x < 9','0 < x < 15','0 < x < 18','x > 0'],a:0,why:'Each factor must be positive: x > 0, 30 − 2x > 0 (x < 15) and 18 − 2x > 0 (x < 9). The tighter limit is x < 9.'}},
+{id:'u2-7',u:'u2',t:'Rational word problems: average cost, mixtures and work rates',
+ big:'A rational function appears whenever one changing quantity is divided by another: average cost = total cost ÷ number made, concentration = amount ÷ volume, and work rate = 1 ÷ time. The horizontal asymptote often has a real meaning: the long-run value the quantity approaches.',
+ how:['Average cost: A(x) = {fixed cost + (cost per item)x|x}. As x grows, A(x) approaches the cost per item.','Concentration: C(t) = {starting amount + amount added per minute × t|starting volume + volume added per minute × t}.','Working together: if one person takes a hours and another takes b hours, then {1|a} + {1|b} = {1|t}.','Solve equations by multiplying both sides by the lowest common denominator, then reject values that make a denominator zero or are outside the domain.','For "at most" or "at least", move everything to one side, write it as one fraction and use a sign chart.'],
+ ex:{p:'Printing booklets costs $600 to set up plus $2.50 per booklet. How many must be printed for the average cost to be $4.00 or less?',s:['A(x) = {600 + 2.5x|x}, with x > 0.','Solve {600 + 2.5x|x} ≤ 4. Because x > 0, multiply both sides by x: 600 + 2.5x ≤ 4x.','600 ≤ 1.5x, so x ≥ 400.','At least 400 booklets. The horizontal asymptote is A = 2.50, so the average cost can approach but never reach $2.50.']},
+ watch:'You may multiply an inequality by x here only because x > 0 (you cannot print a negative number of booklets). If the sign of the denominator is unknown, use a sign chart instead.',
+ check:{p:'One pump fills a tank in 6 h and a second pump fills it in 3 h. How long do they take working together?',o:['4.5 h','2 h','9 h','3 h'],a:1,why:'{1|6} + {1|3} = {1|6} + {2|6} = {3|6} = {1|2} of the tank per hour, so together they take 2 h.'}},
+{id:'u3-10',u:'u3',t:'Using a sinusoidal model: when does it happen?',
+ big:'Once you have a model such as h(t) = −10 cos({π|20}t) + 12, you can answer "when?" questions by solving a trig equation and "for how long?" questions by subtracting the times. The model repeats, so there are usually two times in each cycle.',
+ how:['Set the model equal to the value and isolate the trig ratio, for example cos({π|20}t) = −0.5.','Find every angle in one cycle. Use special angles, or the inverse key with the calculator in radian mode. For cosine the two angles are θ and 2π − θ; for sine they are θ and π − θ.','Divide by k to turn each angle into a time. Add whole periods for later cycles.','For "how long above (or below) a value", find the two times in one cycle and subtract.','Answer in context, with units.'],
+ ex:{p:'On the Ferris wheel h(t) = −10 cos({π|20}t) + 12 (h in metres, t in seconds), when are you first 17 m above the ground, and how long in each turn are you higher than 17 m?',s:['17 = −10 cos({π|20}t) + 12, so cos({π|20}t) = −0.5.','In one cycle, cos θ = −0.5 at θ = {2π|3} and θ = {4π|3}.','t = {20θ|π}: t = {40|3} ≈ 13.3 s and t = {80|3} ≈ 26.7 s.','You first reach 17 m after about 13.3 s. You are above 17 m from 13.3 s to 26.7 s, about 13.3 s in each 40 s turn.']},
+ watch:'Use radian mode. cos^{−1}(−0.5) = 2.094 in radians, which is {2π|3}. Degree mode gives 120, and dividing that by {π|20} gives a meaningless time. Do not forget the second angle in the same cycle.',
+ check:{p:'Tide depth is d(t) = 3 sin({π|6}t) + 5 metres, t hours after midnight. When is the depth first 6.5 m?',o:['1 h after midnight','5 h after midnight','3 h after midnight','0.5 h after midnight'],a:0,why:'sin({π|6}t) = 0.5, so {π|6}t = {π|6} or {5π|6}, giving t = 1 h or t = 5 h. The first time is 1 h after midnight.'}},
+{id:'u4-8',u:'u4',t:'Building an exponential model from two data points',
+ big:'If a quantity grows or decays by the same factor in each time unit, two data points are enough to find the model y = a(b)^{t}. The starting value gives a, and a root or a logarithm gives b. Logarithms then answer "when will it reach…?" questions.',
+ how:['If you know the value at t = 0, that value is a.','Substitute the second point (t, y) and isolate the power: b^{t} = {y|a}.','Take the t-th root: b = ({y|a})^{1/t}. The growth rate is b − 1, written as a percent.','To find when the model reaches a target, take the log of both sides: t = {log(target ÷ a)|log b}.','If neither point is at t = 0, divide one equation by the other to eliminate a first.'],
+ ex:{p:'A town had 8000 people in 2015 and 9800 in 2022. Assuming exponential growth, find the yearly growth rate and the year the population reaches 12 000.',s:['Let t be years since 2015, so a = 8000 and 8000b^{7} = 9800.','b^{7} = 1.225, so b = 1.225^{1/7} ≈ 1.0294: growth of about 2.9% per year.','8000(1.0294)^{t} = 12 000 gives 1.0294^{t} = 1.5.','t = {log 1.5|log 1.0294} ≈ 14.0 years, so the population reaches 12 000 in about 2029.']},
+ watch:'Keep the unrounded value of b in your calculator until the last step. Rounding b to 1.03 here gives 13.7 years instead of 14.0.',
+ check:{p:'A bacteria culture grows from 500 to 4500 in 6 hours. What is the growth factor per hour?',o:['b = 9^{1/6} ≈ 1.44','b = {9|6} = 1.5','b = {4000|6} ≈ 667','b = 6^{1/9} ≈ 1.22'],a:0,why:'500b^{6} = 4500, so b^{6} = 9 and b = 9^{1/6} ≈ 1.44. The culture grows by about 44% each hour.'}},
+{id:'u5-9',u:'u5',t:'Comparing how functions grow',
+ big:'Each family of functions changes in its own way. A linear function changes at a constant rate. A quadratic function\'s rate changes by a constant amount. An exponential function\'s rate is proportional to its value, so it multiplies by a constant factor. A logarithmic function keeps increasing, but more and more slowly. Knowing these patterns helps you read graphs, choose models and explain behaviour in words.',
+ how:['Find the average rate of change over equal intervals, such as [0, 1], [1, 2] and [2, 3].','Equal rates: linear. Rates that change by equal amounts: quadratic. Rates that multiply by equal factors: exponential.','Rates that stay positive but shrink: increasing at a decreasing rate, like a logarithm.','In the long run, an increasing exponential function overtakes any polynomial, and any increasing polynomial overtakes a logarithm.','Describe the behaviour in words, such as "increasing at an increasing rate".'],
+ ex:{p:'Compare f(x) = 3x, g(x) = x^{2} and h(x) = 2^{x} on 0 ≤ x ≤ 4 using the average rate of change on each unit interval.',s:['f: 3, 3, 3, 3. Constant rate: linear.','g: 1, 3, 5, 7. The rates go up by 2 each time: quadratic.','h: 1, 2, 4, 8. The rates double each time: exponential.','At x = 4, g and h are both 16. After that h grows faster: at x = 5, h = 32 but g = 25.']},
+ watch:'A function can be increasing while its rate of change is decreasing. y = log x always increases, but each step of 1 in x adds less than the one before.',
+ check:{p:'A function has values 2, 6, 18, 54 at x = 0, 1, 2, 3. What do its average rates of change show?',o:['The rates are constant, so it is linear','The rates go up by a constant amount, so it is quadratic','The rates multiply by 3, so it is exponential','The rates shrink, so it is logarithmic'],a:2,why:'The rates are 4, 12 and 36. Each is 3 times the one before, which is the pattern of an exponential function (here y = 2(3)^{x}).'}}
+]);
 
 MHF4U.WORKED = [
  {u:'u1',t:'Factor a cubic and solve P(x) > 0',
@@ -1374,24 +1407,24 @@ MHF4U.Q = MHF4U.Q.concat([
 MHF4U.PLAN = [
  {w:'Week 1',t:'Polynomials and rational functions',d:[
   'Day 1: Take the Unit 1 quiz cold as a diagnostic. Then Learn lessons 1.1 to 1.4.',
-  'Day 2: Learn lessons 1.5 to 1.8. Work the three Unit 1 worked examples: cover the steps, solve, then reveal.',
+  'Day 2: Learn lessons 1.5 to 1.9. Work the three Unit 1 worked examples: cover the steps, solve, then reveal.',
   'Day 3: All Unit 1 practice questions, plus Unit 1 flashcards until each is marked "Got it".',
-  'Day 4: Learn lessons 2.1 to 2.6. Check three sign charts of your own in the Tools tab.',
+  'Day 4: Learn lessons 2.1 to 2.7. Check three sign charts of your own in the Tools tab.',
   'Day 5: All Unit 2 practice questions and worked examples, including the word problems.',
   'Day 6: Retake the Unit 1 and Unit 2 quizzes. Aim for 8 out of 10, and redo every miss.']},
  {w:'Week 2',t:'Trigonometric functions',d:[
   'Day 1: Learn lessons 3.1 to 3.4. Use the unit circle tool until you can write every exact value from memory.',
   'Day 2: Learn lessons 3.5 and 3.6. Match three textbook graphs in the sinusoid tool. Work the tide example.',
-  'Day 3: Learn lessons 3.7 to 3.9. Prove four identities from class notes, LS to RS.',
+  'Day 3: Learn lessons 3.7 to 3.10. Prove four identities from class notes, LS to RS.',
   'Day 4: Unit 3 practice: all K and A questions.',
   'Day 5: Unit 3 practice: all T and C questions. Write your C answers before revealing the model.',
   'Day 6: Take the Unit 3 quiz. Redo every miss the next day.']},
  {w:'Week 3',t:'Exponentials, logarithms and characteristics of functions',d:[
   'Day 1: Learn lessons 4.1 to 4.4, with the exponential and log graph tool.',
-  'Day 2: Learn lessons 4.5 to 4.7 and work the Unit 4 examples. Always write the restriction first.',
+  'Day 2: Learn lessons 4.5 to 4.8 and work the Unit 4 examples. Always write the restriction first.',
   'Day 3: All Unit 4 practice questions, including every word problem.',
   'Day 4: Learn lessons 5.1 to 5.4 and use the secant tool. Write one sentence with units for a rate of change.',
-  'Day 5: Learn lessons 5.5 to 5.8 and do all Unit 5 practice questions.',
+  'Day 5: Learn lessons 5.5 to 5.9 and do all Unit 5 practice questions.',
   'Day 6: Take the Unit 4 and Unit 5 quizzes. Check your K-A-T-C profile for the weakest category.']},
  {w:'Week 4',t:'Exam preparation',d:[
   'Day 1: Final exam mix, timed (about 60 minutes). Label each miss: did not know it, careless slip, or did not know how to start.',
@@ -1404,7 +1437,7 @@ MHF4U.PLAN = [
 
 if (typeof module !== 'undefined') module.exports = MHF4U;
 
-MHF4U.PLAN8 = [{"t": "Polynomial functions 📈", "d": "Lessons 1.1 to 1.4 and the Unit 1 worked examples, then two short Unit 1 quizzes starting at Knowledge.", "lessons": ["u1-1", "u1-2", "u1-3", "u1-4"]}, {"t": "Polynomial equations and inequalities", "d": "Division, factoring, families and sign charts. Practise with the sign-chart tool, then a 10-question Unit 1 quiz including word problems.", "lessons": ["u1-5", "u1-6", "u1-7", "u1-8"]}, {"t": "Rational functions ➗", "d": "All six Unit 2 lessons across the week, a Unit 2 quiz every other day, and the rational graphing tool.", "lessons": ["u2-1", "u2-2", "u2-3", "u2-4", "u2-5", "u2-6"]}, {"t": "Trig: radians, graphs and models 🌊", "d": "Use the unit circle tool until exact values are automatic, then the sinusoid tool and the Ferris wheel and tide word problems. End the week with a mini exam simulation as a baseline.", "lessons": ["u3-1", "u3-2", "u3-3", "u3-4", "u3-5", "u3-6"]}, {"t": "Trig identities and equations", "d": "Proofs written LS to RS, compound and double angles, and equations on 0 ≤ x ≤ 2π. Try the ✍️ Communication questions in Quick Quiz.", "lessons": ["u3-7", "u3-8", "u3-9"]}, {"t": "Exponentials and logarithms 🧪", "d": "Log laws, equations with restrictions written first, and the growth, decay and log-scale word problems.", "lessons": ["u4-1", "u4-2", "u4-3", "u4-4", "u4-5", "u4-6", "u4-7"]}, {"t": "Characteristics of functions 🔀", "d": "Rates of change with the secant tool, then combining, composing, inverting and transforming functions. Finish with a mixed 15-question quiz.", "lessons": ["u5-1", "u5-2", "u5-3", "u5-4", "u5-5", "u5-6", "u5-7", "u5-8"]}, {"t": "Exam preparation 🏔", "d": "A full 25-question exam simulation early in the week, review every miss, rewrite the Cheatsheet from memory, retake quizzes for your weakest unit, then a second full simulation. Light review only the day before.", "lessons": []}];
+MHF4U.PLAN8 = [{"t": "Polynomial functions 📈", "d": "Lessons 1.1 to 1.4 and the Unit 1 worked examples, then two short Unit 1 quizzes starting at Knowledge.", "lessons": ["u1-1", "u1-2", "u1-3", "u1-4"]}, {"t": "Polynomial equations and inequalities", "d": "Division, factoring, families and sign charts. Practise with the sign-chart tool and the box and profit word problems, then a 10-question Unit 1 quiz including word problems.", "lessons": ["u1-5", "u1-6", "u1-7", "u1-8", "u1-9"]}, {"t": "Rational functions ➗", "d": "All seven Unit 2 lessons across the week, a Unit 2 quiz every other day, and the rational graphing tool.", "lessons": ["u2-1", "u2-2", "u2-3", "u2-4", "u2-5", "u2-6", "u2-7"]}, {"t": "Trig: radians, graphs and models 🌊", "d": "Use the unit circle tool until exact values are automatic, then the sinusoid tool and the Ferris wheel and tide word problems. End the week with a mini exam simulation as a baseline.", "lessons": ["u3-1", "u3-2", "u3-3", "u3-4", "u3-5", "u3-6"]}, {"t": "Trig identities and equations", "d": "Proofs written LS to RS, compound and double angles, equations on 0 ≤ x ≤ 2π, and “when does it happen?” questions from sinusoidal models. Try the ✍️ Communication questions in Quick Quiz.", "lessons": ["u3-7", "u3-8", "u3-9", "u3-10"]}, {"t": "Exponentials and logarithms 🧪", "d": "Log laws, equations with restrictions written first, the growth, decay and log-scale word problems, and building a model from two data points.", "lessons": ["u4-1", "u4-2", "u4-3", "u4-4", "u4-5", "u4-6", "u4-7", "u4-8"]}, {"t": "Characteristics of functions 🔀", "d": "Rates of change with the secant tool, then combining, composing, inverting and transforming functions, and comparing how each family grows. Finish with a mixed 15-question quiz.", "lessons": ["u5-1", "u5-2", "u5-3", "u5-4", "u5-5", "u5-6", "u5-7", "u5-8", "u5-9"]}, {"t": "Exam preparation 🏔", "d": "A full 25-question exam simulation early in the week, review every miss, rewrite the Cheatsheet from memory, retake quizzes for your weakest unit, then a second full simulation. Light review only the day before.", "lessons": []}];
 
 
 /* Guided multi-step problems: the student enters each intermediate value, so a wrong method shows up at the step it happens. */

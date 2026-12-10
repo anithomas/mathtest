@@ -1,6 +1,11 @@
 # Weekly content log
 
 
+## 2026-12-10 (new Grade 12 lessons)
+Eleven new lessons, each with a worked example, a "watch out" note and a check question, added to the 8-week and 4-week plans and to the unit concept maps. All numbers recomputed by hand and in a calculator.
+- **SCH4U** (41→47): 1.10 physical properties of organic compounds; 4.8 the reaction quotient Q; 4.9 acidic, basic and neutral salts; 4.10 buffers; 4.11 predicting precipitates (Q vs K_sp, common-ion effect); 5.7 corrosion and its prevention. The Unit 5 concept map's corrosion box now opens 5.7.
+- **MHF4U** (38→43): 1.9 polynomial word problems (box, revenue, profit); 2.7 rational word problems (average cost, mixtures, work rates); 3.10 using a sinusoidal model ("when does it happen?"); 4.8 an exponential model from two data points; 5.9 comparing how function families grow.
+
 ## 2026-12-09 (chalkboard lesson films)
 Seven short silent chalkboard films (1280×720, 30 fps, 23–36 s), each with a poster and a text description, using the SCH4U lesson-video pattern (no autoplay, `preload="none"`). Each writes a common mistake in a pupil's hand, wipes it, and writes the correct idea in the same place, then shows the evidence on a second board. Source and render script in `films/chalk/` (engine from the Lemo-Opuscar Chalkboard style, MIT).
 - SCH4U 2.12: how sodium and chlorine become ions (`SCH4U/media/ions-chalk.*`).
