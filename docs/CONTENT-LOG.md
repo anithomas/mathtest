@@ -1,6 +1,14 @@
 # Weekly content log
 
 
+## 2026-12-10 (interactives and films on the hardest topics)
+Picked where students most often go wrong, one or two additions per course, kept light (plain SVG and native sliders, no new libraries; films are silent ~400 KB MP4s that never autoplay).
+- **SCH4U**: "Buffer vs water" model (lesson 4.10 and the Interactive models list), exact charge-balance pH; chalkboard film on Q vs K (lesson 4.8, `media/qk`).
+- **MHF4U**: Ferris-wheel model, when is the rider above a height (lesson 3.10, and the Study Hub now has an Interactive models section); chalkboard film on log(ab) = log a + log b (lesson 4.4, `media/logs`). MHF4U lessons now support `vid` and `model`, like SCH4U.
+- **MPT**: "Scale a rectangle" slider (Spatial Sense) showing perimeter × k and area × k²; chalkboard film "double the sides, double the area?" (`media/area`).
+- **LMCA**: "Up, then down by the same percent" slider (Number Sense, after the percent film).
+- The audit script now tests the MPT and LMCA sliders and the SCH4U buffer pH.
+
 ## 2026-12-10 (new Grade 12 lessons)
 Eleven new lessons, each with a worked example, a "watch out" note and a check question, added to the 8-week and 4-week plans and to the unit concept maps. All numbers recomputed by hand and in a calculator.
 - **SCH4U** (41→47): 1.10 physical properties of organic compounds; 4.8 the reaction quotient Q; 4.9 acidic, basic and neutral salts; 4.10 buffers; 4.11 predicting precipitates (Q vs K_sp, common-ion effect); 5.7 corrosion and its prevention. The Unit 5 concept map's corrosion box now opens 5.7.

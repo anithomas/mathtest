@@ -77,7 +77,10 @@ All SCH4U content is in the `SCH4U` object inside `SCH4U/index.html`:
   appear at the top of their lessons. They are ordinary self-hosted MP4 files in `SCH4U/media/` (with a JPEG poster),
   so the page loads no extra library or third-party service. They never autoplay, have player controls, and each has
   a "Text description of the animation" under it. A lesson gets one by adding `vid:{f,alt,desc}` to its entry in
-  `SCH4U.LESSONS`. The source is a Remotion project in `remotion/` (see its README to re-render).
+  `SCH4U.LESSONS`. The source is a Remotion project in `remotion/` (see its README to re-render). Two more are
+  silent chalkboard films (2.12 ions, 4.8 Q vs K), source in `films/chalk/`.
+- **Buffer vs water** (lesson 4.10 and the Interactive models list): add strong acid or base to a buffer and to pure
+  water and compare the pH curves; the shaded band shows the buffer's capacity (exact charge-balance pH).
 - **Guided problems** (Study Hub, `SCH4U.GUIDED`): 6 multi-step problems (ICE tables, weak-acid pH, Hess's law,
   calorimetry, redox balancing, redox titration) in which the student enters every intermediate value. Wrong
   steps show a hint, and "Show me" appears after two misses.

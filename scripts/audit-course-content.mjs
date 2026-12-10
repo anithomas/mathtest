@@ -72,6 +72,44 @@ function testEquilibriumWidget(html) {
   } catch (error) { check(false, `SCH4U: equilibrium graph interaction runs (${error.message})`); }
 }
 
+function testScaleWidget(html){
+  const name = 'wireMptScaleModel', fn = extractFunction(html, name);
+  check(Boolean(fn), 'MPT: scale-factor interaction function is present');
+  if (!fn) return;
+  const svg = { innerHTML: '', attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } };
+  const nodes = { '#mpt-scale-k': { value: '2', oninput: null }, '#mpt-scale-svg': svg, '#mpt-scale-k-out': { value: '' }, '#mpt-scale-readout': { innerHTML: '' } };
+  const context = { $: selector => nodes[selector] };
+  try {
+    vm.runInNewContext(fn, context); vm.runInNewContext(`${name}()`, context);
+    check(/Area 6 → 24 \(× 4/.test(nodes['#mpt-scale-readout'].innerHTML), 'MPT: scale factor 2 multiplies the area by 4');
+    nodes['#mpt-scale-k'].value = '3'; nodes['#mpt-scale-k'].oninput();
+    check(/Area 6 → 54 \(× 9/.test(nodes['#mpt-scale-readout'].innerHTML) && svg.attrs['aria-label'].includes('9 by 6'), 'MPT: scale factor 3 updates the area and the drawing');
+  } catch (error) { check(false, `MPT: scale-factor interaction runs (${error.message})`); }
+}
+
+function testPercentWidget(html){
+  const name = 'wireLmcaPercentModel', fn = extractFunction(html, name);
+  check(Boolean(fn), 'LMCA: percent up-and-down interaction function is present');
+  if (!fn) return;
+  const svg = { innerHTML: '', attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } };
+  const nodes = { '#lmca-pct': { value: '50', oninput: null }, '#lmca-pct-svg': svg, '#lmca-pct-out': { value: '' }, '#lmca-pct-readout': { innerHTML: '' } };
+  const context = { $: selector => nodes[selector] };
+  try {
+    vm.runInNewContext(fn, context); vm.runInNewContext(`${name}()`, context);
+    check(nodes['#lmca-pct-readout'].innerHTML.includes('<b>$75</b>'), 'LMCA: +50% then −50% ends at $75');
+    nodes['#lmca-pct'].value = '20'; nodes['#lmca-pct'].oninput();
+    check(nodes['#lmca-pct-readout'].innerHTML.includes('<b>$96</b>') && svg.attrs['aria-label'].includes('$96'), 'LMCA: +20% then −20% ends at $96');
+  } catch (error) { check(false, `LMCA: percent interaction runs (${error.message})`); }
+}
+
+async function testModels(){
+  globalThis.window = globalThis.window || {};
+  const sch = await import(new URL('../SCH4U/models.js', import.meta.url));
+  check(Math.abs(sch.bufferPH(0.10, 0) - 4.74) < 0.01, 'SCH4U: equal-amount buffer has pH = pKa');
+  check(Math.abs(sch.bufferPH(0.10, 0.01) - (4.745 + Math.log10(0.11 / 0.09))) < 0.01, 'SCH4U: buffer pH after adding base matches Henderson–Hasselbalch');
+  check(Math.abs(sch.waterPH(0.01) - 12) < 0.01 && Math.abs(sch.waterPH(-0.01) - 2) < 0.01, 'SCH4U: pure-water pH after strong acid or base is correct');
+}
+
 for (const [file, name, marker, variable] of courses) {
   const html = fs.readFileSync(file, 'utf8');
   const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
@@ -151,8 +189,12 @@ for (const [file, name, marker, variable] of courses) {
   if (data.LESSONS) console.log(`  ${data.LESSONS.length} lessons, ${data.WORKED?.length ?? 0} worked examples`);
   if (name === 'MPT') testFractionWidget(html, 'wireMptFractionModel', 'mpt');
   if (name === 'LMCA') testFractionWidget(html, 'wireLmcaFractionModel', 'lmca');
+  if (name === 'MPT') testScaleWidget(html);
+  if (name === 'LMCA') testPercentWidget(html);
   if (name === 'SCH4U') testEquilibriumWidget(html);
 }
+
+await testModels();
 
 if (failures) {
   console.error(`\nAudit failed: ${failures} issue(s).`);

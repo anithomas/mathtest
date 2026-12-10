@@ -382,6 +382,12 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
 }
 @media(max-width:520px){nav.tabs{gap:0;padding-left:2px;padding-right:2px}nav.tabs button{flex:1 1 0;min-width:0;font-size:.6rem;padding:6px 1px;line-height:1.15;text-align:center}nav.tabs button svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- lesson films ---------- */
+.lm-vid{margin:12px 0}
+.lm-vid video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#0b1f3a}
+.lm-vid figcaption{font-size:.88rem;color:var(--ink-soft);margin-top:6px}
+.lm-vid-desc{font-size:.9rem;margin-top:4px}
+.lm-vid-desc summary{cursor:pointer;color:var(--teal-deep);font-weight:600}
 /* ---------- interactive models (models.js) ---------- */
 .mdl-controls{display:grid;gap:10px;margin:10px 0}
 .mdl-controls.two{grid-template-columns:1fr 1fr}
@@ -890,6 +896,7 @@ MHF4U.LESSONS = [
  watch:'For y = log(5 − x), the argument must be positive: 5 − x > 0, so x < 5.',
  check:{p:'What is the domain of y = log(5 − x)?',o:['x > 5','x < 5','x > −5','all real numbers'],a:1,why:'5 − x > 0 gives x < 5.'}},
 {id:'u4-4',u:'u4',mx:["mx-log-laws"],t:'Laws of logarithms',
+ vid:{f:'logs',alt:'Animation: is log a + log b the same as log(a + b)?',desc:'A chalkboard asks what log a + log b equals. A pupil writes log(a + b). That is wiped and replaced with log(a × b), with the a, × and b in orange, and the line "adding logs = multiplying". The second board checks it with numbers: log 100 + log 1000 = 2 + 3 = 5, and log(100 × 1000) = log 100000 = 5, which matches. In the pupil\'s hand: but log 1100 is only about 3, so log(a + b) does not work.'},
  big:'Because logs are exponents, the exponent laws turn into log laws. They let you combine several logs into one, or split one log apart.',
  how:['Product: log_{b}(xy) = log_{b} x + log_{b} y.','Quotient: log_{b}({x|y}) = log_{b} x − log_{b} y.','Power: log_{b}(x^{n}) = n log_{b} x.','Change of base: log_{b} x = {log x|log b}, for calculator work.'],
  ex:{p:'Evaluate log_{2} 12 + log_{2} 6 − log_{2} 9.',s:['Combine: log_{2}({12 × 6|9}).','= log_{2}({72|9}) = log_{2} 8.','= 3.']},
@@ -978,6 +985,7 @@ MHF4U.LESSONS = MHF4U.LESSONS.concat([
  watch:'You may multiply an inequality by x here only because x > 0 (you cannot print a negative number of booklets). If the sign of the denominator is unknown, use a sign chart instead.',
  check:{p:'One pump fills a tank in 6 h and a second pump fills it in 3 h. How long do they take working together?',o:['4.5 h','2 h','9 h','3 h'],a:1,why:'{1|6} + {1|3} = {1|6} + {2|6} = {3|6} = {1|2} of the tank per hour, so together they take 2 h.'}},
 {id:'u3-10',u:'u3',t:'Using a sinusoidal model: when does it happen?',
+ model:'ferris',
  big:'Once you have a model such as h(t) = −10 cos({π|20}t) + 12, you can answer "when?" questions by solving a trig equation and "for how long?" questions by subtracting the times. The model repeats, so there are usually two times in each cycle.',
  how:['Set the model equal to the value and isolate the trig ratio, for example cos({π|20}t) = −0.5.','Find every angle in one cycle. Use special angles, or the inverse key with the calculator in radian mode. For cosine the two angles are θ and 2π − θ; for sine they are θ and π − θ.','Divide by k to turn each angle into a time. Add whole periods for later cycles.','For "how long above (or below) a value", find the two times in one cycle and subtract.','Answer in context, with units.'],
  ex:{p:'On the Ferris wheel h(t) = −10 cos({π|20}t) + 12 (h in metres, t in seconds), when are you first 17 m above the ground, and how long in each turn are you higher than 17 m?',s:['17 = −10 cos({π|20}t) + 12, so cos({π|20}t) = −0.5.','In one cycle, cos θ = −0.5 at θ = {2π|3} and θ = {4π|3}.','t = {20θ|π}: t = {40|3} ≈ 13.3 s and t = {80|3} ≈ 26.7 s.','You first reach 17 m after about 13.3 s. You are above 17 m from 13.3 s to 26.7 s, about 13.3 s in each 40 s turn.']},
@@ -3275,8 +3283,8 @@ function wireGuided(){
 }
 
 /* ================= interactive models (loaded from models.js) ================= */
-const MODEL_LIST = [];
-let modelSel = "energy", modelsMod = null;
+const MODEL_LIST = [["ferris", "🎡 Ferris wheel: when is it high?"]];
+let modelSel = "ferris", modelsMod = null;
 let modelBumpAt = 0;
 function mountModels(){
   if (!adminMode && views.querySelector("[data-model]") && Date.now() - modelBumpAt > 60000){ modelBumpAt = Date.now(); LMUsage.bump(store, "model"); persist(); }
@@ -3655,12 +3663,21 @@ const CL = LMClinic.create({
 });
 const lessonCheck = {};
 const workedShown = {};
+/* Short self-hosted chalkboard animation (source: /films/chalk). Never autoplays; has controls, a poster and a text description. */
+function videoHTML(v){
+  const src = "/MHF4U/media/" + v.f;
+  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>🎬 Watch:</b> ${M(v.alt)}</figcaption>
+    <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
+}
 function lessonHTML(l){
   const c = lessonCheck[l.id], done = !!store.lessons[l.id];
   return `<div class="acc sub" data-lid="${l.id}"><button><span>${done ? "✔ " : ""}${l.u.slice(1)}.${l.id.split("-")[1]} · ${M(l.t)}</span><span class="chev">›</span></button><div class="body">
     <p class="big">${M(l.big)}</p>
+    ${l.vid ? videoHTML(l.vid) : ""}
     <h4>How to do it</h4><ol class="steps">${l.how.map(s => `<li class="m">${M(s)}</li>`).join("")}</ol>
     <div class="example"><h4 style="margin-top:0">Example</h4><p class="m" style="font-weight:600">${M(l.ex.p)}</p><ol class="steps">${l.ex.s.map(s => `<li class="m">${M(s)}</li>`).join("")}</ol></div>
+    ${l.model ? `<div class="mdlbox" style="margin:10px 0"><h4 style="margin-top:0">🔬 Try it</h4><div data-model="${l.model}"></div></div>` : ""}
     <div class="explain bad"><b>⚠️ Watch out.</b> <span class="m">${M(l.watch)}</span></div>
     ${CL.blockHTML(l.id, l.mx)}
     <div class="qcheck"><h4 style="margin-top:0">Quick check</h4><p class="m">${M(l.check.p)}</p><div class="opts" style="margin-top:8px">${l.check.o.map((o, i) => {
