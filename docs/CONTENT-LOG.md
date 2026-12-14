@@ -1,5 +1,42 @@
 # Weekly content log
 
+## 2026-12-14 (weekly content refresh)
+MHF4U 317→327, MCR3U 250→258, SCH4U 366→376. One indirect Challenge (`h2:1`, `ind:1`) and one Knowledge question per unit. All numeric answers independently recomputed in Python (sympy) and checked against the page data; none dropped.
+
+**MHF4U** (`w261214h01`–`h10`)
+- h01 (u1): extend a finite-difference table to f(6)
+- h02 (u1): identify the odd function
+- h03 (u2): k values giving exactly one asymptote
+- h04 (u2): asymptotes of a linear rational function
+- h05 (u3): sum of x where 2cos²x − cos x = 1
+- h06 (u3): sin(11π/6) times cos(5π/3)
+- h07 (u4): intersection of 2^(x+1)+2^x with 3^x
+- h08 (u4): solve 5^x = 40 with logarithms
+- h09 (u5): point on transformed graph using 180° symmetry
+- h10 (u5): evaluate composite g(f(3)) with radical
+
+**MCR3U** (`w261214f01`–`f08`)
+- f01 (u1): parabola minimum from two equal outputs
+- f02 (u1): range of a downward parabola
+- f03 (u2): culture count halfway between two readings
+- f04 (u2): properties of y = 3(0.5)^x
+- f05 (u3): geometric series sum from t2 and t5
+- f06 (u3): sum of first 20 arithmetic terms
+- f07 (u4): distance between cars from depression angles
+- f08 (u4): obtuse angle from sin θ = 0.6
+
+**SCH4U** (`w261214c01`–`c10`)
+- c01 (u1): ester hydrolysing to a secondary alcohol
+- c02 (u1): IUPAC name of branched pentanol
+- c03 (u2): cis versus trans dichloroethene boiling point
+- c04 (u2): molecular shape of PCl3
+- c05 (u3): methanol mass from calorimetry with heat loss
+- c06 (u3): units of a second-order rate constant
+- c07 (u4): buffer pH after adding HCl
+- c08 (u4): hydroxide concentration from pH 9.40
+- c09 (u5): identify salt from electrolysis observations
+- c10 (u5): oxidation number of iodine in iodate
+
 
 ## 2026-12-10 (interactives and films on the hardest topics)
 Picked where students most often go wrong, one or two additions per course, kept light (plain SVG and native sliders, no new libraries; films are silent ~400 KB MP4s that never autoplay).
