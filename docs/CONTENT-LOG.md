@@ -1,5 +1,42 @@
 # Weekly content log
 
+## 2026-12-21 (weekly content refresh)
+MHF4U 327→337, MCR3U 258→266, SCH4U 376→386. One indirect Challenge (`h2:1`, `ind:1`) and one Application question per unit. All numeric answers independently recomputed in Python (sympy) and checked against the page data; several first-draft questions were swapped out before shipping because they duplicated existing ones.
+
+**MHF4U** (`w261221h01`–`h10`)
+- h01 (u1): cubic with two intercepts, find f(0)
+- h02 (u1): count distinct x-intercepts of factored polynomial
+- h03 (u2): x-intercept from asymptote and a point
+- h04 (u2): solve 1/x + 1/(x+2) = 3/4
+- h05 (u3): second time sinusoidal height equals 2.5
+- h06 (u3): rim speed of wheel at 120 rpm
+- h07 (u4): intersection of sum of logs with y = 3
+- h08 (u4): quadratic in 3^x, reject negative
+- h09 (u5): point through reflection, stretch, shift
+- h10 (u5): zeros of f(2x − 4) from zeros of f
+
+**MCR3U** (`w261221f01`–`f08`)
+- f01 (u1): reflected restricted parabola, reject extra root
+- f02 (u1): simplify f(a + 1) − f(a)
+- f03 (u2): decay percent remaining after 25 hours
+- f04 (u2): simplify ratio of powers of 3
+- f05 (u3): 5th term from geometric series sum
+- f06 (u3): recursive sequence t_n = 3t_{n−1} − 2
+- f07 (u4): sum of two ambiguous-case side lengths
+- f08 (u4): distance between hikers, cosine law
+
+**SCH4U** (`w261221c01`–`c10`)
+- c01 (u1): identify alcohol from dehydration and oxidation clues
+- c02 (u1): reactants forming propyl ethanoate
+- c03 (u2): nitrate ion average N−O bond order
+- c04 (u2): count sigma bonds in but-1-en-3-yne
+- c05 (u3): rate from reaction orders by description
+- c06 (u3): ethanol combustion from enthalpies of formation
+- c07 (u4): Ksp of Mg(OH)2 from pH
+- c08 (u4): pH of benzoic acid solution
+- c09 (u5): oxygen mass from copper electrolysis
+- c10 (u5): spontaneous redox reaction from potentials
+
 ## 2026-12-14 (weekly content refresh)
 MHF4U 317→327, MCR3U 250→258, SCH4U 366→376. One indirect Challenge (`h2:1`, `ind:1`) and one Knowledge question per unit. All numeric answers independently recomputed in Python (sympy) and checked against the page data; none dropped.
 
