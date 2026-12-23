@@ -1,0 +1,14 @@
+{
+  "name": "mathtest-studio-films",
+  "private": true,
+  "type": "module",
+  "description": "Lesson films with 3D objects, a voice, sound effects and captions",
+  "scripts": {
+    "film": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "hyperframes": "0.10.66",
+    "three": "^0.188.0"
+  }
+}

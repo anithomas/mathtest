@@ -1099,7 +1099,7 @@ SCH4U.LESSONS = SCH4U.LESSONS.concat([
  watch:'A species that appears as a product in one step and a reactant in a later step is an intermediate — it does not appear in the overall equation or in the rate-determining step\'s rate law unless the mechanism says otherwise.',
  check:{p:'According to the Arrhenius equation, what happens to the rate constant k when a catalyst lowers the activation energy?',o:['k decreases','k is unaffected; only A changes','k increases','k becomes negative'],a:2,why:'k = Ae^{−E_{a}/RT}: a smaller E_{a} makes the exponent less negative, so e^{−E_{a}/RT} — and therefore k — increases.'}},
 /* ---------- Unit 4: Chemical Systems and Equilibrium ---------- */
-{id:'u4-1',u:'u4',t:'Dynamic equilibrium and the equilibrium law',
+{id:'u4-1',u:'u4',vid:{f:'equilibrium',snd:1,alt:'Has the reaction stopped at equilibrium?',desc:'A tank holds 40 moving particles, all red at first. Red can turn blue and blue can turn back. Bars count each colour: red falls and blue rises until they hold still at 10 red and 30 blue. “Has it stopped?” Gold rings then mark each change, and particles are still changing both ways, 3 a second in each direction. The rates are equal, but the amounts are not: this is dynamic equilibrium. K = [blue] ÷ [red] = 30 ÷ 10 = 3.'},t:'Dynamic equilibrium and the equilibrium law',
  big:'Many reactions are reversible and, in a closed system, reach dynamic equilibrium: the forward and reverse reactions continue, but at equal rates, so concentrations stop changing even though both reactions still occur. The equilibrium law expression, K_{eq} = {[products]^{coeff.}|[reactants]^{coeff.}}, uses equilibrium concentrations raised to the power of their balanced-equation coefficients; pure solids and pure liquids are left out because their "concentration" does not change.',
  how:['Make sure the equation is balanced before writing K_{eq}.','Write products over reactants, each concentration raised to its coefficient.','Omit any pure solid or pure liquid (including water as a solvent) from the expression; include all aqueous and gaseous species.','A large K_{eq} (≫1) means the equilibrium favours products; a small K_{eq} (≪1) favours reactants.'],
  ex:{p:'Write the equilibrium law expression for 2SO_{2}(g) + O_{2}(g) ⇌ 2SO_{3}(g).',s:['Products over reactants, each to its coefficient: K_{eq} = {[SO_{3}]^{2}|[SO_{2}]^{2}[O_{2}]}.','All three species are gases, so all three appear in the expression.']},
@@ -3028,8 +3028,8 @@ const workedShown = {};
 /* Short self-hosted animation (rendered from /remotion). Never autoplays; has controls, a poster and a text description. */
 function videoHTML(v){
   const src = "/SCH4U/media/" + v.f;
-  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
-    <figcaption><b>🎬 Watch:</b> ${M(v.alt)}</figcaption>
+  return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt" default>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>${v.snd ? "🔊 Watch and listen:" : "🎬 Watch:"}</b> ${M(v.alt)}</figcaption>
     <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
 }
 function lessonHTML(l){

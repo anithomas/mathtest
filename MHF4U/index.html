@@ -844,7 +844,7 @@ MHF4U.LESSONS = [
  watch:'Multiplying {x + 1|x − 2} ≤ 3 through by (x − 2) flips the answer for every x < 2.',
  check:{p:'Solve {x − 1|x + 4} < 0.',o:['x < −4 or x > 1','−4 < x < 1','−4 ≤ x ≤ 1','x > 1'],a:1,why:'Critical values −4 and 1. The fraction is negative between them. Neither endpoint counts: −4 makes it undefined and 1 makes it 0.'}},
 /* ---------- Unit 3 ---------- */
-{id:'u3-1',u:'u3',model:'radian',mx:["mx-radian-arc"],t:'Radians, arc length and angular velocity',
+{id:'u3-1',u:'u3',vid:{f:'radian',snd:1,alt:'What does one radian look like?',desc:'A strap as long as the wheel’s radius is laid along the rim. The angle it covers is 1 radian, about 57.3°. A second strap, a third strap and another 0.14 of a strap reach exactly half way round, so half a turn, 180°, is π radians. A wheel 1.5 times as big appears beside the first. Its strap is 1.5 times as long, and it covers the same angle, 1 radian. In general, radians = arc length ÷ radius.'},model:'radian',mx:["mx-radian-arc"],t:'Radians, arc length and angular velocity',
  big:'A radian is the angle that cuts off an arc exactly as long as the radius. Once around a circle is 2π radians, so π radians = 180°. Radians make arc length and speed formulas simple.',
  how:['Degrees to radians: multiply by {π|180}. Radians to degrees: multiply by {180|π}.','Arc length: a = rθ, with θ in radians.','Angular velocity: ω = {θ|t}, in radians per second (or minute).','One revolution is 2π radians, so n revolutions per minute is 2πn rad/min.'],
  ex:{p:'Convert 225° to radians. Then find the arc length on a circle of radius 8 cm for θ = {3π|4}.',s:['225 × {π|180} = {5π|4}.','a = rθ = 8 × {3π|4} = 6π ≈ 18.85 cm.']},
@@ -3748,8 +3748,8 @@ const workedShown = {};
 /* Short self-hosted chalkboard animation (source: /films/chalk). Never autoplays; has controls, a poster and a text description. */
 function videoHTML(v){
   const src = "/MHF4U/media/" + v.f;
-  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
-    <figcaption><b>🎬 Watch:</b> ${M(v.alt)}</figcaption>
+  return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt" default>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>${v.snd ? "🔊 Watch and listen:" : "🎬 Watch:"}</b> ${M(v.alt)}</figcaption>
     <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
 }
 function lessonHTML(l){

@@ -1,5 +1,11 @@
 # Weekly content log
 
+## 2026-12-23 (narrated 3D films with sound)
+New film kit in `films/studio/` (HyperFrames, three.js, Kokoro voice): real objects, a spoken explanation, sound effects and captions. No paid services.
+- **MPT**: `cone` (volume, s-3), `marbles` (two events without putting back, d-4). **LMCA**: `pizza` (1/3 or 1/4, n-1; replaces the silent `fractions` film in the lesson).
+- **MHF4U**: `radian` (3.1). **MCR3U**: `halves` (3.5). **MCV4U**: `foldbox` (4.6). **SCH4U**: `equilibrium` (4.1).
+- The lesson player takes `vid: { f, snd: 1, alt, desc }`: sound on and English captions from `<f>.vtt`. Films without `snd` play muted as before. Nothing autoplays.
+
 ## 2026-12-23 (every course to the chemistry standard)
 - **MPT and LMCA**: new study content in `MPT/course.js` and `LMCA/course.js` (see `docs/PREP-KIT.md`). MPT: 32 lessons, 12 worked examples, 7 guided problems, 51 formula cards, 44 terms, 24 Challenge questions, hints on all 258 bank questions. LMCA: 24 lessons, 10 worked examples, 5 guided problems, 40 formula cards, 41 terms, 20 Challenge questions, 25 written questions, hints on all 139 bank questions.
 - **MHF4U**: 5 worked examples (15→20), 21 glossary terms (25→46), 5 new models. **MCR3U**: 4 worked examples (12→16), 12 glossary terms (35→47), 2 new models; all 7 models now also appear inside lessons; film `compress` in lesson 1.3.

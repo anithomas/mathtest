@@ -867,7 +867,7 @@ MCR3U.LESSONS = [
  ex:{p:'Find the sum of the arithmetic series 5 + 9 + 13 + ⋯ + 101.',s:['a = 5, d = 4, last term tₙ = 101.','Find n: 5 + (n − 1)4 = 101 → (n − 1)4 = 96 → n − 1 = 24 → n = 25.','S₂₅ = {25|2}(5 + 101) = {25|2}(106) = 25(53) = 1325.']},
  watch:'Using the wrong n because the last term was never actually solved for — always find n before using the sum formula.',
  check:{p:'Evaluate Σ (n = 1 to 20) of (3n − 1).',ans:610,h:'This is an arithmetic series: at n = 1 the term is 2, and each term increases by 3 as n increases by 1.',s:['At n = 1, the term is 2; at n = 20, the term is 3(20) − 1 = 59. This is arithmetic with a = 2, d = 3, 20 terms.','S₂₀ = {20|2}(2 + 59) = 10(61) = 610.']}},
-{id:'u3-5',u:'u3',model:'series',mx:["mx-geometric-sum"],t:'Geometric series: finite and infinite',
+{id:'u3-5',u:'u3',vid:{f:'halves',snd:1,alt:'Add forever, and never pass 1',desc:'A tray holds exactly 1. A block of chocolate fills {1|2} of it. Then {1|4} fills half of the space left, and {1|8} fills half of what is left after that. Six more pieces follow, and the total reads {1|2}, {3|4}, {7|8}, up to {511|512}. The gap always halves, so the tray never overflows and the total gets as close to 1 as you like. The formula agrees: S = a ÷ (1 − r) = {1|2} ÷ {1|2} = 1. It works only if −1 < r < 1.'},model:'series',mx:["mx-geometric-sum"],t:'Geometric series: finite and infinite',
  big:'A finite geometric series can be summed with a formula instead of adding every term. An infinite geometric series only has a finite sum when |r| < 1 — otherwise the terms don’t shrink and the sum grows without bound.',
  how:['Finite: Sₙ = {a(r^{n} − 1)|r − 1} (the equivalent {a(1 − r^{n})|1 − r} gives the same value).','Infinite: check |r| < 1 first. If it holds, S∞ = {a|1 − r}. If not, the series diverges (it has no sum).','Identify a and r directly from the first few terms.','A repeating decimal like 0.777… is a geometric series in disguise (a = 0.7, r = 0.1).'],
  ex:{p:'Find the sum of 4 + 2 + 1 + {1|2} + ⋯ to 8 terms, and find the sum to infinity.',s:['a = 4, r = {1|2}.','S₈ = {4(0.5^{8} − 1)|0.5 − 1} = {4(0.00390625 − 1)|−0.5} = 7.96875, which is {255|32}.','Since |{1|2}| < 1, S∞ = {4|1 − 0.5} = {4|0.5} = 8.']},
@@ -3549,8 +3549,8 @@ const workedShown = {};
 /* Short self-hosted chalkboard animation (source: /films/chalk). Never autoplays; has controls, a poster and a text description. */
 function videoHTML(v){
   const src = "/MCR3U/media/" + v.f;
-  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
-    <figcaption><b>🎬 Watch:</b> ${M(v.alt)}</figcaption>
+  return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt" default>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>${v.snd ? "🔊 Watch and listen:" : "🎬 Watch:"}</b> ${M(v.alt)}</figcaption>
     <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
 }
 function lessonHTML(l){

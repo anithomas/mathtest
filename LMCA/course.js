@@ -17,7 +17,7 @@ window.PREP = {
   ],
   LESSONS: [
     /* ---- Number ---- */
-    { id: "n-1", u: "n", t: "Fractions, decimals and percents", mx: ["mx-decimal-order", "mx-percent-decimal"], vid: { f: "fractions", alt: "Which is bigger, 1/3 or 1/4?", desc: "A chalkboard asks: 1/3 or 1/4? A pupil writes “1/4, 4 is bigger!” The answer is wiped and replaced: 1/3 is bigger, because more parts means smaller parts. On the second board two equal bars are drawn, one cut into 3 equal parts and one into 4, with one part of each shaded. A line dropped from the end of the third shows it reaches past the quarter: with the same whole, 1/3 > 1/4." },
+    { id: "n-1", u: "n", t: "Fractions, decimals and percents", mx: ["mx-decimal-order", "mx-percent-decimal"], vid: { f: "pizza", snd: 1, alt: "Which slice is bigger, 1/3 or 1/4?", desc: "Two pizzas are exactly the same size. One is cut into 3 equal slices and the other into 4. The guess “{1|4}?” appears, because 4 is more than 3. Then one slice of each moves to a plate and the {1|4} slice is laid on top of the {1|3} slice. Part of the third sticks out, marked “extra”, so {1|3} > {1|4}. More slices from the same pizza means smaller slices." },
       big: "They're three ways to write the same amount. To compare, put everything in one form.",
       how: ["Fraction to decimal: divide the top by the bottom, or rename it over 10 or 100.", "Decimal to percent: multiply by 100. 0.07 is 7%, and 0.7 is 70%.", "Comparing decimals: give them the same number of places first.", "Learn the common ones: {1|2} = 50%, {1|4} = 25%, {1|5} = 20%, {1|8} = 12.5%."],
       ex: { p: "Order {3|5}, 0.58 and 62% from least to greatest.", s: ["Use percents: {3|5} = {60|100} = 60%.", "0.58 = 58%.", "Order: 0.58, {3|5}, 62%."] },
