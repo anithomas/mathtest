@@ -170,7 +170,12 @@ function score(id) {
     if (q.dx) for (const k of Object.keys(q.dx)) if (+k === q.a || !q.o?.[k]) bad.push(`${q.id}: "why this is tempting" is on choice ${k}, which is ${+k === q.a ? 'the right answer' : 'not a choice'}`);
     if (q.t === 'write' && !(q.chk?.length >= 2)) bad.push(`${q.id}: written question needs a checklist of at least 2 points`);
     if (q.t === 'num' && Math.abs(q.ans) < 0.01 && q.ans !== 0 && !q.tol) bad.push(`${q.id}: answer ${q.ans} is smaller than the default tolerance, so 0 would be marked right; set tol`);
+    // choices are shuffled on the page, so a letter or a position points at the wrong one
+    const pointer = q.t === 'mc' && !/\boption [A-D]\b/i.test(q.p) && JSON.stringify([q.h, q.s, q.dx, q.n]).match(/\b(?:options?|choices?|answers?) \(?[A-D]\b|\b(?:first|second|third|fourth|last) (?:option|choice|answer)\b/i);
+    if (pointer) bad.push(`${q.id}: says "${pointer[0]}", but choices are shuffled; name the choice by its content`);
   }
+  const loose = Q.filter(q => q.t === 'num' && !q.tol && q.ans && (Math.abs(q.ans) < 0.1 || (Number.isInteger(q.ans) && Math.abs(q.ans) >= 1000)));
+  if (loose.length) warn.push(`default tolerance may be too loose (small decimal, or a large whole number whose neighbours are accepted): ${loose.map(q => `${q.id} = ${q.ans} ± ${+tolOf(q).toPrecision(2)}`).join(', ')}`);
   for (const g of d.GUIDED || []) {
     if (!(g.steps?.length >= 3)) bad.push(`guided ${g.id}: needs at least 3 steps`);
     (g.steps || []).forEach((s, i) => { if (!Number.isFinite(s.ans) || !s.h || !s.why) bad.push(`guided ${g.id} step ${i + 1}: needs a number, a hint and a reason`); });

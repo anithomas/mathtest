@@ -283,8 +283,12 @@ edit('index.html', d => {
   if (grid < 0 || pos < 0) return d.fail('course grid not found');
   const card = `<a class="course available" href="/${ID}/" data-coll="${COLL}" data-lessons="0" data-questions="0"><div class="course-top"><span class="icon" aria-hidden="true">${html(spec.icon)}</span><span class="badge">AVAILABLE</span></div><h4>${html(spec.subject)} · ${ID}</h4><span class="stream">${html(spec.stream)}</span><p>${html(spec.cardBlurb)}</p><div class="course-stats" aria-label="0 lessons, 0 practice questions, 0 worked examples"><div><strong>0</strong><span>lessons</span></div><div><strong>0</strong><span>practice questions</span></div><div><strong>0</strong><span>worked examples</span></div></div><div class="course-progress" data-progress-slot></div><p class="course-includes"><b>Also includes:</b> 5/10/15-question quick quizzes, ${full}-question full and ${mini}-question mini exam simulations, ${html(spec.cardIncludes)}</p><div class="course-bottom"><span>View course preview</span><span class="path">/${ID}/ →</span></div></a>\n        `;
   const start = d.s.lastIndexOf('\n', pos) + 1, indent = d.s.slice(start, pos);
-  if (new RegExp(`course soon"[^\\n]*${ID}`).test(d.s)) notes.push(`index.html: a "coming soon" card still names ${ID}; update or remove it`);
+  // a "coming soon" card for this course alone is replaced by the real card; one that names several courses needs a person
+  // (start was measured above, so the card is removed after the new one is placed)
+  const soonCard = new RegExp(`\\n[^\\n]*<div class="course soon"[^\\n]*<h4>${ID}</h4>[^\\n]*`);
+  if (!soonCard.test(d.s) && new RegExp(`course soon"[^\\n]*${ID}`).test(d.s)) notes.push(`index.html: a "coming soon" card still names ${ID}; update or remove it`);
   d.s = pos === close ? d.s.slice(0, start) + '        ' + card.trimEnd() + '\n' + indent + d.s.slice(pos) : d.s.slice(0, pos) + card + d.s.slice(pos);
+  d.s = d.s.replace(soonCard, '');
 }, `href="/${ID}/"`);
 edit('404.html', d => {
   d.one('</script>', `  if (/^\\/${COLL}(\\/|$)/i.test(location.pathname) && !/^\\/${ID}\\//.test(location.pathname)) location.replace("/${ID}/" + location.hash);\n</script>`);
