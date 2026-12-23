@@ -70,7 +70,10 @@ async function open(viewport) {
   return page;
 }
 const tab = (page, v) => page.click(`nav.tabs [data-view="${v}"]`);
-const shot = async (page, name) => { if (shots) await page.screenshot({ path: path.join(shots, `${id}-${name}.png`), fullPage: true }); };
+const shot = async (page, name, sel) => { // the whole page, or one section: a page with every unit open is too tall to look at
+  if (!shots) return; const file = { path: path.join(shots, `${id}-${name}.png`) };
+  if (sel) await page.locator(sel).first().screenshot(file); else await page.screenshot({ ...file, fullPage: true });
+};
 const noSideways = async page => { const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (over > 1) fail(`page scrolls sideways by ${over}px`); };
 const badText = async (page, sel) => { // a text piece that is only "undefined" is a bug; "the slope is undefined" is maths
   const t = await page.locator(sel).first().innerText(), m = t.match(/\bNaN\b|\[object|[^\n]{0,40}[\^_]\{[^\n]{0,20}/);
@@ -122,12 +125,12 @@ else if (part === 'study') {
     for (const b of await page.locator(`[data-sec="${u}"] [data-wa]`).evaluateAll(b => b.map(x => x.dataset.wa))) await page.click(`[data-wa="${b}"]`);
     for (const m of await page.locator(`[data-sec="${u}"] [data-model]`).evaluateAll(e => e.map(x => x.dataset.model))) await exercise(`[data-sec="${u}"] [data-model="${m}"]`, `in-lesson model "${m}"`);
     if (!(await page.locator(`[data-sec="${u}"]`).locator('video, .mdl-play, [data-moves]').count())) fail('nothing in this unit moves: add a film or a model with a Play button');
-    await shot(page, `unit-${u}`);
+    await shot(page, `unit-${u}`, `[data-sec="${u}"]`);
   });
   await step('lesson quick check', async () => { await openSec(data.units[0]); await page.locator('[data-lc]').first().click(); if (!(await page.locator('.qcheck .explain').count())) fail('no feedback after answering'); });
   await step('mark lesson done', async () => { await page.locator('[data-ldone]').first().click(); });
-  await step('interactive models', async () => { if (!(await openSec('models'))) return; for (const k of await page.locator('[data-msel]').evaluateAll(b => b.map(x => x.dataset.msel))) { where = `model ${k}`; await page.click(`[data-msel="${k}"]`); await page.waitForTimeout(120); await exercise(`[data-sec="models"] [data-model="${k}"]`, k); await shot(page, `model-${k}`); } });
-  await step('tools', async () => { if (!(await openSec('tools'))) return; for (const k of await page.locator('[data-tool]').evaluateAll(b => b.map(x => x.dataset.tool))) { where = `tool ${k}`; await page.click(`[data-tool="${k}"]`); if ((await badText(page, '#toolbox')).length < 60) fail('almost empty'); for (const r of await page.locator('#toolbox input[type=range]').all()) await r.evaluate(e => { e.value = e.max; e.dispatchEvent(new Event('input', { bubbles: true })); }); await badText(page, '#toolbox'); await shot(page, `tool-${k}`); } });
+  await step('interactive models', async () => { if (!(await openSec('models'))) return; for (const k of await page.locator('[data-msel]').evaluateAll(b => b.map(x => x.dataset.msel))) { where = `model ${k}`; await page.click(`[data-msel="${k}"]`); await page.waitForTimeout(120); await exercise(`[data-sec="models"] [data-model="${k}"]`, k); await shot(page, `model-${k}`, '[data-sec="models"]'); } });
+  await step('tools', async () => { if (!(await openSec('tools'))) return; for (const k of await page.locator('[data-tool]').evaluateAll(b => b.map(x => x.dataset.tool))) { where = `tool ${k}`; await page.click(`[data-tool="${k}"]`); if ((await badText(page, '#toolbox')).length < 60) fail('almost empty'); for (const r of await page.locator('#toolbox input[type=range]').all()) await r.evaluate(e => { e.value = e.max; e.dispatchEvent(new Event('input', { bubbles: true })); }); await badText(page, '#toolbox'); await shot(page, `tool-${k}`, '[data-sec="tools"]'); } });
   await step('guided problems', async () => { if (!(await openSec('guided'))) return; for (const g of data.guided) { where = `guided ${g.id}`; await page.click(`[data-gsel="${g.id}"]`); for (const a of g.ans) { await page.fill('#gd-in', String(a)); await page.click('#gd-check'); } if (!(await page.locator('[data-sec="guided"] .explain.good').count())) fail('correct answers did not solve it'); } });
   await step('Mistake Clinic', async () => { if (!(await openSec('clinic'))) return fail('missing'); await badText(page, '[data-sec="clinic"]'); });
 }
@@ -165,7 +168,7 @@ if (data && part === 'practice') {
 if (part === 'phone') for (const v of views) await step(`phone: tab ${v}`, async () => { await tab(page, v); await noSideways(page); });
 if (data && part === 'phone') {
   for (const u of data.units) await step(`phone: unit ${u}`, async () => { await openSec(u); for (const l of await page.locator(`[data-sec="${u}"] .acc.sub`).all()) if (!(await l.evaluate(e => e.classList.contains('open')))) await l.locator('> button').click(); await noSideways(page); });
-  for (const s of ['models', 'tools', 'guided', 'clinic']) await step(`phone: ${s}`, async () => { if (await openSec(s)) for (const k of await page.locator(`[data-sec="${s}"] [data-msel], [data-sec="${s}"] [data-tool]`).evaluateAll(b => b.map(x => x.dataset.msel ? `[data-msel="${x.dataset.msel}"]` : `[data-tool="${x.dataset.tool}"]`))) { await page.click(k); await page.waitForTimeout(80); await noSideways(page); } await shot(page, `phone-${s}`); });
+  for (const s of ['models', 'tools', 'guided', 'clinic']) await step(`phone: ${s}`, async () => { if (await openSec(s)) for (const k of await page.locator(`[data-sec="${s}"] [data-msel], [data-sec="${s}"] [data-tool]`).evaluateAll(b => b.map(x => x.dataset.msel ? `[data-msel="${x.dataset.msel}"]` : `[data-tool="${x.dataset.tool}"]`))) { await page.click(k); await page.waitForTimeout(80); await noSideways(page); } await shot(page, `phone-${s}`, `[data-sec="${s}"]`); });
 }
 await browser.close(); server.close();
 
