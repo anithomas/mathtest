@@ -1567,7 +1567,8 @@ async function startFirebase(){
         }
       }
       if (!enrolled){
-        try { await cloud.fns.getDoc(cloud.fns.doc(cloud.db, "users", u.uid)); }
+        // The rules let a student read this course's record only when an administrator assigned them to it.
+        try { await cloud.fns.getDoc(cloud.fns.doc(cloud.db, LMCA_COLLECTION, u.uid)); }
         catch(e){
           if (e.code === "permission-denied"){
             showEnrollmentGate(u);
@@ -2557,7 +2558,8 @@ async function renderAdmin(){
   views.innerHTML = `<div class="viewhead"><h2>Admin</h2><p>Manage who can use MathTest Trail. Access is enforced server-side — removals take effect on the person's next sign-in or data sync.</p></div>
   <div class="card"><div class="emptystate">Loading users…</div></div>`;
   const courseInfo = [["MPT", "MPT prep"], ["MHF4U", "Grade 12 · MHF4U"], ["MCV4U", "Grade 12 · MCV4U"], ["SCH4U", "Grade 12 · SCH4U Chemistry"], ["LMCA", "Lakehead Math Competency"], ["MCR3U", "Grade 11 · MCR3U"], ["MDM4U", "Grade 12 · MDM4U Data Management"]];
-  const gradeFor = (course) => ["MHF4U", "MCV4U", "SCH4U", "MDM4U"].includes(course) ? 12 : course === "MCR3U" ? 11 : null;
+  const courseGrade = course => ["MHF4U", "MCV4U", "SCH4U", "MDM4U"].includes(course) ? 12 : course === "MCR3U" ? 11 : null;
+  const { assignedCourses, coursePicker, pickedCourses } = await import("/enrollment.js");
   let rows = [];
   try {
     const snap = await cloud.fns.getDocs(cloud.fns.collection(cloud.db, "allowedUsers"));
@@ -2576,7 +2578,7 @@ async function renderAdmin(){
       profileSnap.forEach(d => profiles.push({ uid: d.id, ...d.data() }));
       enrollmentSnap.forEach(d => enrollments.set(d.id, d.data()));
       profiles.sort((a, b) => String(a.email || "").localeCompare(String(b.email || "")));
-      enrollmentPanel = `<div class="card"><h3 style="margin-bottom:4px">Student enrollments <span class="note">(${profiles.length})</span></h3><p class="note" style="margin:0 0 10px">Grant or revoke course access for registered students. Each course is a separate entitlement.</p>${profiles.length ? profiles.map(p => `<div class="attempt-row"><span><b>${esc(p.email || "")}</b>${p.displayName ? " · " + esc(p.displayName) : ""}<br>${courseInfo.map(([id, label]) => { const r = enrollments.get(p.uid + "__" + id), active = r?.status === "active"; return `<span class="pill ${active ? "teal" : ""}">${esc(label)} · ${active ? "active" : "not enrolled"}</span> <button class="btn soft" data-enroll-action="${active ? "revoke" : "grant"}" data-uid="${esc(p.uid)}" data-course-id="${id}" style="padding:5px 9px;margin:2px">${active ? "Revoke" : "Grant"}</button>`; }).join(" ")}</span></div>`).join("") : `<div class="emptystate">No student profiles yet. Profiles appear after a student joins a course.</div>`}</div><div class="spacer"></div>`;
+      if (profiles.length) enrollmentPanel = `<div class="card"><h3 style="margin-bottom:4px">Student enrollments <span class="note">(${profiles.length})</span></h3><p class="note" style="margin:0 0 10px">Grant or revoke course access for registered students. Each course is a separate entitlement.</p>${profiles.map(p => `<div class="attempt-row"><span><b>${esc(p.email || "")}</b>${p.displayName ? " · " + esc(p.displayName) : ""}<br>${courseInfo.map(([id, label]) => { const r = enrollments.get(p.uid + "__" + id), active = r?.status === "active"; return `<span class="pill ${active ? "teal" : ""}">${esc(label)} · ${active ? "active" : "not enrolled"}</span> <button class="btn soft" data-enroll-action="${active ? "revoke" : "grant"}" data-uid="${esc(p.uid)}" data-course-id="${id}" style="padding:5px 9px;margin:2px">${active ? "Revoke" : "Grant"}</button>`; }).join(" ")}</span></div>`).join("")}</div><div class="spacer"></div>`;
     } catch(e){ enrollmentPanel = `<div class="errbox">Couldn't load enrollment roster: ${esc(e.message)}</div>`; }
   }
   views.innerHTML = `
@@ -2586,10 +2588,10 @@ async function renderAdmin(){
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <input id="ad-email" type="email" placeholder="their.email@gmail.com" style="flex:1;min-width:220px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--font-body)">
       <input id="ad-name" type="text" placeholder="Name (optional)" style="width:160px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--font-body)">
-      <select id="ad-course" style="padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--font-body)">${courseInfo.map(([id, label]) => `<option value="${id}">${esc(label)}</option>`).join("")}</select>
       <label style="font-size:.85rem;display:flex;align-items:center;gap:5px"><input type="checkbox" id="ad-admin"> admin</label>
       <button class="btn primary" id="ad-add" style="padding:10px 20px">Add</button>
     </div>
+    <div id="ad-courses">${coursePicker(courseInfo, [COURSE_ID], "Courses this student can open")}</div>
     <p class="note" style="margin-top:8px">Must be the Google account email they'll sign in with.</p>
   </div>
   ${enrollmentPanel}
@@ -2598,11 +2600,9 @@ async function renderAdmin(){
     <h3 style="margin-bottom:4px">Allowed users <span class="note">(${rows.length})</span></h3>
     ${rows.length ? rows.map(r => `
       <div class="attempt-row">
-        <span><b>${esc(r.email)}</b>${r.name ? " · " + esc(r.name) : ""} ${r.admin ? '<span class="pill gold">admin</span>' : ""} <span class="pill teal">${esc((courseInfo.find(([id]) => id === r.course) || [r.course, r.course || "no course"])[1])}</span><br>
-        <span class="when">${r.added ? "added " + fmtDate(r.added) + (r.addedBy ? " by " + esc(r.addedBy) : "") : ""}</span></span>
+        <span><b>${esc(r.email)}</b>${r.name ? " · " + esc(r.name) : ""} ${r.admin ? '<span class="pill gold">admin</span>' : ""} ${r.admin ? '<span class="pill teal">every course</span>' : ""}<br>
+        <span class="when">${r.added ? "added " + fmtDate(r.added) + (r.addedBy ? " by " + esc(r.addedBy) : "") : ""}</span>${r.admin ? "" : `<div data-user-courses="${esc(r.email)}">${coursePicker(courseInfo, assignedCourses(r), "Can open")}</div>`}</span>
         <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <select data-reassign style="padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--font-body)">${courseInfo.map(([id, label]) => `<option value="${id}"${id === r.course ? " selected" : ""}>${esc(label)}</option>`).join("")}</select>
-          <button class="btn soft" data-reassign-btn="${esc(r.email)}" style="padding:7px 14px">Reassign</button>
           <button class="btn soft" data-rm="${esc(r.email)}" style="padding:7px 14px;color:var(--coral)">Remove</button>
         </span>
       </div>`).join("") : `<div class="emptystate">No users in the list yet — add your first one above.<br>(Your founder accounts always have access regardless.)</div>`}
@@ -2611,10 +2611,12 @@ async function renderAdmin(){
   $("#ad-add").onclick = async () => {
     const email = $("#ad-email").value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("That doesn't look like an email address");
-    const name = $("#ad-name").value.trim();
+    if (rows.some(r => r.email === email)) return toast(email + " is already on the list. Change their courses below.");
+    const name = $("#ad-name").value.trim(), admin = $("#ad-admin").checked, courses = pickedCourses($("#ad-courses"));
+    if (!admin && !courses.length) return toast("Tick at least one course for this student");
     try {
       await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email),
-        { name: name || null, admin: $("#ad-admin").checked, course: $("#ad-course").value, grade: gradeFor($("#ad-course").value), added: Date.now(), addedBy: user.email });
+        { name: name || null, admin, courses, course: courses[0] || null, grade: courseGrade(courses[0]), added: Date.now(), addedBy: user.email });
       toast("✓ " + email + " can now sign in");
       renderAdmin();
     } catch(e){ toast("Couldn't add: " + e.message); }
@@ -2629,14 +2631,15 @@ async function renderAdmin(){
       toast(action === "grant" ? "Course access granted" : "Course access revoked"); renderAdmin();
     } catch(e){ toast("Couldn't update enrollment: " + e.message); }
   });
-  views.querySelectorAll("[data-reassign-btn]").forEach(b => b.onclick = async () => {
-    const email = b.dataset.reassignBtn;
-    const sel = b.parentElement.querySelector("select[data-reassign]");
-    const to = sel ? sel.value : null;
-    if (!to) return;
-    const label = (courseInfo.find(([id]) => id === to) || [to, to])[1];
-    try { await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { course: to, grade: gradeFor(to) }, { merge: true }); toast(email + " reassigned to " + label); renderAdmin(); }
-    catch(e){ toast("Couldn't update: " + e.message); }
+  views.querySelectorAll("[data-user-courses]").forEach(box => box.onchange = async e => {
+    const email = box.dataset.userCourses, courses = pickedCourses(box), inputs = box.querySelectorAll("input");
+    inputs.forEach(i => { i.disabled = true; });
+    try {
+      await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { courses, course: courses[0] || null, grade: courseGrade(courses[0]) }, { merge: true });
+      toast(courses.length ? email + " can open " + courses.join(", ") : email + " can't open any course now");
+    } catch(err){ e.target.checked = !e.target.checked; toast("Couldn't update: " + err.message); }
+    inputs.forEach(i => { i.disabled = false; });
+    e.target.focus();
   });
   views.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
     const email = b.dataset.rm;

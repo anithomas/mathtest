@@ -13,7 +13,8 @@ It uses the same Firebase project, Google sign-in and `allowedUsers` allowlist a
 
 ## Assigning a student
 
-Sign in, open **Admin**, enter the student's Google sign-in email, choose **Grade 12 · MDM4U Data Management** and select **Add**.
+Sign in, open **Admin**, enter the student's Google sign-in email, tick **Grade 12 · MDM4U Data Management** and select **Add**.
+Tick more boxes for a student who takes more than one course. Students can open only the courses ticked for them.
 Student names and emails live only in the private Firestore allowlist, never in this public repo.
 
 ## Content

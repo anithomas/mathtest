@@ -21,7 +21,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSuperAdmin() || (isLegacyAllowed()
-        && get(/databases/$(database)/documents/allowedUsers/$(request.auth.token.email.lower())).data.admin == true);
+        && get(/databases/$(database)/documents/allowedUsers/$(request.auth.token.email.lower())).data.get('admin', false) == true);
     }
 
     function canSelfEnroll(courseId) {
@@ -56,10 +56,21 @@ service cloud.firestore {
         && request.resource.data.enrolledAt == request.time;
     }
 
+    // The courses an administrator assigned to this student: the `courses` list, or the single `course`
+    // of a record saved before the list existed. With neither, no course is open.
+    function assignedCourses() {
+      let record = get(/databases/$(database)/documents/allowedUsers/$(request.auth.token.email.lower())).data;
+      return record.get('courses', [record.get('course', '')]);
+    }
+
+    function isAssigned(courseId) {
+      return isLegacyAllowed() && courseId in assignedCourses();
+    }
+
     function hasCourseAccess(courseId) {
-      // Legacy allowlist access is retained during migration. New students use
-      // course-specific enrollment documents and cannot read another course's work.
-      return isLegacyAllowed()
+      // Administrators open every course; a student opens only the ones assigned to them.
+      return isAdmin()
+        || isAssigned(courseId)
         || (isSignedIn() && hasActiveEnrollment(request.auth.uid, courseId));
     }
 

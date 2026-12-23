@@ -34,7 +34,7 @@ Turn the site into a multi-course study product that makes learning engaging, he
 
 ### First public pilot: free self-enrollment (withdrawn)
 
-**Decision, 2026-12-23:** every course is admin-add only. The join screen was removed from all course pages and `courseSettings/MCV4U` was closed; nobody had joined. The notes below are kept as history only.
+**Decision, 2026-12-23:** every course is admin-add only. The join screen was removed from all course pages and `courseSettings/MCV4U` was closed; nobody had joined. A student can open only the courses an administrator ticks for them: `allowedUsers/{email}.courses` is a list of course IDs, checked by `isAssigned()` in `firestore.rules`. Records with the older single `course` still work, and administrators open every course. The notes below are kept as history only.
 
 Keep invite-only access in production until the new rules and enrollment flow are tested. The first public pilot can allow any student with a Google account to join selected free courses, with no payment integration yet. Student identity and course enrollment remain separate records.
 
