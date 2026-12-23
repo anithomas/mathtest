@@ -7,13 +7,12 @@ The MCV4U Calculus and Vectors course lives at **https://mathtest.logicmanse.ca/
 
 1. **Rules.** Progress is saved in `mcv4u/{uid}`. The checked-in [`firestore.rules`](firestore.rules) is published. After
    any later change, publish it again (`firebase deploy --only firestore:rules`, or the console's Rules tab).
-2. **Self-enrollment is open.** The document `courseSettings/MCV4U` has `selfEnrollmentOpen: true` (boolean) and
-   `priceCents: 0` (number). Set `selfEnrollmentOpen` to `false` to stop new sign-ups; students who already joined keep access.
+2. **Self-enrollment is closed.** The document `courseSettings/MCV4U` has `selfEnrollmentOpen: false` since 2026-12-23. Every
+   course is admin-add only, so leave it that way.
 
-Without the rules, progress stays on the student's device only. Without the settings document, only invited accounts and
-administrators can open the course.
+Without the rules, progress stays on the student's device only.
 
-To invite a student instead, open **Admin** in any course, enter their Google email and choose **Grade 12 · MCV4U**.
+To add a student, open **Admin** in any course, enter their Google email and choose **Grade 12 · MCV4U**.
 Student names and emails live only in Firestore, never in this public repo.
 
 ## Content

@@ -3,13 +3,13 @@
 The MDM4U course (Grade 12 University Data Management) lives at **https://mathtest.logicmanse.ca/MDM4U/** (the file `MDM4U/index.html`).
 It uses the same Firebase project, Google sign-in and `allowedUsers` allowlist as the other courses.
 
-## Two Firebase steps before students can use it
+## Firebase setup
 
-1. **Rules.** Progress is saved in `mdm4u/{uid}`. Publish the checked-in [`firestore.rules`](firestore.rules)
+1. **Rules (published 2026-12-23).** Progress is saved in `mdm4u/{uid}`. After any later change, publish the checked-in [`firestore.rules`](firestore.rules)
    (`firebase deploy --only firestore:rules`, or paste the file into the console's Rules tab). Until then, invited
    accounts save to a `mdm4u` field in their `users/{uid}` record, which moves across at the next sign-in.
-2. **Open enrollment.** Create the document `courseSettings/MDM4U` with `selfEnrollmentOpen: true` (boolean) and
-   `priceCents: 0` (number). Without it, only invited accounts and administrators can open the course.
+2. **Access.** Every course is admin-add only. Do not create a `courseSettings/MDM4U` document: without one,
+   self-enrollment stays closed.
 
 ## Assigning a student
 
