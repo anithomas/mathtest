@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00.500 --> 00:02.812
+Take a square of card, 12 cm wide.
+
+00:02.812 --> 00:06.717
+Cut a square from each corner, and fold up the sides.
+
+00:07.117 --> 00:10.375
+How big should the cuts be, so the box holds the most?
+
+00:10.525 --> 00:11.096
+Cut 1 cm:
+
+00:11.096 --> 00:12.239
+wide, but shallow.
+
+00:12.239 --> 00:14.508
+It holds 100 cubic centimetres.
+
+00:14.658 --> 00:15.344
+Cut 4 cm:
+
+00:15.344 --> 00:16.638
+deep, but narrow.
+
+00:16.638 --> 00:18.232
+It holds only 64.
+
+00:18.382 --> 00:20.764
+So the best cut is somewhere in between.
+
+00:20.764 --> 00:23.327
+Let the cut grow, and plot the volume.
+
+00:24.627 --> 00:27.614
+At the top of the curve the slope is zero.
+
+00:27.614 --> 00:30.671
+So take the derivative, and solve for zero.
+
+00:30.671 --> 00:32.109
+The cut is 2 cm.
+
+00:32.309 --> 00:35.254
+That box holds 128 cubic centimetres.
+
+00:35.254 --> 00:38.659
+No other cut from this card holds more.
