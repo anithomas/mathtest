@@ -31,7 +31,7 @@ All content is in the `MDM4U` object inside `MDM4U/index.html`; interactive mode
   replacement (3.6), mean and median (4.6), normal curve (5.2), 95% confidence (5.7) and line of best fit (6.3). The
   audit tests their mathematics.
 - Calculators: counting, one-variable statistics, binomial and hypergeometric, normal areas, line of best fit.
-- Films: `choose` (1.4) and `given` (2.6).
+- Films with a voice, sound effects and captions: `choose` (1.4) and `given` (2.6), in `MDM4U/media/`.
 
 Before changing content, run `node scripts/check-course-standard.mjs MDM4U`, `node scripts/audit-course-content.mjs`,
 `node scripts/test-challenge-hints.mjs`, `node scripts/test-admin-analytics.mjs` and `node scripts/verify-course-ui.mjs MDM4U`.
