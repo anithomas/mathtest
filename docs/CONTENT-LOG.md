@@ -1,5 +1,8 @@
 # Weekly content log
 
+## 2026-12-23 (new course: MDM4U Mathematics of Data Management)
+New course with 360 original questions (ids `d101`–`d660`, first digit = unit): per unit 14 Knowledge, 16 Application, 7 Thinking, 4 written Communication and 19 indirect Challenge. All 431 marked answers (questions, lesson checks, guided steps, redo questions) were solved again from the wording alone in a separate Python script, by direct enumeration where possible, and the 91 model answers and worked examples were read and their results recomputed. The record is `scripts/answer-checks/MDM4U.json`. Problems caught before release: a coin question whose z-score fell exactly between two table values (now 100 flips), an impossible correlation (r above 1), a wrong mean, and an explanation that said "the first" although options are shuffled.
+
 ## 2026-12-23 (every course to the chemistry standard)
 - **MPT and LMCA**: new study content in `MPT/course.js` and `LMCA/course.js` (see `docs/PREP-KIT.md`). MPT: 32 lessons, 12 worked examples, 7 guided problems, 51 formula cards, 44 terms, 24 Challenge questions, hints on all 258 bank questions. LMCA: 24 lessons, 10 worked examples, 5 guided problems, 40 formula cards, 41 terms, 20 Challenge questions, 25 written questions, hints on all 139 bank questions.
 - **MHF4U**: 5 worked examples (15→20), 21 glossary terms (25→46), 5 new models. **MCR3U**: 4 worked examples (12→16), 12 glossary terms (35→47), 2 new models; all 7 models now also appear inside lessons; film `compress` in lesson 1.3.

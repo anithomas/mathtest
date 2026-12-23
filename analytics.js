@@ -14,7 +14,8 @@
     MCV4U: { path: "/MCV4U/", title: "MathTest Trail · MCV4U Calculus and Vectors" },
     LMCA: { path: "/LMCA/", title: "MathTest Trail · Lakehead Math Competency" },
     SCH4U: { path: "/SCH4U/", title: "MathTest Trail · SCH4U Chemistry" },
-    MCR3U: { path: "/MCR3U/", title: "MathTest Trail · MCR3U Functions" }
+    MCR3U: { path: "/MCR3U/", title: "MathTest Trail · MCR3U Functions" },
+    MDM4U: { path: "/MDM4U/", title: "MathTest Trail · MDM4U Data Management" }
   };
   const events = new Set(["study_hub_opened", "desmos_opened", "practice_started", "section_opened", "challenge_started", "review_started", "guided_completed"]);
   // section_opened may only name one of these fixed sections; anything else is dropped, never sent.

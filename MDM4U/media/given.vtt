@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00.500 --> 00:02.395
+1 person in 100 is ill.
+
+00:02.395 --> 00:05.331
+A test is right 90% of the time.
+
+00:05.481 --> 00:06.956
+Your test is positive.
+
+00:06.956 --> 00:09.870
+Is there a 90% chance that you are ill?
+
+00:10.020 --> 00:12.034
+Let’s count 1000 people.
+
+00:12.434 --> 00:13.752
+10 of them are ill.
+
+00:13.752 --> 00:15.231
+The test finds 9.
+
+00:15.731 --> 00:17.797
+The other 990 are well.
+
+00:17.797 --> 00:21.210
+But the test is wrong for 10% of them.
+
+00:21.210 --> 00:23.666
+That is 99 false alarms.
+
+00:24.166 --> 00:26.528
+You are somewhere in this group:
+
+00:26.528 --> 00:28.669
+everyone who tested positive.
+
+00:28.669 --> 00:31.257
+108 people, and only 9 are ill.
+
+00:31.407 --> 00:35.567
+9 out of 108 is about 8%, not 90%.
+
+00:36.067 --> 00:38.005
+“Given a positive test” means:
+
+00:38.005 --> 00:40.825
+divide by everyone who tested positive.

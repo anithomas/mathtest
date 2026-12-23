@@ -12,6 +12,7 @@ const courses = [
   ['LMCA/index.html', 'LMCA', 'const BANK', 'BANK'],
   ['MCR3U/index.html', 'MCR3U', 'var MCR3U', 'MCR3U'],
   ['MCV4U/index.html', 'MCV4U', 'var MCV4U', 'MCV4U'],
+  ['MDM4U/index.html', 'MDM4U', 'var MDM4U', 'MDM4U'],
 ];
 let failures = 0;
 const allowedStrands = {
@@ -118,6 +119,17 @@ async function testModels(){
   const kinds = Object.fromEntries(Object.entries(cal.LINES).map(([k, l]) => [k, cal.meet(l)]));
   check(kinds.one.kind === 'point' && kinds.nor.kind === 'point' && kinds.par.kind === 'parallel' && kinds.in.kind === 'in', 'MCV4U: line-and-plane model classifies every line');
   for (const k of ['one', 'nor']) check(Math.abs(kinds[k].at.reduce((sum, v, i) => sum + v * cal.PLANE.n[i], 0) - cal.PLANE.k) < 1e-9, `MCV4U: ${k} intersection point is on the plane`);
+  const dm = await import(new URL('../MDM4U/models.js', import.meta.url)), near = (a, b, t = 5e-5) => Math.abs(a - b) <= t;
+  const sum = f => Array.from({ length: 11 }, (_, i) => f(i)).reduce((a, b) => a + b, 0);
+  check(dm.choose(10, 3) === 120 && dm.choose(8, 4) === 70 && dm.choose(5, 6) === 0 && [1, 2, 3, 4, 5, 6, 7, 8].every(n => [1, 2, 3, 4, 5, 6, 7].every(r => dm.choose(n, r) === dm.choose(n - 1, r - 1) + dm.choose(n - 1, r))), 'MDM4U: Pascal model follows the adding rule');
+  check(near(dm.binomP(5, 0.25, 2), 0.2637) && near(sum(k => dm.binomP(10, 0.6, k)), 1, 1e-9) && near(sum(k => k * dm.binomP(10, 0.6, k)), 6, 1e-9), 'MDM4U: binomial model adds to 1 and has mean np');
+  check(near(dm.hyperP(12, 4, 3, 1), 112 / 220, 1e-9) && near(sum(k => dm.hyperP(15, 6, 5, k)), 1, 1e-9) && near(sum(k => k * dm.hyperP(15, 6, 5, k)), 2, 1e-9), 'MDM4U: marble model adds to 1 and has mean na/N');
+  check([[0, 0.5], [1, 0.8413], [1.96, 0.975], [2, 0.9772], [-1.25, 0.1056], [-3, 0.0013]].every(([z, a]) => near(dm.Phi(z), a, 6e-5)), 'MDM4U: normal areas match the z-table');
+  const fit = dm.regression([[1, 3], [2, 5], [3, 4], [4, 8]]); check(near(fit.b, 1.4, 1e-9) && near(fit.a, 1.5, 1e-9) && near(fit.r, 0.8367), 'MDM4U: regression model finds slope, intercept and r');
+  const pay = dm.centre([...dm.PAY, 50]); check(pay.median === 45 && near(pay.mean, 320 / 7, 1e-9), 'MDM4U: pay model finds mean and median');
+  const vn = dm.venn(50, 40, 20); check(vn.or === 70 && vn.given === 0.4 && dm.venn(80, 70, 0).both === 50, 'MDM4U: people model never shows an impossible overlap');
+  const held = dm.polls(1, 4000, 400).filter(([lo, hi]) => lo <= 0.55 && hi >= 0.55).length / 4000; check(held > 0.93 && held < 0.97, `MDM4U: about 95% of simulated polls contain the true value (${held})`);
+  const sixes = dm.rolls(1, 60000).filter(x => x === 6).length / 60000; check(Math.abs(sixes - 1 / 6) < 0.006, `MDM4U: the simulated die is fair (${sixes})`);
 }
 
 for (const [file, name, marker, variable] of courses) {
@@ -162,7 +174,7 @@ for (const [file, name, marker, variable] of courses) {
   }
 
   const data = context.__content;
-  const questions = ['MHF4U', 'SCH4U', 'MCR3U', 'MCV4U'].includes(name) ? data.Q : data;
+  const questions = ['MHF4U', 'SCH4U', 'MCR3U', 'MCV4U', 'MDM4U'].includes(name) ? data.Q : data;
   const ids = new Set();
   const units = new Set((data.UNITS || []).map(unit => unit.id));
   const buckets = new Map();

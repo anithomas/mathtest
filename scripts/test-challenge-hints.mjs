@@ -49,7 +49,7 @@ test('rules: hint array with an empty string is a problem', () => assert.ok(chec
 test('rules: a blank n is a problem even without ind', () => assert.ok(checkChallenge({ id: 'c3', h2: 1, h: 'x', n: ' ' }).length >= 1));
 
 /* ---------- Task 3: pages use the helper ---------- */
-for (const course of ['SCH4U', 'MHF4U', 'MCR3U', 'MCV4U']) {
+for (const course of ['SCH4U', 'MHF4U', 'MCR3U', 'MDM4U', 'MCV4U']) {
   const src = fs.readFileSync(new URL(`../${course}/index.html`, import.meta.url), 'utf8');
   test(`${course}: loads /hints.js and has an inline fallback`, () => {
     assert.ok(src.includes('<script src="/hints.js"></script>'));
@@ -83,7 +83,7 @@ function loadCourse(course) {
   return context.__data;
 }
 // Minimum number of indirect (ind:1) Challenge questions per course, raised as the rewrite proceeds so it cannot silently shrink.
-const MIN_INDIRECT = { SCH4U: 39, MHF4U: 39, MCR3U: 28, MCV4U: 114 };
+const MIN_INDIRECT = { SCH4U: 39, MHF4U: 39, MCR3U: 28, MCV4U: 114, MDM4U: 114 };
 for (const [course, min] of Object.entries(MIN_INDIRECT)) {
   test(`${course}: at least ${min} indirect Challenge questions`, () => {
     const q = loadCourse(course).Q.filter(x => x.ind);
@@ -95,7 +95,7 @@ for (const [course, min] of Object.entries(MIN_INDIRECT)) {
 /* ---------- Final review findings ---------- */
 const find = (course, qid) => loadCourse(course).Q.find(x => x.id === qid);
 const tolOf = q => q.tol || Math.max(0.005, Math.abs(q.ans) * 0.001); // same rule as the pages
-for (const course of ['SCH4U', 'MHF4U', 'MCR3U', 'MCV4U']) {
+for (const course of ['SCH4U', 'MHF4U', 'MCR3U', 'MDM4U', 'MCV4U']) {
   test(`${course}: the scientific-notation example in a prompt is not accepted as the answer`, () => {
     for (const q of loadCourse(course).Q.filter(x => x.t === 'num')) {
       const m = q.p.match(/ as ([\d.]+)\*10\^-(\d+)/);
