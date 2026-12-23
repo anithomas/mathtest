@@ -1,7 +1,7 @@
 # Admin analytics
 
 Course administrators get an **📊 Analytics** card at the bottom of each course's **Admin** tab. It shows how a class
-is doing and which parts of the course students use. It works the same in all five courses (MPT, MHF4U, MCR3U,
+is doing and which parts of the course students use. It works the same in all six courses (MPT, MHF4U, MCV4U, MCR3U,
 SCH4U, LMCA). Design: `docs/superpowers/specs/2026-11-06-admin-analytics-design.md`.
 
 ## One-time setup (owner)
@@ -38,7 +38,7 @@ answered questions in that unit. These are study aids, not grades.
 ## Where the data comes from
 
 - **Progress** (`attempts`, `lessons`, `reviews`, `missed`, `mlog`): already saved to each student's own record in
-  the course's collection (`mpt`, `mhf4u`, `mcr3u`, `sch4u`, `lmca`).
+  the course's collection (`mpt`, `mhf4u`, `mcv4u`, `mcr3u`, `sch4u`, `lmca`).
 - **Section visits**: `usage.js` adds `usage = { "<ISO week>": { quiz: n, study: n, ... } }` to the student's own
   record. Counts only, newest 16 weeks, no timestamps or content, admins' own visits are never counted.
 - **Names**: from the `profiles` collection (administrators can already list it); a student with no profile is

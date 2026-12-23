@@ -11,6 +11,7 @@ const courses = [
   ['MPT/index.html', 'MPT', 'const BANK', 'BANK'],
   ['LMCA/index.html', 'LMCA', 'const BANK', 'BANK'],
   ['MCR3U/index.html', 'MCR3U', 'var MCR3U', 'MCR3U'],
+  ['MCV4U/index.html', 'MCV4U', 'var MCV4U', 'MCV4U'],
 ];
 let failures = 0;
 const allowedStrands = {
@@ -108,6 +109,15 @@ async function testModels(){
   check(Math.abs(sch.bufferPH(0.10, 0) - 4.74) < 0.01, 'SCH4U: equal-amount buffer has pH = pKa');
   check(Math.abs(sch.bufferPH(0.10, 0.01) - (4.745 + Math.log10(0.11 / 0.09))) < 0.01, 'SCH4U: buffer pH after adding base matches Henderson–Hasselbalch');
   check(Math.abs(sch.waterPH(0.01) - 12) < 0.01 && Math.abs(sch.waterPH(-0.01) - 2) < 0.01, 'SCH4U: pure-water pH after strong acid or base is correct');
+  const cal = await import(new URL('../MCV4U/models.js', import.meta.url));
+  for (const [key, c] of Object.entries(cal.CURVES)) for (const x of [-2, -0.5, 1, 2.5]) check(Math.abs((c.f(x + 1e-5) - c.f(x - 1e-5)) / 2e-5 - c.d(x)) < 1e-4, `MCV4U: ${key} curve and its derivative agree at x = ${x}`);
+  check(Math.abs(cal.boxD(10 / 3)) < 1e-9 && cal.boxV(10 / 3) > cal.boxV(3.2) && cal.boxV(10 / 3) > cal.boxV(3.5), 'MCV4U: box volume is greatest at a cut of 10/3 cm');
+  for (const t of [0.5, 2.2, 4]) { check(Math.abs((cal.MOTION.s(t + 1e-5) - cal.MOTION.s(t - 1e-5)) / 2e-5 - cal.MOTION.v(t)) < 1e-4, `MCV4U: velocity is the slope of position at t = ${t}`); check(Math.abs((cal.MOTION.v(t + 1e-5) - cal.MOTION.v(t - 1e-5)) / 2e-5 - cal.MOTION.a(t)) < 1e-4, `MCV4U: acceleration is the slope of velocity at t = ${t}`); }
+  check(/forward and slowing/.test(cal.motionState(0.5)) && /at rest/.test(cal.motionState(1)) && /backward and speeding/.test(cal.motionState(1.5)) && /forward and speeding/.test(cal.motionState(4)), 'MCV4U: motion model describes speeding up and slowing down correctly');
+  check(Math.abs(cal.dotAt(5, 60) - 10) < 1e-9 && Math.abs(cal.dotAt(3, 90)) < 1e-9, 'MCV4U: dot product model matches |u||v| cos θ');
+  const kinds = Object.fromEntries(Object.entries(cal.LINES).map(([k, l]) => [k, cal.meet(l)]));
+  check(kinds.one.kind === 'point' && kinds.nor.kind === 'point' && kinds.par.kind === 'parallel' && kinds.in.kind === 'in', 'MCV4U: line-and-plane model classifies every line');
+  for (const k of ['one', 'nor']) check(Math.abs(kinds[k].at.reduce((sum, v, i) => sum + v * cal.PLANE.n[i], 0) - cal.PLANE.k) < 1e-9, `MCV4U: ${k} intersection point is on the plane`);
 }
 
 for (const [file, name, marker, variable] of courses) {
@@ -152,7 +162,7 @@ for (const [file, name, marker, variable] of courses) {
   }
 
   const data = context.__content;
-  const questions = ['MHF4U', 'SCH4U', 'MCR3U'].includes(name) ? data.Q : data;
+  const questions = ['MHF4U', 'SCH4U', 'MCR3U', 'MCV4U'].includes(name) ? data.Q : data;
   const ids = new Set();
   const units = new Set((data.UNITS || []).map(unit => unit.id));
   const buckets = new Map();
