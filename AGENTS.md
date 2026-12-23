@@ -37,7 +37,7 @@ Build MathTest Trail as a LogicManse-branded study product that helps students u
 
 ## When adding or changing a course
 
-1. Review this file and `docs/PRODUCT-DESIGN-NOTES.md`.
+1. Review this file, `docs/COURSE-STANDARD.md` and `docs/PRODUCT-DESIGN-NOTES.md`. Create a new course with `scripts/new-course.mjs`; check any course with `scripts/check-course-standard.mjs` and `scripts/verify-course-ui.mjs`.
 2. Reuse the shared brand and course navigation patterns.
 3. Map content and interactions to the target curriculum and assessment.
 4. Update the root catalogue, course access/enrolment flow, and privacy disclosures as needed.
