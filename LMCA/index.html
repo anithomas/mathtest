@@ -1305,18 +1305,18 @@ BANK.push(...[
   "grade": "6",
   "q": "Which is the best buy?",
   "opts": [
-   "6 juice boxes for $4.20 (70¢ each)",
-   "4 juice boxes for $3.00 (75¢ each)",
-   "10 juice boxes for $7.50 (75¢ each)",
-   "3 juice boxes for $2.40 (80¢ each)"
+   "6 juice boxes for $4.20",
+   "4 juice boxes for $3.00",
+   "10 juice boxes for $7.50",
+   "3 juice boxes for $2.40"
   ],
   "ans": 0,
   "exp": "Unit prices: 70¢, 75¢, 75¢ and 80¢. The lowest is 70¢, so 6 for $4.20.",
   "mx": "mx-unit-cost",
   "dx": {
-   "1": "75¢ is more than 70¢.",
-   "2": "The bigger pack is not automatically cheaper per box.",
-   "3": "80¢ is the highest unit price."
+   "1": "This works out to 75¢ each, which is more than 70¢.",
+   "2": "This works out to 75¢ each. The bigger pack is not automatically cheaper per box.",
+   "3": "This works out to 80¢ each, the highest unit price."
   }
  },
  {
@@ -1411,7 +1411,7 @@ BANK.push(
  {id:"X06",sec:"content",strand:"Patterning & Algebra",grade:"6–7",q:"Solve 3(x − 2) = 21.",opts:["x = 5","x = 7","x = 9","x = 11"],ans:2,exp:"Divide both sides by 3: x − 2 = 7. Add 2 to both sides: x = 9."},
  {id:"X07",sec:"content",strand:"Data Management & Probability",grade:"6–7",q:"What is the mean of 4, 5, 8 and 11?",opts:["6","7","8","28"],ans:1,exp:"Add the four values: 4 + 5 + 8 + 11 = 28. Divide by the number of values: 28 ÷ 4 = 7."},
  {id:"X08",sec:"content",strand:"Data Management & Probability",grade:"6–7",q:"A bag has 3 red and 2 blue counters. One red is drawn and kept out. What is the probability the next counter is blue?",opts:["2/5","3/5","1/2","1/4"],ans:2,exp:"After a red is removed, 4 counters remain: 2 red and 2 blue. The chance of blue is 2/4 = 1/2."},
- {id:"X09",sec:"content",strand:"Commercial & Financial Math",grade:"6–7",q:"A $80 backpack is discounted by 15%. What is the sale price before tax?",opts:["$12","$65","$68","$92"],ans:2,exp:"The discount is 0.15 × $80 = $12. Subtract from the original price: $80 − $12 = $68."},
+ {id:"X09",sec:"content",strand:"Commercial & Financial Math",grade:"6–7",q:"An $80 backpack is discounted by 15%. What is the sale price before tax?",opts:["$12","$65","$68","$92"],ans:2,exp:"The discount is 0.15 × $80 = $12. Subtract from the original price: $80 − $12 = $68."},
  {id:"X10",sec:"content",strand:"Commercial & Financial Math",grade:"6–7",q:"A student earns $18 per hour for 7.5 hours. How much do they earn before deductions?",opts:["$108","$125","$135","$145"],ans:2,exp:"Gross earnings = hourly rate × hours = $18 × 7.5 = $135, before any deductions."}
 );
 // Hints for every question and the Challenge tier come from /LMCA/course.js.
