@@ -16,7 +16,7 @@ function tangentModel(el){
     <p>Move the point. The top graph shows the curve and its tangent. The bottom graph plots the <b>slope</b> of that tangent as a height, and that traces out f′.</p>
     <div class="mdl-controls two">
       <label>Function<select data-c>${Object.entries(CURVES).map(([k, c]) => `<option value="${k}">${c.l}</option>`).join("")}</select></label>
-      <label>x = <output data-xo>1.0</output><input data-x type="range" min="-3" max="3" step="0.1" value="1"></label>
+      <label>x = <output data-xo>1.0</output><input data-x type="range" aria-label="x-value" min="-3" max="3" step="0.1" value="1"></label>
     </div>
     <svg viewBox="0 0 380 360" role="img" aria-label="Curve with tangent line above, derivative below" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;
@@ -48,7 +48,7 @@ export const boxD = x => (20 - 2 * x) * (20 - 6 * x);
 function boxModel(el){
   el.innerHTML = `
     <p>Cut a square of side x from each corner of a 20 cm by 20 cm sheet and fold up the sides: V(x) = x(20 − 2x)². Find the cut that gives the largest volume.</p>
-    <div class="mdl-controls"><label>Cut size x = <output data-xo></output> cm<input data-x type="range" min="0.5" max="9.5" step="0.1" value="1.5"></label></div>
+    <div class="mdl-controls"><label>Cut size x = <output data-xo></output> cm<input data-x type="range" aria-label="Cut size x in centimetres" min="0.5" max="9.5" step="0.1" value="1.5"></label></div>
     <svg viewBox="0 0 380 210" role="img" aria-label="Sheet with cut corners, and the graph of volume against cut size" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;
   const q = s => el.querySelector(s), X = x => 170 + x / 10 * 195, Y = v => 180 - v / 640 * 165;
@@ -85,7 +85,7 @@ function limitModel(el){
     <p>Bring both points closer to x = 2 and watch the two heights. The limit asks where the heights are heading, not what happens at 2.</p>
     <div class="mdl-controls two">
       <label>Graph<select data-c>${Object.entries(LIMITS).map(([k, c]) => `<option value="${k}">${c.l}</option>`).join("")}</select></label>
-      <label>Distance from 2: <output data-xo></output><input data-x type="range" min="0" max="5" step="1" value="0"></label>
+      <label>Distance from 2: <output data-xo></output><input data-x type="range" aria-label="Distance from 2" min="0" max="5" step="1" value="0"></label>
     </div>
     <svg viewBox="0 0 380 230" role="img" aria-label="Graph with one point on each side of x = 2" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;
@@ -117,7 +117,7 @@ function baseModel(el){
   const n = ++uid;
   el.innerHTML = `
     <p>Every curve y = bˣ passes through (0, 1). Change the base until the slope there is exactly 1.</p>
-    <div class="mdl-controls"><label>Base b = <output data-xo></output><input data-x type="range" min="1.2" max="4" step="0.01" value="2"></label></div>
+    <div class="mdl-controls"><label>Base b = <output data-xo></output><input data-x type="range" aria-label="Base b" min="1.2" max="4" step="0.01" value="2"></label></div>
     <svg viewBox="0 0 380 230" role="img" aria-label="Graph of y = b to the x, its tangent at (0, 1), and its derivative" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;
   const q = s => el.querySelector(s), X = x => 24 + (x + 2.5) / 5 * 340, Y = y => 212 - (y + 0.5) / 7 * 200;
@@ -148,7 +148,7 @@ export function motionState(t){
 function motionModel(el){
   el.innerHTML = `
     <p>A cart moves along a track with s(t) = t³ − 6t² + 9t metres. Move time forward and compare the signs of v and a.</p>
-    <div class="mdl-controls"><label>Time t = <output data-xo></output> s<input data-x type="range" min="0" max="4.5" step="0.1" value="0.5"></label></div>
+    <div class="mdl-controls"><label>Time t = <output data-xo></output> s<input data-x type="range" aria-label="Time t in seconds" min="0" max="4.5" step="0.1" value="0.5"></label></div>
     <svg viewBox="0 0 380 270" role="img" aria-label="Cart on a track above graphs of position and velocity against time" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;
   const q = s => el.querySelector(s), X = t => 34 + t / 4.5 * 330, P = s => 34 + s / 11 * 320;
@@ -174,8 +174,8 @@ function dotModel(el){
   el.innerHTML = `
     <p>Vector u is fixed with length 4. Turn v and change its length. The shadow of v on the line of u is its projection.</p>
     <div class="mdl-controls two">
-      <label>Angle θ = <output data-ao></output>°<input data-a type="range" min="0" max="180" step="5" value="40"></label>
-      <label>Length of v = <output data-lo></output><input data-l type="range" min="1" max="5" step="0.5" value="4"></label>
+      <label>Angle θ = <output data-ao></output>°<input data-a type="range" aria-label="Angle between the vectors in degrees" min="0" max="180" step="5" value="40"></label>
+      <label>Length of v = <output data-lo></output><input data-l type="range" aria-label="Length of v" min="1" max="5" step="0.5" value="4"></label>
     </div>
     <svg viewBox="0 0 380 210" role="img" aria-label="Vectors u and v from one point, with the projection of v on u" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;
@@ -215,7 +215,7 @@ function spaceModel(el){
     <p>The plane is x + y + 2z = 2. Choose a line, then turn the view to see how the two are related.</p>
     <div class="mdl-controls two">
       <label>Line<select data-c>${Object.entries(LINES).map(([k, c]) => `<option value="${k}">${c.l}</option>`).join("")}</select></label>
-      <label>Turn the view: <output data-ao></output>°<input data-a type="range" min="0" max="360" step="5" value="235"></label>
+      <label>Turn the view: <output data-ao></output>°<input data-a type="range" aria-label="Turn the view in degrees" min="0" max="360" step="5" value="235"></label>
     </div>
     <svg viewBox="0 0 380 270" role="img" aria-label="Plane, line and axes in space" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;

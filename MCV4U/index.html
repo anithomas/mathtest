@@ -2072,7 +2072,7 @@ function answerBody(item, showFeedback, st){
   // written (Communication): self-check against a model answer
   return `<textarea id="wr-in" class="field" rows="5" placeholder="Write your explanation here first, in full sentences." ${item.answered ? "disabled" : ""}>${esc(item.val)}</textarea>
     ${item.answered ? `<div class="explain good"><b>Model answer</b><br><span class="m">${M(q.model)}</span></div>
-      <div style="margin-top:10px"><b style="font-size:.9rem">Tick what your answer included:</b>${q.chk.map((c, i) => `<label class="chk"><input type="checkbox" data-chk="${i}" ${item.chk[i] ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>`
+      <div style="margin-top:10px"><b style="font-size:.9rem">Tick what your answer included:</b>${q.chk.map((c, i) => `<label class="chk"><input type="checkbox" data-chk="${i}" ${item.chk[i] ? "checked" : ""}> ${M(c)}</label>`).join("")}</div>`
       : `<div style="margin-top:10px"><button class="btn primary" id="btn-model">Show model answer</button></div>`}`;
 }
 function renderQuestion(){
