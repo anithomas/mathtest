@@ -30,7 +30,7 @@ The root page is a public course catalogue. Course sign-in and content access co
 ## Assigning a Grade 12 student
 
 1. Sign in (MPT or MHF4U) and open **Admin**.
-2. Enter the student's Google sign-in email and name, choose **Grade 12 · MHF4U**, and click **Add**.
+2. Enter the student's Google sign-in email and name, tick **Grade 12 · MHF4U**, and click **Add**.
    For someone already on the list, click **Assign Grade 12 · MHF4U** next to their email.
 3. Share the course URL directly: `https://mathtest.logicmanse.ca/MHF4U/`. The root URL is now a course catalogue;
    the MPT course lives at `https://mathtest.logicmanse.ca/MPT/`.
@@ -61,9 +61,8 @@ All MHF4U content is in the `MHF4U` object inside `MHF4U/index.html`:
 
 Each course has its own URL and app folder (for example, `/MPT/` and `/MHF4U/`). To add a course, create a new
 folder with its own `index.html`, course content and progress collection, then add an available course card to the
-root `index.html`. Before inviting students into multiple courses, update the allowlist from the current single
-`course` field to a `courses` array and enforce each course's entitlement in Firestore rules. A URL by itself is
-navigation, not access control.
+root `index.html`. A student opens only the
+courses ticked for them in **Admin** (the `courses` list on their `allowedUsers` record), and `firestore.rules` enforces it.
 
 Every numeric answer is recomputed by script. The whole bank was also reviewed independently for correctness,
 ambiguous options and curriculum scope. There is no calculus: rates of change use secant estimates only, as the

@@ -35,7 +35,7 @@ practiced) on every course card they have access to — see "Root catalogue / li
 ## Assigning a Grade 11 student
 
 1. Sign in (MPT, MHF4U, SCH4U or MCR3U) and open **Admin**.
-2. Enter the student's Google sign-in email and name, choose **Grade 11 · MCR3U**, and click **Add**.
+2. Enter the student's Google sign-in email and name, tick **Grade 11 · MCR3U**, and click **Add**.
    For someone already on the list, use the course dropdown next to their email to reassign them to MCR3U.
 3. Share the course URL directly: `https://mathtest.logicmanse.ca/MCR3U/`. The root URL is now a course catalogue;
    MHF4U lives at `https://mathtest.logicmanse.ca/MHF4U/`, SCH4U at `/SCH4U/`, and MPT prep at `/MPT/`.
@@ -103,9 +103,8 @@ from Firestore; it never writes.
 Each course has its own URL and app folder (for example, `/MPT/`, `/MHF4U/`, `/SCH4U/` and `/MCR3U/`). To add a
 course, create a new folder with its own `index.html`, course content and progress collection, then add an available
 course card to the root `index.html` (including its `data-coll` attribute, and `data-lessons` if it has a lesson
-concept, so the library feature picks it up automatically). Before inviting students into multiple courses, update
-the allowlist from the current single `course` field to a `courses` array and enforce each course's entitlement in
-Firestore rules. A URL by itself is navigation, not access control.
+concept, so the library feature picks it up automatically). A student opens only the
+courses ticked for them in **Admin** (the `courses` list on their `allowedUsers` record), and `firestore.rules` enforces it.
 
 When copying an existing course file as the starting point for a new one, every persistence reference must use the
 new course's own `const COLL = "<newcourseid>"` (set once, near `COURSE_ID`) — never a hardcoded collection-name
