@@ -5,7 +5,7 @@ ENGINE
   Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar, commit 439b98a), code under the MIT License
   (LICENSE-engine-MIT.txt). app.js and props.js are adapted (no painted grids or wet streak; film chosen by ?film=;
   no glow at the chalk front). js/kit.js and films/*.js are ours.
-- Rendering uses the library's core/render tools (MIT), not vendored here: see README.md.
+- render.mjs is ours. build.sh uses the library's core/render tools (MIT), not vendored here: see README.md.
 
 FONTS (SIL Open Font License 1.1, fonts/OFL-EMS.txt)
 - EMS Delight (teacher's hand) and EMS Casual Hand (pupil's hand), single-stroke SVG fonts: derivatives of Delius

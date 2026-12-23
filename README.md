@@ -4,11 +4,13 @@
 
 A private study platform with a course catalogue at **https://mathtest.logicmanse.ca**. A [LogicManse](https://logicmanse.ca) product.
 
-**MPT prep:** https://mathtest.logicmanse.ca/MPT/.
+**MPT prep:** https://mathtest.logicmanse.ca/MPT/. 32 lessons (math strands and pedagogy), 12 worked examples, 282 practice
+questions with hints, a Challenge level, guided problems, interactive models, concept maps, flashcards and an 8-week plan. MPT and
+LMCA share one study engine: see [docs/PREP-KIT.md](docs/PREP-KIT.md).
 
 **Grade 12 Advanced Functions (MHF4U):** https://mathtest.logicmanse.ca/MHF4U/. It has the same
-engine, sign-in and allowlist, with 43 lessons, worked examples, 337 practice questions (including a 100-question Challenge tier), interactive graphing
-tools, a Ferris-wheel model in lesson 3.10, step-checked guided problems, spaced-review flashcards, unit concept maps, a chalkboard film on the laws of logarithms (lesson 4.4) and an 8-week plan. See [MHF4U-SETUP.md](MHF4U-SETUP.md).
+engine, sign-in and allowlist, with 43 lessons, 20 worked examples, 337 practice questions (including a 100-question Challenge tier), interactive graphing
+tools, six interactive models inside lessons (zeros and multiplicity, holes and asymptotes, radians, exponential and log mirror, secant to tangent, Ferris wheel), step-checked guided problems, spaced-review flashcards, unit concept maps, a chalkboard film on the laws of logarithms (lesson 4.4) and an 8-week plan. See [MHF4U-SETUP.md](MHF4U-SETUP.md).
 
 **Grade 12 Calculus and Vectors (MCV4U):** https://mathtest.logicmanse.ca/MCV4U/. Same engine, sign-in and
 allowlist, with 43 lessons in six units, 24 worked examples, 361 practice questions (including a 114-question Challenge
@@ -23,8 +25,9 @@ Measurement, Patterning & Algebra, Data Management & Probability, Commercial & F
 same engine. Not affiliated with or endorsed by Lakehead University. The real assessment is confirmed (per
 Lakehead's own "Making Sense of the MCA" materials) to be 15 open-response questions worth 3 marks each
 (45 marks total), 2 hours, no calculator or formula sheet, with manipulatives provided and a 75% pass line —
-this app's practice sets are original multiple-choice questions for quick self-checking, not a copy of any
-official question or a claimed simulation of the written format. Five short chalkboard films in the Study Hub (fractions, percents,
+this app has original multiple-choice questions for quick self-checking and 25 original written questions with a
+3-mark self-marking checklist and a 15-question written simulation. None of them is a copy of an official question.
+It also has 24 lessons, 10 worked examples, guided problems, interactive models, flashcards and a Challenge level. Five short chalkboard films in the Study Hub (fractions, percents,
 working backwards, the mean and outliers, markup vs margin) take on common mistakes, and a percent slider shows why +50% then −50% does not return to the start; source in [films/chalk/](films/chalk/README.md).
 
 **Grade 12 University Chemistry (SCH4U):** https://mathtest.logicmanse.ca/SCH4U/. Same engine, sign-in and
@@ -34,8 +37,8 @@ step-checked guided problems, spaced-review flashcards, a score-trend chart, an 
 (six rendered with Remotion, source in [remotion/](remotion/README.md); two chalkboard films, source in [films/chalk/](films/chalk/README.md)). See [SCH4U-SETUP.md](SCH4U-SETUP.md).
 
 **Grade 11 Functions (MCR3U):** https://mathtest.logicmanse.ca/MCR3U/. Same engine, sign-in and allowlist, with
-32 lessons, 12 worked examples, 266 practice questions (including a 80-question Challenge tier), an interactive
-sign-chart tool, interactive models, guided problems, spaced-review flashcards and an 8-week plan. Works
+32 lessons, 16 worked examples, 266 practice questions (including a 80-question Challenge tier), an interactive
+sign-chart tool, seven interactive models inside lessons, a chalkboard film on f(2x), guided problems, spaced-review flashcards and an 8-week plan. Works
 entirely in degrees (no radians, logarithms, or compound/double-angle identities — those arrive next year in
 MHF4U) and covers the sine law, cosine law, sequences/series, and financial math that MHF4U does not revisit in
 the same depth. See [MCR3U-SETUP.md](MCR3U-SETUP.md).
@@ -102,13 +105,13 @@ Do not commit Firebase tokens, service-account keys, or other credentials.
 
 ## Question bank
 
-258 original questions in the MPT bank: Number 69 · Algebra 41 · Data & Probability 32 · Spatial Sense 42 ·
-Financial Literacy 26 · Pedagogy 48. The new fraction model and practice-habit card are in the Study Hub.
+282 original questions for MPT: a 258-question bank (Number 69 · Algebra 41 · Data & Probability 32 · Spatial Sense 42 ·
+Financial Literacy 26 · Pedagogy 48) that feeds quizzes and mocks, plus 24 Challenge questions, 4 per strand.
 
 Questions are written for this app — official EQAO practice questions stay on [mathproficiencytest.ca](https://mathproficiencytest.ca), where the Study Hub links to them.
 
-139 original questions in the LMCA bank, covering Grade 6/7-level Ontario elementary math across Lakehead's
-five named strands. Its Study Hub includes an interactive equal-parts fraction
+184 original questions for LMCA, covering Grade 6/7-level Ontario elementary math across Lakehead's
+five named strands: a 139-question bank, 20 Challenge questions and 25 written questions. Its Study Hub includes an interactive equal-parts fraction
 model and written-response strategies to support the real assessment format.
 
 The MHF4U and SCH4U banks contain 337 and 386 questions, respectively, balanced across their five in-app

@@ -87,3 +87,7 @@ Same structure as the films above: the claim on the board, one wipe, the right i
 - **product** (MCV4U 2.5): "y = x² × x³, derivative = ?"; the pupil writes 2x × 3x²; wiped to the two-term rule. Second board checks it against x⁵. Orange = the factor that is differentiated.
 - **logs** (MHF4U 4.4): "log a + log b = ?"; the pupil writes log(a + b); wiped to log(a × b). Second board checks with 100 and 1000 (both sides give 5), and notes that log 1100 is only about 3. Orange = the product a × b.
 - **area** (MPT, Spatial Sense): a 3 × 3 square, sides doubled; the pupil writes "area doubles to 18"; wiped to "area = 36 (× 4)". Second board: the 6 × 6 square split into four 3 × 3 squares, then "sides × 2 → area × 4". Orange = the ×4 and the split lines.
+
+## "What does f(2x) do?" (Chalkboard)
+
+For: MathTest Trail MCR3U, lesson 1.3 (Transformations II). Silent, English, 1280×720 at 30 fps. Misconception first: a pupil writes "twice as wide !", one wipe, "half as wide: divide every x by 2" in the same place. Evidence on the second board: y = x² and y = (2x)² on one pair of axes, with both points at height 16 ringed (x = 4, then x = 2). Orange tracks the 2 and everything it changes.

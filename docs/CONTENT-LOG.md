@@ -1,5 +1,11 @@
 # Weekly content log
 
+## 2026-12-23 (every course to the chemistry standard)
+- **MPT and LMCA**: new study content in `MPT/course.js` and `LMCA/course.js` (see `docs/PREP-KIT.md`). MPT: 32 lessons, 12 worked examples, 7 guided problems, 51 formula cards, 44 terms, 24 Challenge questions, hints on all 258 bank questions. LMCA: 24 lessons, 10 worked examples, 5 guided problems, 40 formula cards, 41 terms, 20 Challenge questions, 25 written questions, hints on all 139 bank questions.
+- **MHF4U**: 5 worked examples (15→20), 21 glossary terms (25→46), 5 new models. **MCR3U**: 4 worked examples (12→16), 12 glossary terms (35→47), 2 new models; all 7 models now also appear inside lessons; film `compress` in lesson 1.3.
+- **Fixes**: SCH4U calculators failed to open; written-answer checklists showed raw markup; small numeric answers were rounded to 0.01 in reviews; `s315` accepted 0 as correct; `m210` and `w261101c25` repeated another question's wording; MCR3U u3-7 quoted 1.004^120 as 1.614586 (it is 1.614528; the final answer was already right).
+- Arithmetic written in the MPT and LMCA text is recomputed by `scripts/test-prep-kit.mjs`.
+
 ## 2026-12-23 (MCV4U second batch, to chemistry's depth per unit)
 MCV4U 307→361 (ids `c161`–`c670`, last two digits 61–70), Challenge 72→114, all indirect. Per unit: seven Challenge questions, one written Communication question and one or two short questions. Also lessons 1.7 and 3.7, five worked examples, six formula cards and one Mistake Clinic card (parallel or perpendicular to a plane). All 255 numeric answers in the course were recomputed in sympy and match.
 

@@ -8,6 +8,9 @@
 <script src="/clinic.js"></script>
 <script src="/usage.js"></script>
 <script>window.LMUsage = window.LMUsage || { SECTIONS: [], bump: function () {}, merge: function (a, b) { return Object.assign({}, a, b); } };</script>
+<script src="/hints.js"></script>
+<script src="/prep-kit.js"></script>
+<script src="/LMCA/course.js"></script>
 <title>LogicManse Study · Lakehead Math Competency Prep</title>
 <meta name="description" content="Independent Grade 6/7-level math practice for Lakehead University's Primary/Junior Mathematics Competency Assessment (EDUC 0450) — 15 open-response questions, no calculator.">
 <style>
@@ -211,6 +214,7 @@ table.ftable{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px
 table.ftable th{text-align:left;font-family:var(--font-head);color:var(--teal-deep);border-bottom:2px solid var(--line);padding:6px 8px;font-size:.85rem}
 table.ftable td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
 table.ftable tr:last-child td{border-bottom:none}
+@media(max-width:560px){table.ftable{display:block;overflow-x:auto}table.ftable .formula{white-space:normal}table.ftable th,table.ftable td{padding:6px 5px}}
 table.ftable .formula{display:inline-block;margin:1px 0}
 .factgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:8px}
 .fact{background:var(--parchment-deep);border-radius:10px;padding:10px 14px;font-size:.85rem}
@@ -345,6 +349,7 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
 .lm-vid-desc{font-size:.9rem;margin-top:4px}
 .lm-vid-desc summary{cursor:pointer;color:var(--teal-deep);font-weight:600}
 </style>
+<link rel="stylesheet" href="/prep-kit.css">
 <link rel="stylesheet" href="/brand.css">
 </head>
 <body>
@@ -362,7 +367,8 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
     </svg>
     <h1>MathTest Trail</h1>
     <p>Grade 6/7-level practice for Lakehead University's Primary/Junior Mathematics Competency Assessment (EDUC 0450) — the real exam is 15 open-response questions in 2 hours, no calculator. Quizzes, practice sets, and progress tracking — one gentle step at a time.</p>
-    <p class="note" style="margin:-16px 0 20px;font-size:.78rem">Independent study aid · not affiliated with or endorsed by Lakehead University · practice here uses quick multiple-choice self-checks, while the real assessment is written, open-response work.</p>
+    <p class="note" style="margin:-16px 0 20px;font-size:.78rem">Independent study aid · not affiliated with or endorsed by Lakehead University · practice here mixes quick multiple-choice checks with written questions you mark yourself.</p>
+    <div class="signin-proof" aria-label="Course contents"><span><b>24</b> lessons</span><span><b>184</b> questions</span><span><b>10</b> worked examples</span></div>
     <button id="btn-google" class="gbtn">
       <img alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
       Continue with Google
@@ -398,6 +404,7 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
     </div>
   </header>
 
+  <div class="syncrow"><span id="syncchip" class="syncchip" role="status" aria-live="polite"></span></div>
   <main id="views"></main>
 
   <footer class="foot">MathTest Trail · LMCA · a <b>LogicManse</b> product · <a href="/" style="color:var(--teal);font-weight:600">All courses</a> · Switch: <a href="/MHF4U/" style="color:var(--teal);font-weight:600">MHF4U</a> · <a href="/MCV4U/" style="color:var(--teal);font-weight:600">MCV4U</a> · <a href="/SCH4U/" style="color:var(--teal);font-weight:600">SCH4U</a> · <a href="/MCR3U/" style="color:var(--teal);font-weight:600">MCR3U</a> · <a href="/MPT/" style="color:var(--teal);font-weight:600">MPT</a> · <a href="/privacy.html" style="color:var(--teal);font-weight:600">Privacy</a> · <a href="#" id="link-about" style="color:var(--teal);font-weight:600">About</a></footer>
@@ -410,6 +417,7 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
   <button data-view="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
   <button data-view="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>Study</button>
   <button data-view="cheat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/><path d="M8 3v2M16 3v2"/></svg>Cheatsheet</button>
+  <button data-view="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg>Review</button>
   <button data-view="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Notes</button>
   <button data-view="admin" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 10-6.3"/><path d="M17 14v6M14 17h6"/></svg>Admin</button>
 </nav>
@@ -1377,9 +1385,9 @@ let user = null;             // {uid, name, email, photo}
 let cloud = null;            // {db, fns} when Firebase is live
 let store = { attempts: [], seen: {}, profile: null, notes: [] };
 let adminMode = false;
-function normalizeStore(){ store.attempts = store.attempts || []; store.seen = store.seen || {}; store.notes = store.notes || []; store.clinic = store.clinic || {}; store.mlog = store.mlog || {}; store.usage = store.usage || {}; }
+function normalizeStore(){ store.attempts = store.attempts || []; store.seen = store.seen || {}; store.notes = store.notes || []; store.clinic = store.clinic || {}; store.mlog = store.mlog || {}; store.usage = store.usage || {}; KIT.normalize(); }
 let quizState = null;        // active quiz/mock session
-let saveTimer = null;
+let saveTimer = null, lastSync = 0;
 
 const configured = !String(FIREBASE_CONFIG.apiKey || "").startsWith("PASTE_");
 const isLocalPreview = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -1396,6 +1404,8 @@ BANK.push(
  {id:"X09",sec:"content",strand:"Commercial & Financial Math",grade:"6–7",q:"A $80 backpack is discounted by 15%. What is the sale price before tax?",opts:["$12","$65","$68","$92"],ans:2,exp:"The discount is 0.15 × $80 = $12. Subtract from the original price: $80 − $12 = $68."},
  {id:"X10",sec:"content",strand:"Commercial & Financial Math",grade:"6–7",q:"A student earns $18 per hour for 7.5 hours. How much do they earn before deductions?",opts:["$108","$125","$135","$145"],ans:2,exp:"Gross earnings = hourly rate × hours = $18 × 7.5 = $135, before any deductions."}
 );
+// Hints for every question and the Challenge tier come from /LMCA/course.js.
+LMPrep.extendBank(BANK, PREP);
 
 const COURSE_ID = "LMCA";
 const COURSE_LABEL = "Lakehead Math Competency Prep";
@@ -1434,16 +1444,26 @@ function persist(){
   try { localStorage.setItem(lsKey(), JSON.stringify(store)); } catch(e){}
   if (cloud){
     clearTimeout(saveTimer);
+    setSync("saving");
     saveTimer = setTimeout(async () => {
       try {
         const data = { email: user.email, attempts: store.attempts.slice(-200), seen: store.seen, profile: store.profile || null, notes: (store.notes || []).slice(-400), clinic: store.clinic || {}, mlog: store.mlog || {}, usage: store.usage || {}, updated: Date.now() };
+        Object.assign(data, KIT.fields());
         await cloud.fns.setDoc(cloud.fns.doc(cloud.db, LMCA_COLLECTION, user.uid), data, { merge: true });
-      } catch(e){ console.warn("Cloud save failed (kept locally):", e.message); }
+        setSync("ok");
+      } catch(e){ setSync("retry"); console.warn("Cloud save failed (kept locally):", e.message); }
     }, 600);
   }
 }
+function setSync(state){
+  if (state === "ok") lastSync = Date.now();
+  const c = $("#syncchip"); if (!c) return;
+  c.textContent = state === "ok" ? "☁️ Synced " + new Date(lastSync).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" }) : state === "saving" ? "☁️ Saving…" : "☁️ Offline. Will retry";
+  c.className = "syncchip " + state;
+  if (state === "retry"){ clearTimeout(window.__retry); window.__retry = setTimeout(persist, 15000); }
+}
 async function loadCloud(){
-  let data = null; const lc = store.clinic, lm = store.mlog, lu = store.usage;
+  let data = null; const lc = store.clinic, lm = store.mlog, lu = store.usage, lk = KIT.fields();
   try {
     const snap = await cloud.fns.getDoc(cloud.fns.doc(cloud.db, LMCA_COLLECTION, user.uid));
     if (snap.exists()) data = snap.data();
@@ -1454,6 +1474,7 @@ async function loadCloud(){
     else { if (data.profile && !store.profile) store.profile = data.profile; if (data.notes && !(store.notes || []).length) store.notes = data.notes; }
   }
   if (data){ store.clinic = CL.mergeClinic(data.clinic, lc); store.mlog = CL.mergeLog(data.mlog, lm); }
+  Object.assign(store, LMPrep.merge(data, lk));
   store.usage = LMUsage.merge(data && data.usage, lu);
   normalizeStore();
   persist();
@@ -1462,6 +1483,7 @@ async function loadCloud(){
 /* ================= question drawing ================= */
 function poolFor(key){
   const cp = CL.pool(key); if (cp) return cp;
+  if (key === "weak") return KIT.missedPool();
   if (key === "mixed") return BANK.filter(q => q.sec === "content");
   return BANK.filter(q => q.strand === key);
 }
@@ -1488,8 +1510,14 @@ function buildMock(kind){
     ? { "Number Sense & Numeration": 3, "Measurement": 3, "Patterning & Algebra": 3, "Data Management & Probability": 3, "Commercial & Financial Math": 3 }
     : { "Number Sense & Numeration": 2, "Measurement": 2, "Patterning & Algebra": 2, "Data Management & Probability": 2, "Commercial & Financial Math": 2 };
   let qs = [];
-  for (const [strand, n] of Object.entries(per)) qs = qs.concat(draw("practice-" + strand, poolFor(strand), n));
+  for (const [strand, n] of Object.entries(per)) qs = qs.concat(draw("practice-" + strand, poolFor(strand).filter(q => !q.h2), n));
   return shuffle(qs);
+}
+
+/* Challenge set: 2 multi-step questions per strand. Kept apart from the standard sets. */
+function buildChallenge(){
+  const pick = (strand, n) => draw("challenge-" + strand, poolFor(strand).filter(q => q.h2), n);
+  return shuffle(CONTENT_STRANDS.flatMap(s => pick(s, 2)));
 }
 
 /* ================= auth ================= */
@@ -1624,7 +1652,7 @@ function renderProfileSetup(edit){
     <input id="pf-age" type="number" min="5" max="120" value="${p.age || ""}" placeholder="—" style="width:110px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--font-mono);margin:6px 0 14px;display:block">
     <label style="font-weight:600;font-size:.9rem">Preferred quiz difficulty</label>
     <div class="lenrow" id="pf-diff">
-      ${[["any","🎲 Any"],["1","🌱 Easy"],["2","🌿 Medium"],["3","🌋 Tough"]].map(([v,l]) => `<button class="lenbtn ${(p.diff || "any") === v ? "sel" : ""}" data-v="${v}">${l}</button>`).join("")}
+      ${[["any","🎲 Any"],["1","🌱 Easy"],["2","🌿 Medium"],["3","🌋 Tough"],["4","🔥 Challenge"]].map(([v,l]) => `<button class="lenbtn ${(p.diff || "any") === v ? "sel" : ""}" data-v="${v}">${l}</button>`).join("")}
     </div>
     <div class="spacer"></div>
     <button class="btn primary" id="pf-save">${edit ? "Save changes" : "Start my trail ✨"}</button>
@@ -1649,7 +1677,7 @@ function renderProfileSetup(edit){
 /* ================= navigation ================= */
 const tabs = document.querySelectorAll("nav.tabs button");
 tabs.forEach(b => b.onclick = () => go(b.dataset.view));
-function go(view){
+function go(view, opt){
   if (view === "study" && !adminMode && window.lmTrackEvent) window.lmTrackEvent("study_hub_opened");
   if (!adminMode){ LMUsage.bump(store, view); persist(); if (window.lmTrackEvent) window.lmTrackEvent("section_opened", view); }
   tabs.forEach(b => b.classList.toggle("active", b.dataset.view === view));
@@ -1657,18 +1685,20 @@ function go(view){
   else if (view === "quiz") quizState && quizState.kind === "quiz" && !quizState.done ? renderQuestion() : renderQuizSetup();
   else if (view === "mock") quizState && quizState.kind === "mock" && !quizState.done ? renderQuestion() : renderMockIntro();
   else if (view === "progress") renderProgress();
-  else if (view === "study") renderStudy();
+  else if (view === "study"){ KIT.open(opt); renderStudy(); }
+  else if (view === "cards") KIT.renderCards();
   else if (view === "cheat") renderCheat();
   else if (view === "notes") renderNotes();
   else if (view === "admin") renderAdmin();
   else if (view === "about") renderAbout();
   window.scrollTo({ top: 0 });
+  if (view === "study") KIT.scrollTo(opt);
 }
 
 /* ================= difficulty ================= */
 const TOUGH_IDS = new Set(["NS05","NS09","NS16","ME05","ME06","ME10","ME11","PA04","PA05","PA09","DM06","DM11","DM12","CF08","CF10","CF16","w261223l03","w261223l07","w261223l09","w261223l14","w261223l15","w261223l16","w261223l18","w261223l21","w261223l22"]);
-function qDiff(q){ return TOUGH_IDS.has(q.id) ? 3 : (q.grade === "6" ? 1 : 2); }
-const DIFF_LABEL = {1:"🌱 easy", 2:"🌿 medium", 3:"🌋 tough"};
+function qDiff(q){ return q.h2 ? 4 : TOUGH_IDS.has(q.id) ? 3 : (q.grade === "6" ? 1 : 2); }
+const DIFF_LABEL = {1:"🌱 easy", 2:"🌿 medium", 3:"🌋 tough", 4:"🔥 Challenge"};
 
 /* ================= optional study tools ================= */
 // Lakehead's own prep materials confirm calculators are NOT permitted on the real
@@ -1794,7 +1824,7 @@ function studyStreak(){
 }
 function gameStats(){
   const att = store.attempts;
-  const totalC = att.reduce((x,a)=>x+a.score,0), totalQ = att.reduce((x,a)=>x+a.total,0);
+  const totalC = att.reduce((x,a)=>x+a.score,0), totalQ = att.reduce((x,a)=>x+(a.qn||a.total),0);
   const mocks = att.filter(a=>a.kind==="mock");
   const mockPass = mocks.filter(a=>a.pct>=PASS_LINE);
   const strandsSeen = new Set(); att.forEach(a=>Object.keys(a.strands||{}).forEach(s=>strandsSeen.add(s)));
@@ -1811,9 +1841,12 @@ function gameStats(){
     {i:"⛰",n:"Question Mountain",d:"Answer 250 questions",e:totalQ>=250},
     {i:"🏔",n:"Summit!",d:`Score ${PASS_LINE}%+ on a FULL 15-question practice set`,e:mockPass.some(a=>a.total>=15)},
     {i:"🌟",n:"Seasoned Hiker",d:"Complete 15 sessions",e:att.length>=15},
-    {i:"📝",n:"Field Notes",d:"Save 5 question notes",e:(store.notes||[]).length>=5}
+    {i:"📝",n:"Field Notes",d:"Save 5 question notes",e:(store.notes||[]).length>=5},
+    {i:"📖",n:"Lesson Learner",d:"Mark 10 lessons as done",e:KIT.lessonsDone()>=10},
+    {i:"🎓",n:"All Lessons",d:`Mark all ${PREP.LESSONS.length} lessons as done`,e:KIT.lessonsDone()>=PREP.LESSONS.length},
+    {i:"🃏",n:"Memory Keeper",d:"Complete 100 flashcard reviews",e:(store.reviews||0)>=100}
   ];
-  const xp = totalC*10 + mocks.length*50 + CL.counts().fixed*15 + badges.filter(b=>b.e).length*100;
+  const xp = totalC*10 + mocks.length*50 + KIT.lessonsDone()*20 + (store.recalled||0)*2 + CL.counts().fixed*15 + badges.filter(b=>b.e).length*100;
   let li = 0; LEVELS.forEach(([t],i)=>{ if(xp>=t) li=i; });
   const next = LEVELS[li+1];
   return { xp, level:LEVELS[li][1], next: next?next[0]:null, prev:LEVELS[li][0], streak, badges };
@@ -1830,6 +1863,12 @@ const PLAN_WEEKS = [
   ["Taper & trust 🌄","Light review of weak strands, one last full practice set if you feel fresh. Then rest — the real assessment rewards a clear head, not a last-minute cram."]
 ];
 function planStartDate(){ return store.profile?.planStart ? new Date(store.profile.planStart + "T00:00:00") : null; }
+/* Index of the current plan week, or null before the plan starts, after it ends or when no date is set. */
+function planWeek(){
+  const start = planStartDate(); if (!start) return null;
+  const wk = Math.floor((new Date() - start) / (7*86400000));
+  return wk >= 0 && wk < PLAN_WEEKS.length ? wk : null;
+}
 function trailWeekLine(){
   const start = planStartDate();
   if (!start) return `Set your plan start date in the Study Hub to activate the ${PLAN_WEEKS.length}-week trail — or just start quizzing!`;
@@ -1875,24 +1914,29 @@ function renderHome(){
       <div class="stat"><div class="v">${last ? last.pct + "%" : "—"}</div><div class="l">last score</div></div>
       <div class="stat"><div class="v">${bestMock !== null ? bestMock + "%" : "—"}</div><div class="l">best mock</div></div>
       <div class="stat"><div class="v">${days}</div><div class="l">study days</div></div>
+      <div class="stat"><div class="v">${KIT.lessonsDone()}/${PREP.LESSONS.length}</div><div class="l">lessons</div></div>
       <div class="stat"><div class="v">${g.streak > 0 ? "🔥 " + g.streak : "—"}</div><div class="l">day streak</div></div>
       <div class="stat"><div class="v">${g.badges.filter(b=>b.e).length}/${g.badges.length}</div><div class="l">badges</div></div>
     </div>
   </div>
+  ${KIT.homeWeekHTML(...(PLAN_WEEKS[planWeek()] || ["", ""]))}
   <div class="homegrid">
     <div class="card homecard c-quiz" data-go="quiz"><h3>🧭 Quick Quiz</h3><p>A fresh set of questions every time — pick a strand or mix it up. Instant feedback with friendly explanations.</p><div class="go">Start a quiz →</div></div>
-    <div class="card homecard c-mock" data-go="mock"><h3>📝 Practice Set</h3><p>A 10-question run across all five strands, or the 15-question full set matching the real exam's length. No feedback until the end, so you can build stamina.</p><div class="go">Start practice →</div></div>
+    <div class="card homecard c-mock" data-go="mock"><h3>📝 Practice Set</h3><p>A written simulation in the real style (15 questions, 45 marks, 2 hours), short written practice, or quick multiple-choice sets.</p><div class="go">Start practice →</div></div>
     <div class="card homecard c-prog" data-go="progress"><h3>📈 Progress</h3><p>Your readiness report vs the 75% pass line, strand strengths, focus recommendations, and full history — synced to your account.</p><div class="go">See progress →</div></div>
-    <div class="card homecard c-study" data-go="study"><h3>📚 Study Hub</h3><p>Key concepts for each strand, exactly what the real assessment covers and requires, and curated free resources.</p><div class="go">Open study hub →</div></div>
+    <div class="card homecard c-study" data-go="study"><h3>📚 Study Hub</h3><p>24 short lessons with quick checks, guided problems, interactive models, and exactly what the real assessment covers.</p><div class="go">Open study hub →</div></div>
+    ${KIT.homeCardHTML()}
     ${CL.homeHTML()}
-    <div class="card homecard c-quiz" data-go="cheat"><h3>🧾 Cheatsheet</h3><p>Quick-reference formulas and facts for every strand — everything on one page.</p><div class="go">Open cheatsheet →</div></div>
+    <div class="card homecard c-quiz" data-go="cheat"><h3>🧾 Cheatsheet</h3><p>Key rules for every strand, test-day strategies and a glossary, all on one page.</p><div class="go">Open cheatsheet →</div></div>
   </div>`;
   views.querySelectorAll("[data-go]").forEach(c => c.onclick = () => go(c.dataset.go));
+  KIT.wireLinks();
   CL.wire(views);
 }
 
 /* ================= quiz setup ================= */
 let clinicOpen = false;
+MISTAKES.forEach(m => { const l = PREP.LESSONS.find(x => (x.mx || []).includes(m.id)); if (l && !m.l) m.l = l.id; });
 // Mistake Clinic: shared module (/clinic.js) so every course behaves identically.
 const CL = LMClinic.create({
   course: "LMCA", store: () => store, persist: () => persist(),
@@ -1902,7 +1946,16 @@ const CL = LMClinic.create({
   get units(){ return CONTENT_STRANDS.map(s => ({ id: s, label: s })); },
   startQuiz: key => { quizSel.key = key; quizSel.diff = "any"; go("quiz"); },
   openCard: id => { clinicOpen = true; go("study"); setTimeout(() => { const el = views.querySelector(id ? `[data-sec="clinic"] [data-mx="${id}"]` : '[data-sec="clinic"]'); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80); },
+  openLesson: id => go("study", { lesson: id }), lessonLabel: id => KIT.lessonLabel(id),
   refresh: () => { clinicOpen = true; renderStudy(); }, toast: m => toast(m)
+});
+// Lessons, Daily Review, guided problems, models and the trend chart: shared module (/prep-kit.js), content in /LMCA/course.js.
+const KIT = LMPrep.create({
+  course: "LMCA", data: PREP, passLine: PASS_LINE, bank: () => BANK, store: () => store, persist: () => persist(), views,
+  go: (view, opt) => go(view, opt), toast: m => toast(m), shuffle, clinic: CL, media: "/LMCA/media/",
+  startQuiz: (strand, diff) => { quizState = null; quizSel.key = strand; quizSel.diff = diff; go("quiz"); },
+  finish: attempt => saveAttempt(attempt), note: ctx => openNotePanel({ correct: null, ...ctx }), isAdmin: () => adminMode,
+  planWeek: () => planWeek(), renderStudy: () => renderStudy(), draftKey: () => lsKey() + "-written"
 });
 let quizSel = { key: "mixed", len: 10, diff: null };
 function renderQuizSetup(){
@@ -1910,7 +1963,7 @@ function renderQuizSetup(){
   if (quizSel.diff === null) quizSel.diff = store.profile?.diff || "any";
   const opts = [["mixed", "Mixed", "A bit of everything, Grade 6/7 level"]]
     .concat(CONTENT_STRANDS.map(s => [s, s, STRAND_DESC[s]]))
-    .concat(CL.quizOptions());
+    .concat([KIT.weakOption()], CL.quizOptions());
   views.innerHTML = `
   <div class="viewhead"><h2>Quick Quiz</h2><p>Choose a focus, difficulty, and length. Questions won't repeat until you've seen the whole set.</p></div>
   <div class="card">
@@ -1918,7 +1971,7 @@ function renderQuizSetup(){
     <div class="secgrid">${opts.map(([k, t, d]) => `<button class="secbtn ${quizSel.key === k ? "sel" : ""}" data-key="${k}"><span class="t">${t}</span><span class="d">${d}</span></button>`).join("")}</div>
     <div class="spacer"></div>
     <div class="pill teal">2 · Difficulty</div>
-    <div class="lenrow">${[["any","🎲 Any"],["1","🌱 Easy"],["2","🌿 Medium"],["3","🌋 Tough"]].map(([v,l]) => `<button class="lenbtn diffbtn ${quizSel.diff === v ? "sel" : ""}" data-diff="${v}">${l}</button>`).join("")}</div>
+    <div class="lenrow">${[["any","🎲 Any"],["1","🌱 Easy"],["2","🌿 Medium"],["3","🌋 Tough"],["4","🔥 Challenge"]].map(([v,l]) => `<button class="lenbtn diffbtn ${quizSel.diff === v ? "sel" : ""}" data-diff="${v}">${l}</button>`).join("")}</div>
     <div class="spacer"></div>
     <div class="pill teal">3 · Length</div>
     <div class="lenrow">${[5, 10, 15].map(n => `<button class="lenbtn lnbtn ${quizSel.len === n ? "sel" : ""}" data-len="${n}">${n} questions</button>`).join("")}</div>
@@ -1928,11 +1981,12 @@ function renderQuizSetup(){
   </div>`;
   const updateNote = () => {
     const pool = quizPool();
-    $("#poolnote").textContent = pool.length + " questions match this focus + difficulty.";
+    $("#poolnote").textContent = pool.length + (pool.length === 1 ? " question matches" : " questions match") + " this focus + difficulty." + (quizSel.diff === "4" && pool.length && pool.every(q => q.h2) ? " Challenge questions take several steps and have staged hints." : "");
   };
   const quizPool = () => {
     let pool = poolFor(quizSel.key);
-    if (quizSel.diff !== "any" && !CL.isPoolKey(quizSel.key)) pool = pool.filter(q => qDiff(q) === +quizSel.diff);
+    if (quizSel.key === "weak" || CL.isPoolKey(quizSel.key)) return pool;
+    pool = pool.filter(q => quizSel.diff === "any" ? !q.h2 : qDiff(q) === +quizSel.diff);
     return pool;
   };
   views.querySelectorAll(".secbtn").forEach(b => b.onclick = () => { quizSel.key = b.dataset.key; renderQuizSetup(); });
@@ -1941,9 +1995,9 @@ function renderQuizSetup(){
   updateNote();
   $("#btn-startquiz").onclick = () => {
     const pool = quizPool();
-    if (!pool.length) return toast("No questions match — try another difficulty");
+    if (!pool.length) return toast(quizSel.key === "weak" ? "Nothing to fix yet. Questions you miss will wait for you here" : "No questions match. Try another difficulty");
     const n = Math.min(quizSel.len, pool.length);
-    const label = (quizSel.key === "mixed" ? "Mixed" : CL.isPoolKey(quizSel.key) ? CL.label(quizSel.key) : quizSel.key) + (quizSel.diff !== "any" ? " · " + DIFF_LABEL[+quizSel.diff].split(" ")[1] : "");
+    const label = (quizSel.key === "mixed" ? "Mixed" : quizSel.key === "weak" ? "Weak spots" : CL.isPoolKey(quizSel.key) ? CL.label(quizSel.key) : quizSel.key) + (quizSel.diff !== "any" && quizSel.key !== "weak" && !CL.isPoolKey(quizSel.key) ? " · " + DIFF_LABEL[+quizSel.diff].split(" ")[1] : "");
     startSession("quiz", draw("quiz-" + quizSel.key + "-" + quizSel.diff, pool, n), label);
   };
 }
@@ -1952,20 +2006,25 @@ function renderQuizSetup(){
 function renderMockIntro(){
   quizState = null;
   views.innerHTML = `
-  <div class="viewhead"><h2>Practice Set</h2><p>A longer run to build stamina — matched to the real exam's length, not a verified format simulation.</p></div>
+  <div class="viewhead"><h2>Practice Set</h2><p>Written practice in the real 3-mark style, or quick multiple-choice sets.</p></div>
+  ${KIT.writtenIntroHTML()}
+  <div class="spacer"></div>
   <div class="card">
-    <h3 style="margin-bottom:10px">What the real assessment looks like</h3>
+    <h3 style="margin-bottom:10px">What the real assessment looks like, and multiple-choice sets</h3>
     <p style="font-size:.93rem">Lakehead's Mathematics Competency Assessment (Primary/Junior, EDUC 0450) is <b>15 open-response word problems worth 3 marks each (45 marks total)</b>, with a <b>2-hour time limit</b>. It tests the Ontario elementary curriculum at a <b>Grade 6/7 level</b> across five areas: Number Sense & Numeration, Measurement, Patterning & Algebra, Data Management & Probability, and Commercial & Financial Math. <b>Calculators and formula sheets are not permitted</b> — but manipulatives and thinking tools (graph paper, fraction pieces, rulers and similar) are provided. A <b>75% or higher</b> score (34/45 marks) is required to pass.</p>
     <p style="font-size:.93rem;margin-top:8px">Lakehead also encourages showing your thinking in <b>at least two different strategies</b> per question — a ratio table alongside a diagram, say, or equivalent fractions alongside a quick estimate. That habit matters as much here as getting the final number right.</p>
-    <p style="font-size:.93rem;margin-top:8px">This app's practice sets are self-check multiple-choice, not written open-response — so treat this as rehearsing the <i>content</i> and <i>pace</i>, not the real answer format. The 🧮 calculator and 📐 formula reference below are practice-only aids; the real exam allows neither, so try working without them as you get closer to test day. No feedback until the end, so you can practice a longer run without checking answers along the way — the timer just counts up so you can see your pace against a 2-hour budget.</p>
+    <p style="font-size:.93rem;margin-top:8px">The <b>written practice</b> above is the closest match: 15 word problems, 3 marks each, with a 2-hour clock, and you mark your own work against a full solution. The <b>multiple-choice sets</b> below are quicker and check answers for you, so use them to build content and pace. The 🧮 calculator and 📐 formula reference are practice-only aids; the real exam allows neither. Multiple-choice sets give no feedback until the end, and their timer counts up.</p>
     <div class="spacer"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn coral" id="btn-startfull">Full set · 15 questions</button>
       <button class="btn ghost" id="btn-startmock">Mini set · 10 questions</button>
+      <button class="btn ghost" id="btn-startch">🔥 Challenge set · 10 questions</button>
     </div>
-    <p class="note" style="margin-top:10px">Both spread evenly across all five strands and score against the 75% line. The full set matches the real exam's 15-question length; the mini is perfect for a lighter day.</p>
+    <p class="note" style="margin-top:10px">Both spread evenly across all five strands and score against the 75% line. The full set matches the real exam's 15-question length; the mini is perfect for a lighter day. The Challenge set uses 10 multi-step questions, two per strand.</p>
   </div>`;
   $("#btn-startmock").onclick = () => startSession("mock", buildMock("mini"), "Mini Practice Set");
+  KIT.wireWrittenIntro();
+  $("#btn-startch").onclick = () => startSession("mock", buildChallenge(), "Challenge Set");
   $("#btn-startfull").onclick = () => startSession("mock", buildMock("full"), "Full Practice Set");
 }
 
@@ -2005,6 +2064,7 @@ function renderQuestion(){
       <span class="note mono">${st.i + 1} / ${st.qs.length}</span>
     </div>
     <span>
+      ${st.kind === "quiz" && !answered && LMHints.canMore(q, item.hint | 0) ? `<button class="toolbtn" id="tool-hint" title="${item.hint ? "Show another hint" : "Show a hint"}" aria-label="${item.hint ? "Show another hint" : "Show a hint"}">💡</button>` : ""}
       <button class="toolbtn" id="tool-calc" title="Optional calculator">🧮</button>
       <button class="toolbtn" id="tool-fs" title="Optional formula reference">📐</button>
       <button class="toolbtn ${store.notes.some(n => n.qid === q.id) ? "hasnote" : ""}" id="tool-note" ${st.kind === "mock" && !answered ? "disabled" : ""} title="${st.kind === "mock" && !answered ? "Notes unlock after you answer" : "Save a note about this question"}">📝</button>
@@ -2014,6 +2074,7 @@ function renderQuestion(){
   <div class="qprog">${dots}</div>
   <div class="card" style="margin-top:14px">
     <div class="qtext">${esc(q.q)}</div>
+    ${st.kind === "quiz" && !answered && item.hint ? LMHints.boxHtml(q, item.hint, esc) + `<div class="spacer"></div>` : ""}
     <div class="opts">
       ${item.order.map((oi, di) => {
         let cls = "opt";
@@ -2024,7 +2085,7 @@ function renderQuestion(){
         return `<button class="${cls}" data-di="${di}" ${showFeedback ? "disabled" : ""}><span class="key">${"ABCD"[di]}</span><span>${esc(q.opts[oi])}</span></button>`;
       }).join("")}
     </div>
-    ${showFeedback ? `<div class="explain ${item.correct ? "good" : "bad"}"><b>${item.correct ? "Nailed it! ✔" : "Not quite — and that's how we learn."}</b><br>${esc(q.exp)}</div>${item.correct ? "" : CL.dxHTML(q, item.order[item.sel]) + CL.recoverHTML(q)}` : ""}
+    ${showFeedback ? `<div class="explain ${item.correct ? "good" : "bad"}"><b>${item.correct ? "Nailed it! ✔" : "Not quite — and that's how we learn."}</b><br>${esc(q.exp)}</div>${LMHints.noticeHtml(q, esc)}${item.correct ? "" : CL.dxHTML(q, item.order[item.sel]) + CL.recoverHTML(q)}` : ""}
     <div class="qactions">
       <button class="btn soft" id="btn-quit">Save &amp; exit</button>
       <span>
@@ -2044,6 +2105,7 @@ function renderQuestion(){
     renderQuestion();
   });
   CL.wire(views);
+  const hb = $("#tool-hint"); if (hb) hb.onclick = () => { item.hint = Math.min(LMHints.list(q).length, (item.hint | 0) + 1); renderQuestion(); };
   $("#btn-next").onclick = () => { if (st.i === st.qs.length - 1) finishSession(); else { st.i++; renderQuestion(); } };
   const back = $("#btn-back"); if (back) back.onclick = () => { st.i--; renderQuestion(); };
   $("#btn-quit").onclick = () => { clearInterval(window.__qt); quizState = null; $("#calc").classList.add("hidden"); $("#notepad").classList.add("hidden"); go("home"); toast("Session closed — no worries, it'll be fresh next time"); };
@@ -2057,7 +2119,6 @@ function finishSession(){
   clearInterval(window.__qt);
   $("#calc").classList.add("hidden");
   $("#notepad").classList.add("hidden");
-  const badgesBefore = gameStats().badges.filter(b => b.e).map(b => b.n);
   const st = quizState;
   st.done = true;
   const dur = Math.floor((Date.now() - st.started) / 1000);
@@ -2068,13 +2129,19 @@ function finishSession(){
     strands[s] = strands[s] || { c: 0, t: 0 };
     strands[s].t++;
     if (it.correct){ strands[s].c++; correct++; }
+    if (it.sel !== null) KIT.recordAnswer(it.q, it.correct);
     if (st.kind !== "quiz" && it.sel !== null) CL.record(it.q, it.correct, it.order[it.sel]);
   });
   const pct = Math.round(100 * correct / st.qs.length);
   const attempt = { t: Date.now(), kind: st.kind, label: st.label, score: correct, total: st.qs.length, pct, dur, strands };
+  saveAttempt(attempt);
+  renderResults(attempt, st);
+}
+/* Adds a finished session, saves it and announces any badge it earned. */
+function saveAttempt(attempt){
+  const badgesBefore = gameStats().badges.filter(b => b.e).map(b => b.n);
   store.attempts.push(attempt);
   persist();
-  renderResults(attempt, st);
   const newBadges = gameStats().badges.filter(b => b.e && !badgesBefore.includes(b.n));
   if (newBadges.length) setTimeout(() => toast("🏅 Badge earned: " + newBadges.map(b => b.i + " " + b.n).join(" · ")), 800);
 }
@@ -2104,7 +2171,7 @@ function renderResults(a, st){
     return `<div class="review-item ${it.correct ? "right" : ""}">
       <div class="rq">${i + 1}. ${esc(q.q)}</div>
       <div class="ra">${it.correct ? "✔ You answered correctly: " + esc(q.opts[q.ans]) :
-        "✘ Your answer: " + esc(it.sel !== null ? q.opts[it.order[it.sel]] : "—") + " · Correct: <b>" + esc(q.opts[q.ans]) + "</b>"}<br><span class="note">${esc(q.exp)}</span></div>
+        "✘ Your answer: " + esc(it.sel !== null ? q.opts[it.order[it.sel]] : "—") + " · Correct: <b>" + esc(q.opts[q.ans]) + "</b>"}<br><span class="note">${q.n ? "🔎 " + esc(q.n) + " " : ""}${esc(q.exp)}</span></div>
     </div>`;
   }).join("");
   views.innerHTML = `
@@ -2143,7 +2210,7 @@ function readinessReport(agg){
     <div class="emptystate">Complete a quiz or practice set and your readiness report appears here — tracked against the ${PASS_LINE}% pass line Lakehead states for this assessment. 🌱</div></div>`;
   const row = (name, r) => {
     if (!r) return `<div class="bar-row"><span><b>${name}</b> <span class="note">(no data yet)</span></span><div class="bar-track"></div><span class="bar-pct">—</span></div>`;
-    return `<div class="bar-row"><span><b>${name}</b> <span class="note">(last ${r.t} Qs)</span></span><div class="bar-track"><div class="bar-fill ${r.p >= PASS_LINE ? "" : r.p >= PASS_LINE - 15 ? "warn" : "low"}" style="width:${r.p}%"></div></div><span class="bar-pct">${r.p}%</span></div>`;
+    return `<div class="bar-row"><span><b>${name}</b> <span class="note">(last ${r.t} marks)</span></span><div class="bar-track"><div class="bar-fill ${r.p >= PASS_LINE ? "" : r.p >= PASS_LINE - 15 ? "warn" : "low"}" style="width:${r.p}%"></div></div><span class="bar-pct">${r.p}%</span></div>`;
   };
   // verdict
   let verdict, cls;
@@ -2189,6 +2256,8 @@ function renderProgress(){
   views.innerHTML = `
   <div class="viewhead"><h2>Progress</h2><p>Everything is saved to your account${cloud ? " and synced across devices" : " on this device"}.</p></div>
   ${readinessReport(agg)}
+  ${KIT.trendHTML()}
+  ${KIT.lessonProgressHTML()}
   ${Object.keys(agg).length ? `<div class="card breakdown"><h3 style="margin-bottom:6px">Strand mastery <span class="note">(all-time)</span></h3>${mastery}</div><div class="spacer"></div>` : ""}
   <div class="card">
     <h3 style="margin-bottom:8px">History</h3>
@@ -2202,35 +2271,27 @@ function renderProgress(){
   <div class="spacer"></div>
   <button class="btn soft" id="btn-resetseen">↻ Reset question rotation</button>
   <p class="note" style="margin-top:6px">Makes all questions available again without touching your score history.</p>`;
+  KIT.wireProgress();
   $("#btn-resetseen").onclick = () => { store.seen = {}; persist(); toast("Question rotation reset — everything's fresh again"); };
 }
 
 /* ================= study hub ================= */
-/* Short self-hosted chalkboard animation (silent, never autoplays) with a poster and a text description. Source: /films/chalk. */
-function lessonVid(f, alt, desc){
-  const src = "/LMCA/media/" + f;
-  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${alt}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
-    <figcaption><b>🎬 Watch:</b> ${alt}</figcaption>
-    <details class="lm-vid-desc"><summary>Text description of the animation</summary><p>${desc}</p></details></figure>`;
-}
 const STUDY = [
 { title: `🗓 The ${PLAN_WEEKS.length}-Week Trail Plan (paced your way)`, body: `
   <p style="font-size:.9rem">${PLAN_WEEKS.length} gentle weeks of steady practice. The golden rules: <b>sessions of 15–25 minutes</b>, <b>skip days freely</b> (the trail waits), and <b>never cram</b>. Pick your start date below and the Home page will always show which week you're in.</p>
   <p style="font-size:.9rem;margin:8px 0"><b>My start date:</b> <input type="date" id="plan-start-input" style="font-family:var(--font-body);padding:5px 8px;border:1.5px solid var(--line);border-radius:8px"> <button class="btn primary" id="plan-start-save" style="padding:7px 16px;font-size:.85rem">Save</button></p>
-  ${PLAN_WEEKS.map((w, i) => `<h4>Week ${i+1} — ${w[0]}</h4><ul><li>${w[1]}</li></ul>`).join("")}
+  ${PLAN_WEEKS.map((w, i) => `<h4>Week ${i+1} — ${w[0]}</h4><ul><li>${w[1]}</li><!--wk${i}--></ul>`).join("")}
   <p style="font-size:.88rem;margin-top:10px"><b>Remember:</b> this plan bends around your life and health, not the other way round. A missed week just shifts things — the only non-negotiable is kindness to yourself. 💛</p>`},
 { title: "🔢 Number Sense & Numeration", body: `
   <h4>Fractions</h4><ul>
   <li>Add/subtract: common denominator first. <span class="formula">5/8 + 1/4 = 5/8 + 2/8 = 7/8</span></li>
   <li>Multiply: straight across, then simplify. Divide: multiply by the reciprocal.</li>
   <li>Compare by converting to decimals, percents, or common denominators — this is a core "connections" skill Lakehead names directly.</li></ul>
-  ${lessonVid("fractions", "Animation: which is bigger, 1/3 or 1/4?", "A chalkboard asks: 1/3 or 1/4? A pupil writes “1/4, 4 is bigger!” The answer is wiped and replaced: 1/3 is bigger, because more parts means smaller parts. On the second board two equal bars are drawn, one cut into 3 equal parts and one into 4, with one part of each shaded. A line dropped from the end of the third shows it reaches past the quarter: with the same whole, 1/3 > 1/4.")}
   <h4>Ratios &amp; unit rates</h4><ul>
   <li>Scale both parts of a ratio equally: <span class="formula">3:4 = 6:8 = 9:12</span></li>
   <li>Unit rates make comparisons easy — price per 100 g, distance per hour. A <b>ratio table</b> (two rows, scaled together) is often the fastest way to show your thinking for these.</li></ul>
   <h4>Percents</h4><ul><li>Find 10% first, then build: 15% of 80 → 8 + 4 = 12.</li>
   <li>Percent change = <span class="formula">change ÷ original × 100</span> — and know the difference between percent increase and percent decrease.</li></ul>
-  ${lessonVid("percent", "Animation: up 50%, then down 50%: back to the start?", "A chalkboard shows $100, then + 50% gives $150, then − 50% gives… A pupil writes “$100! back to the start”. That is wiped, and the answer $75 is written. The second board explains why: 50% of $100 is $50, but 50% of $150 is $75, because the second percent is taken of a new, bigger amount.")}
   <h4>Interactive: up, then down by the same percent</h4><p>Start with $100, raise it by a percent, then lower it by the same percent. Predict the final price before you move the slider.</p>
   <label for="lmca-pct">Percent: <output id="lmca-pct-out">50</output>%</label><input id="lmca-pct" type="range" min="10" max="90" step="10" value="50" aria-label="Percent increase, then the same percent decrease">
   <svg id="lmca-pct-svg" class="pct-svg" viewBox="0 0 300 200" role="img" aria-label="Bars for the start price, the raised price and the final price"></svg>
@@ -2254,7 +2315,6 @@ const STUDY = [
   <h4>Working backwards</h4><ul>
   <li>Many MCA-style word problems describe a chain of steps ("doubled, then added 5, giving 23") and ask for the start. Reverse each step in the opposite order: undo the last operation first.</li>
   <li><span class="formula">Result → undo "+5" → undo "×2" → start</span></li></ul>
-  ${lessonVid("backwards", "Animation: working backwards from the answer", "A chalkboard shows a chain: a starting number, times 2, plus 5, gives 23. A pupil tries 23 ÷ 2 − 5. That is wiped and replaced with: undo the last step first, so subtract 5, then divide by 2. The second board works it: 23 − 5 = 18, 18 ÷ 2 = 9, so the start is 9. Check: 9 × 2 + 5 = 23.")}
   <h4>Pattern rules</h4><ul><li>Find the constant difference between terms; write the rule using the term number n, e.g. <span class="formula">term = 3n + 1</span>.</li>
   <li>From a table of x/y values: the constant difference in y, divided by the step in x, gives the rule's multiplier.</li></ul>
   <div class="linkrow"><a href="https://www.khanacademy.org/math/algebra-basics" target="_blank" rel="noopener">Khan: Algebra Basics</a></div>`},
@@ -2263,7 +2323,6 @@ const STUDY = [
   <li>Mean = sum ÷ count · Median = middle of ordered list · Mode = most frequent · Range = max − min.</li>
   <li>Missing-value problems: if you know the mean and all-but-one value, multiply the mean by the count to get the total, then subtract the known values.</li>
   <li>Outliers drag the <b>mean</b>; the median resists them.</li></ul>
-  ${lessonVid("mean", "Animation: how one outlier drags the mean", "A chalkboard lists the data 4, 5, 5, 6, 30, with 30 in orange. A pupil guesses the mean is about 5. That is wiped and worked out: the total is 50, so the mean is 50 ÷ 5 = 10, while the median is 5. The second board draws a dot plot from 0 to 30: four dots sit near 5 and one orange dot sits at 30. The median is marked at 5 and the mean at 10: an outlier drags the mean, while the median stays put.")}
   <h4>Theoretical probability</h4><ul>
   <li><span class="formula">P = favourable outcomes ÷ total outcomes</span>, always between 0 and 1 — this applies just as well to 3D solids (cubes, spheres, pyramid-shaped dice) as it does to coins and cards.</li>
   <li>Complement: P(not A) = 1 − P(A). Theoretical probability doesn't change based on trial results — experimental probability (observed ÷ trials) is a different idea.</li></ul>
@@ -2275,14 +2334,13 @@ const STUDY = [
   <li><b>Markup</b> is the profit expressed as a percent of the <b>cost</b>: <span class="formula">markup % = profit ÷ cost × 100</span></li>
   <li><b>Profit margin</b> is the profit expressed as a percent of the <b>selling price</b>: <span class="formula">margin % = profit ÷ selling price × 100</span></li>
   <li>These give different numbers for the same sale — always check which one a question is asking for.</li></ul>
-  ${lessonVid("markup", "Animation: markup vs profit margin", "A chalkboard shows an item that costs $40 and sells for $50, so the profit is $10. A pupil writes that markup and margin are both 25%. That is wiped and corrected: markup = 10 ÷ 40 = 25% (divide by the cost), margin = 10 ÷ 50 = 20% (divide by the selling price). The second board sums up: same $10 of profit, two different percents.")}
   <h4>Unit cost</h4><ul>
   <li><span class="formula">unit cost = total price ÷ quantity</span> — convert to the same unit (mL, g, kg) before comparing two products.</li></ul>
   <div class="linkrow"><a href="https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates" target="_blank" rel="noopener">Khan: Ratios &amp; Rates</a></div>`},
 { title: "🎯 The real assessment — confirmed format", body: `
   <p style="font-size:.9rem">Lakehead University's Mathematics Competency Assessment (Primary/Junior division, course EDUC 0450) tests the Ontario elementary math curriculum at a <b>Grade 6/7 level</b>, across five areas: Number Sense &amp; Numeration, Measurement, Patterning &amp; Algebra, Data Management &amp; Probability, and Commercial &amp; Financial Math.</p>
   <p style="font-size:.9rem;margin-top:8px">Per Lakehead's own "Making Sense of the MCA" materials, the assessment is <b>15 open-response (written) word problems, worth 3 marks each (45 marks total)</b>, with a <b>2-hour</b> time limit. <b>Calculators, notes, and formula sheets are not permitted</b> — but manipulatives and thinking tools (such as graph paper and fraction pieces) are provided. A <b>${PASS_LINE}% or higher</b> score (34/45 marks) is required to pass, and students are encouraged to show their thinking in <b>at least two different strategies</b> per question.</p>
-  <p style="font-size:.9rem;margin-top:8px"><b>This is an independent study aid</b> — it is not affiliated with, endorsed by, or built from materials supplied by Lakehead University. Its question bank is original and multiple-choice, for quick self-checking; it is not a copy of any official Lakehead question. If you (or your program) have an official syllabus, preparation package, or sample questions, those should always take priority over this app's practice set.</p>`},
+  <p style="font-size:.9rem;margin-top:8px"><b>This is an independent study aid</b> — it is not affiliated with, endorsed by, or built from materials supplied by Lakehead University. Its questions are original: multiple-choice ones for quick checking, and written ones that you mark yourself against a full solution. None are copies of official Lakehead questions. If you (or your program) have an official syllabus, preparation package, or sample questions, those should always take priority over this app's practice set.</p>`},
 { title: "🔗 More Good Resources", body: `
   <ul>
   <li><b>EQAO Grade 6 released questions</b> — real, publicly released Ontario assessment questions at the right curriculum level (Ontario's standardized testing stops at Grade 6, so there's no official "Grade 7" EQAO test — these Grade 6 questions are the closest official match to MCA content).</li>
@@ -2305,21 +2363,28 @@ STUDY.push({title:"🎯 Strong open-response habits + fraction model",body:`
     <div class="fact"><b>Three-mark structure:</b> show a useful setup, show accurate working, then state a clear answer with units or context.</div>
     <div class="fact"><b>Two-strategy routine:</b> solve once with a diagram, table, mental strategy or equation; check with a different method. Keep both methods brief and clear.</div>
     <div class="fact"><b>Estimate before calculating:</b> a rough estimate can catch decimal-place and unit-conversion errors without a calculator.</div>
-    <div class="fact"><b>During practice:</b> the app’s choices and tools are for learning. For realistic preparation, close the calculator and formula reference and write a full solution by hand.</div>
+    <div class="fact"><b>During practice:</b> use the written practice in the Practice tab, close the calculator and formula reference, and write a full solution by hand.</div>
   </div>
   <h4>Interactive equal-parts model</h4><p>Adjust the numerator and denominator. The shaded part shows the fraction; use the picture to explain an equivalent fraction or decimal.</p>
   <label for="lmca-frac-num">Numerator: <output id="lmca-frac-num-out">3</output></label><input id="lmca-frac-num" type="range" min="1" max="8" value="3" aria-label="Fraction numerator">
   <label for="lmca-frac-den">Denominator: <output id="lmca-frac-den-out">8</output></label><input id="lmca-frac-den" type="range" min="2" max="10" value="8" aria-label="Fraction denominator">
   <div class="fraction-track" role="img" aria-label="Fraction bar model"><div id="lmca-frac-fill" class="fraction-fill"></div></div><p id="lmca-frac-readout" aria-live="polite">3/8 = 37.5%</p>
   <p class="note">Each part is the same size. This visual supports fraction reasoning; the real assessment provides manipulatives and does not permit calculators or formula sheets.</p>`});
+/* STUDY[0] is the plan, then one quick-notes entry per strand in PREP.UNITS order, then resources. */
+function studySections(){
+  const own = (s, id) => ({ id, title: s.title, body: () => s.body }), n = PREP.UNITS.length;
+  const plan = { ...own(STUDY[0], "plan"), body: () => STUDY[0].body.replace(/<!--wk(\d+)-->/g, (_, i) => KIT.planLessons(+i)) };
+  return [plan, ...KIT.sections(strand => STUDY[1 + PREP.UNITS.findIndex(u => u.s === strand)].body), ...STUDY.slice(1 + n).map((s, i) => own(s, "more" + i))];
+}
 function renderStudy(){
   views.innerHTML = `
-  <div class="viewhead"><h2>Study Hub</h2><p>Short, friendly refreshers — pair with a quiz on the same strand while it's fresh.</p></div>
+  <div class="viewhead"><h2>Study Hub</h2><p>Plain-language lessons with a quick check each, worked examples, guided problems, interactive models and your ${PLAN_WEEKS.length}-week plan. Pair each lesson with a quiz on the same strand while it's fresh.</p></div>
   <div class="acc ${clinicOpen ? "open" : ""}" data-sec="clinic"><button><span>🩹 Mistake Clinic: fix the slips that cost marks (${CL.counts().fixed}/${CL.counts().n} fixed)</span><span class="chev">›</span></button><div class="body">${CL.sectionHTML()}</div></div>
-  ${STUDY.map((s, i) => `<div class="acc" data-i="${i}"><button><span>${s.title}</span><span class="chev">›</span></button><div class="body">${s.body}</div></div>`).join("")}`;
+  ${studySections().map(KIT.sectionHTML).join("")}`;
   views.querySelectorAll(".acc > button").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
   const cb = views.querySelector('[data-sec="clinic"] > button'); if (cb) cb.addEventListener("click", () => { clinicOpen = cb.parentElement.classList.contains("open"); });
   CL.wire(views);
+  KIT.wireStudy();
   const psi = $("#plan-start-input"), pss = $("#plan-start-save");
   if (psi){
     if (store.profile?.planStart) psi.value = store.profile.planStart;
@@ -2457,6 +2522,7 @@ function renderCheat(){
       <div class="fact"><b>Unit cost</b> = total price ÷ quantity — convert units before comparing</div>
     </div>
   </div>`;
+  views.insertAdjacentHTML("beforeend", KIT.cheatHTML());
 }
 
 /* ================= admin ================= */
@@ -2623,20 +2689,20 @@ initTools();
 initNotepad();
 $("#link-about").onclick = (e) => { e.preventDefault(); go("about"); };
 $("#btn-profile").onclick = () => renderProfileSetup(true);
-if (configured){
-  startFirebase().catch(e => signinError("Couldn't reach Firebase: " + esc(e.message) + "<br>Check FIREBASE_CONFIG in index.html."));
+function offerLocalPreview(msg){
+  signinError(msg);
+  const b = document.createElement("button");
+  b.className = "btn primary"; b.style.marginTop = "14px"; b.style.width = "100%";
+  b.textContent = "Preview locally (no sign-in)";
+  b.onclick = startLocalPreview;
+  $("#signin-err").after(b);
+}
+if (isLocalPreview){
+  offerLocalPreview("You're viewing a local copy. Sign-in only works on mathtest.logicmanse.ca — preview locally below; progress stays on this device.");
+} else if (configured){
+  startFirebase().catch(e => signinError("Couldn't reach Firebase: " + esc(e.message)));
 } else {
-  if (isLocalPreview){
-    signinError("Firebase isn't configured yet, so sign-in is off. You can still <b>preview locally</b> below — scores stay on this device.");
-    const b = document.createElement("button");
-    b.className = "btn primary"; b.style.marginTop = "14px"; b.style.width = "100%";
-    b.textContent = "Preview locally (no sign-in)";
-    b.onclick = startLocalPreview;
-    $("#signin-err").after(b);
-    $("#btn-google").onclick = () => signinError("Firebase isn't configured yet — follow SETUP.md first, then sign-in will work.");
-  } else {
-    signinError("This site isn't fully configured yet (missing Firebase settings). See SETUP.md in the repo.");
-  }
+  signinError("This site isn't fully configured yet (missing Firebase settings).");
 }
 </script>
 
