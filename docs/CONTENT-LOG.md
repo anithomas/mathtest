@@ -1,5 +1,13 @@
 # Weekly content log
 
+## 2026-12-23 (LMCA matched to Lakehead's published scope)
+- Lakehead's page and slides set the test at a Grade 6/7 level, so Grade 7 is the ceiling.
+- **Rewritten in place, were above Grade 7**: `NS08`, `w261223l02` (multiplying and dividing negatives), `PA14`, `MX13`, `MX14` (expanding brackets), and the Mistake Clinic card `mx-distribute-negative`, now "Multiplying a whole group" (same id). Lessons n-6 and a-4 changed to match. Exponent laws, slope, sphere and pyramid formulas left the reference sheets.
+- **Added, on Lakehead's list or in Grade 7 but missing**: lessons n-7 (direct or inverse), m-6 (cylinders) and a-5 (picture patterns, squares and graphs), questions `w261223s01`–`s09`, written questions `WN6` and `WM6`, one worked example. LMCA 184→195.
+- **Interactives and film**: two models, "More people, less time" (n-7) and "Unrolling a can" (m-6), and a chalkboard film, `workers`, in n-7.
+- **Answer check**: all 292 items (questions, lesson checks, guided steps, clinic redos, written questions and examples) are confirmed in `scripts/answer-checks/LMCA.json`: the computed answers were solved again from the wording in a separate Python script, the rest read line by line. No marked answer was wrong. Fixed on the way: a false note on `MX17`, a false note on `MX20`, and two wrong choices with the same value in `NS10`, `MX19` and `MX20`.
+- Wording now separates the grades a graduate teaches (kindergarten to Grade 6) from the level of the test.
+
 ## 2026-12-23 (new course: MDM4U Mathematics of Data Management)
 New course with 360 original questions (ids `d101`–`d660`, first digit = unit): per unit 14 Knowledge, 16 Application, 7 Thinking, 4 written Communication and 19 indirect Challenge. All 431 marked answers (questions, lesson checks, guided steps, redo questions) were solved again from the wording alone in a separate Python script, by direct enumeration where possible, and the 91 model answers and worked examples were read and their results recomputed. The record is `scripts/answer-checks/MDM4U.json`. Problems caught before release: a coin question whose z-score fell exactly between two table values (now 100 flips), an impossible correlation (r above 1), a wrong mean, and an explanation that said "the first" although options are shuffled.
 
