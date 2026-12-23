@@ -18,11 +18,11 @@ Student names and emails live only in Firestore, never in this public repo.
 
 Everything is in the `MCV4U` object inside `MCV4U/index.html`:
 
-- 6 units and 41 lessons that map to the three strands of the Ontario MCV4U curriculum (2007): Rate of Change,
+- 6 units and 43 lessons that map to the three strands of the Ontario MCV4U curriculum (2007): Rate of Change,
   Derivatives and Their Applications, and Geometry and Algebra of Vectors.
-- 307 practice questions: multiple choice, typed numeric answers with a tolerance, and written Communication items with
-  a model answer. 72 (12 per unit) are the **Challenge tier** (`h2:1`), all indirect (`ind:1`) with staged hints.
-- 19 worked examples, 7 step-checked guided problems, 18 Mistake Clinic cards, 55 formulas, 50 glossary terms and an
+- 361 practice questions: multiple choice, typed numeric answers with a tolerance, and written Communication items with
+  a model answer. 114 (19 per unit) are the **Challenge tier** (`h2:1`), all indirect (`ind:1`) with staged hints.
+- 24 worked examples, 7 step-checked guided problems, 19 Mistake Clinic cards, 61 formulas, 50 glossary terms and an
   8-week plan. Exam simulations take an equal share per unit: 30 questions (full or Challenge) or 18 (mini).
 - Models (`MCV4U/models.js`): limit explorer (1.4), tangent and f′ (2.3), base e (3.1), motion (4.1), box optimizer (4.6),
   dot product (5.4), line and plane in space (6.5), and a concept map per unit. The audit tests their mathematics.

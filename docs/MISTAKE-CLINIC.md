@@ -29,7 +29,7 @@ No new collections and no rule changes: the rules are per-document. Nothing is s
 | SCH4U | 24 | 51 | yes | also 3 new lessons and the quantum-number explorer |
 | MHF4U | 16 | 32 | yes | |
 | MCR3U | 17 | 34 | yes | |
-| MCV4U | 18 | 54 | yes | added 2026-12-23 with the course |
+| MCV4U | 19 | 61 | yes | added 2026-12-23 with the course |
 | MPT | 14 | 28 | no | bank-style course: cards sit at the top of the Study Hub |
 | LMCA | 12 | 26 | no | same as MPT |
 
