@@ -52,3 +52,7 @@ Every question in the MPT and LMCA banks needs a hint: put `h:'…'` on the ques
 
 - Before a course or a new question goes live, confirm every answer by an independent solve and record it (`docs/COURSE-STANDARD.md`, "Correctness").
 - When the owner asks for a change in one course that should hold for all of them, also add it to `docs/COURSE-STANDARD.md` in the same pull request, without being asked. Add it to the check scripts and `scripts/new-course.mjs` where they can cover it.
+
+## Tutor's voice
+
+After changing the text of any lesson or worked example, run `node narration/build.mjs --check` and record the course again if it asks (`narration/README.md`). The voice is always `am_michael`; paid voices are not approved.

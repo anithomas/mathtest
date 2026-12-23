@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:01.797
+Here are 5 numbers.
+
+00:00:01.797 --> 00:00:04.105
+Four of them are close to 5.
+
+00:00:04.155 --> 00:00:07.111
+So you might guess that the mean is about 5.
+
+00:00:08.405 --> 00:00:10.115
+Let’s work it out.
+
+00:00:10.115 --> 00:00:13.785
+They add up to 50, and 50 ÷ 5 is 10.
+
+00:00:13.835 --> 00:00:16.791
+The median, the one in the middle, is still 5.
+
+00:00:16.835 --> 00:00:19.195
+On a number line you can see why.
+
+00:00:19.195 --> 00:00:22.733
+Four numbers sit together, and 30 is far away.
+
+00:00:22.783 --> 00:00:24.859
+The median stays with the group.
+
+00:00:24.909 --> 00:00:27.264
+The mean is pulled towards the 30.
+
+00:00:27.314 --> 00:00:31.137
+A number that is far from the rest is called an outlier.
+
+00:00:31.137 --> 00:00:34.801
+It drags the mean, but it hardly moves the median.

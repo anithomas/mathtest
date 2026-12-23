@@ -1,7 +1,8 @@
 # Lesson films (chalkboard)
 
-Short, silent chalkboard animations shown in course lessons. Only the rendered `<COURSE>/media/<name>.mp4` and
-`.jpg` files are deployed; nothing here runs in a student's browser.
+Short chalkboard animations shown in course lessons. They render without sound; [`films/narrate/`](../narrate/README.md) then
+adds the tutor's voice and captions. Only the finished `<COURSE>/media/<name>.mp4`, `.jpg` and `.vtt` files are deployed; nothing
+here runs in a student's browser.
 
 | Film (`films/<name>.js`) | Course · where | Deployed as |
 |---|---|---|

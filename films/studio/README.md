@@ -1,7 +1,7 @@
 # Lesson films (studio)
 
-Short lesson films with 3D objects, a voice, sound effects and captions. They replace silent chalkboard films as the
-standard for new work. Only the rendered `<COURSE>/media/<name>.mp4`, `.jpg` and `.vtt` files are deployed; nothing here
+Short lesson films with 3D objects, a voice, sound effects and captions. They are the standard for new work.
+The older films get the same voice from [`films/narrate/`](../narrate/README.md). Only the rendered `<COURSE>/media/<name>.mp4`, `.jpg` and `.vtt` files are deployed; nothing here
 runs in a student's browser.
 
 | Film (`films/<name>.js`) | Course · lesson | The slip it fixes |
@@ -44,6 +44,8 @@ node build.mjs marbles --still 4,12,17,26                     # check stills, in
 node build.mjs marbles --install                              # render, compress, copy to MPT/media/
 ```
 
+`npx hyperframes tts` downloads the voice on its first run. `tts.py` speaks many lines with it loaded once.
+
 A render takes about 4 minutes on 4 cores. `HYPERFRAMES_RENDER_LOCK=off` lets two run side by side. `--reuse` compresses
 the last render again.
 
@@ -69,5 +71,5 @@ In the lesson: `vid: {f: 'marbles', snd: 1, alt: '…', desc: '…'}`. `snd: 1` 
 ## Credits
 
 Rendered with [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) and [three.js](https://threejs.org) (MIT).
-Voice: Kokoro-82M (Apache-2.0), run on this machine. Sound effects: Pixabay, under the Pixabay Content License, which allows use
+Voice: Kokoro-82M (Apache-2.0), run on this machine. One male tutor, `am_michael`, speaks in every film and lesson. Sound effects: Pixabay, under the Pixabay Content License, which allows use
 inside a film but not sharing the loose files, so they are not in this repository.

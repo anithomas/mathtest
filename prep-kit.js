@@ -94,7 +94,7 @@
     const openAcc = new Set(), openLesson = new Set(), lessonCheck = {}, workedShown = {};
     function videoHTML(v) {
       const src = cfg.media + v.f;
-      return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt" default>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
+      return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt"${v.cap === 0 ? "" : " default"}>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
         <figcaption><b>${v.snd ? "🔊 Watch and listen:" : "🎬 Watch:"}</b> ${M(v.alt)}</figcaption>
         <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
     }

@@ -25,7 +25,7 @@ const seconds = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', '
 for (const d of [join(work, 'assets'), voiceDir, out]) mkdirSync(d, { recursive: true });
 
 /* 1. the voice sets the clock: one file per line, kept until its words change */
-const VOICE = M.voice || 'af_heart', SPEED = String(M.speed || .95);
+const VOICE = M.voice || 'am_michael', SPEED = String(M.speed || .95);
 const wavOf = L => join(voiceDir, createHash('sha1').update([VOICE, SPEED, L.say].join('|')).digest('hex').slice(0, 16) + '.wav');
 const todo = film.script.filter(L => !existsSync(wavOf(L)));
 await Promise.all([0, 1, 2].map(async () => {

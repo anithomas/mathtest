@@ -125,9 +125,22 @@ halfway between two, which gives two defensible answers.
 
 ## Films
 
-One or two for the course's hardest ideas; more is overkill. They are short and silent, never start by themselves,
-and have a poster and a text description. `films/chalk/render.mjs` renders them. Source goes in [`films/chalk/`](../films/chalk/README.md) or
+One or two for the course's hardest ideas; more is overkill. They are short, never start by themselves, and have a
+poster, a text description, captions and the tutor's voice (`am_michael`, the same male tutor in every course: `films/studio/` for new
+films, `films/narrate/` for ones made without sound). `films/chalk/render.mjs` renders them. Source goes in [`films/chalk/`](../films/chalk/README.md) or
 [`remotion/`](../remotion/README.md).
+
+## The tutor's voice
+
+Every lesson and worked example has a **Listen to the tutor** button (`/narrate.js`), in the same voice as the films. The
+line being read is highlighted, and it never starts by itself. How it works: [`narration/README.md`](../narration/README.md).
+
+1. `node narration/build.mjs --text <ID>`: read the whole spoken script before recording. Fix wording in `speak.mjs`.
+2. `node narration/build.mjs <ID>`: record what is new or changed.
+3. Load the player in the course page, once it has recordings: `<script src="/narrate.js" defer></script>`.
+
+Record again after any edit to a lesson or worked example, including by the weekly refresh. `--check` finds the ones that
+no longer match.
 
 ## Correctness
 
@@ -167,6 +180,7 @@ new rule at once. The skill's own text needs a change only when the order of the
 | 2026-12-23 | Motion graphics and interactives in every course | Interactives; Films |
 | 2026-12-23 | Questions and answers thoroughly checked before release | Correctness |
 | 2026-12-23 | No free sign-up in any course; only students an admin adds | Where a course is wired |
+| 2026-12-23 | One proper male tutor voice on every film, lesson and worked example (Ani chose "Michael", `am_michael`) | The tutor's voice; Films |
 | 2026-12-23 | Requests that apply to the skill are added to it automatically | This section |
 
 ## Where a course is wired
@@ -193,6 +207,7 @@ Run `git status` before the first commit and add only the files you meant to.
 node scripts/audit-course-content.mjs
 node scripts/test-challenge-hints.mjs
 node scripts/test-admin-analytics.mjs
+node narration/build.mjs --check
 node scripts/check-course-standard.mjs <ID>
 node scripts/verify-course-ui.mjs <ID>
 ```

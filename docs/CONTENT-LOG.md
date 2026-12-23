@@ -4,7 +4,8 @@
 New film kit in `films/studio/` (HyperFrames, three.js, Kokoro voice): real objects, a spoken explanation, sound effects and captions. No paid services.
 - **MPT**: `cone` (volume, s-3), `marbles` (two events without putting back, d-4). **LMCA**: `pizza` (1/3 or 1/4, n-1; replaces the silent `fractions` film in the lesson), `cylinder` (across is not the radius, m-6).
 - **MHF4U**: `radian` (3.1). **MCR3U**: `halves` (3.5). **MCV4U**: `foldbox` (4.6). **SCH4U**: `equilibrium` (4.1). **MDM4U**: `choose` (1.4) and `given` (2.6), already live with the course.
-- The lesson player takes `vid: { f, snd: 1, alt, desc }`: sound on and English captions from `<f>.vtt`. Films without `snd` play muted as before. Nothing autoplays.
+- **One tutor's voice everywhere**: the ten new films and the 19 older chalkboard and animated films (LMCA 5, MPT 2, MCR3U 1, MCV4U 2, MHF4U 1, SCH4U 8) are now narrated by the same male voice, with captions. The older films' pictures are unchanged; they wait where the tutor needs longer (`films/narrate/`).
+- The lesson player takes `vid: { f, snd: 1, alt, desc }`: sound on and English captions from `<f>.vtt`. `cap: 0` leaves captions off at first, for films with their own words on screen. Nothing autoplays.
 
 ## 2026-12-23 (LMCA matched to Lakehead's published scope)
 - Lakehead's page and slides set the test at a Grade 6/7 level, so Grade 7 is the ceiling.
