@@ -97,14 +97,20 @@ fraction. A fraction can't go inside another fraction, a superscript or a subscr
 subscript: rewrite the line. No LaTeX. Unit names and goals, plan titles and answer units are plain text.
 
 **Tolerance:** when a typed answer doesn't terminate, state the rounding in the question, and set `tol` to match it. When the answer is close to zero, set `tol`
-well below the answer, or 0 is marked correct.
+well below the answer, or 0 is marked correct. Always set `tol` for probabilities and for exact counts: the default accepts
+0.045 for 0.05, and 5005 for 5000 ways. Use 0.5 or less for a count.
 
-**Answer positions:** spread the right choice evenly over the four positions with a script, not by hand.
+**Answer positions:** spread the right choice evenly over the four positions with a script, not by hand. The page shuffles
+question choices, so hints, solutions and `dx` notes name a choice by its content, never "option B" or "the first".
+
+**Tables:** if students read a value from a table, such as z-scores, choose numbers that land on a table entry. A z of 1.125 falls
+halfway between two, which gives two defensible answers.
 
 ## Interactives
 
 - `<ID>/models.js` holds `MODELS` (a function per model that draws into an element) and `MAPS` (one per unit:
-  nodes `[id, label, column 0–2, row, lessonId]` and edges `[from, to, label]`). List models in `MODEL_LIST` in the page.
+  nodes `[id, label, column 0–2, row, lessonId]` and edges `[from, to, label]`). Keep an arrow label to about one short word,
+  or it overlaps the boxes, and look at each map in a screenshot. List models in `MODEL_LIST` in the page.
 - `TOOLS` and `TOOL_FN` in the page hold calculators. `sliders()` and `statsHtml()` are there to build them.
 - Each one answers a question the student would otherwise get wrong, shows its values as text as well as a picture, works
   with a keyboard and on a phone, and doesn't rely on colour alone.
@@ -165,9 +171,10 @@ new rule at once. The skill's own text needs a change only when the order of the
 ## Where a course is wired
 
 `scripts/new-course.mjs` does these: root `index.html` card, `404.html`, `analytics.js`, `firestore.rules`, the footer and
-Admin lists of every course, the course lists in `scripts/`, and `<ID>-SETUP.md`.
+Admin lists of every course, the course lists in `scripts/`, and `<ID>-SETUP.md`. It also removes the course's own "coming
+soon" card.
 
-By hand: a "coming soon" card that names the course, `README.md`, `docs/PRODUCT-DESIGN-NOTES.md`, `docs/CONTENT-LOG.md`,
+By hand: a "coming soon" card that names this course and others, `README.md`, `docs/PRODUCT-DESIGN-NOTES.md`, `docs/CONTENT-LOG.md`,
 `docs/MISTAKE-CLINIC.md`, `docs/ADMIN-ANALYTICS.md`, `privacy.html` if the course links to Desmos or another outside
 service, and the lesson, question and worked-example counts: sign-in card, catalogue card (attributes, `aria-label` and
 visible numbers), README, setup file and design notes.
@@ -176,6 +183,8 @@ In Firebase, by an administrator: publish the rules, then create `courseSettings
 `priceCents: 0`. Without the second step only invited accounts can join.
 
 ## Before it goes live
+
+Run `git status` before the first commit and add only the files you meant to.
 
 ```
 node scripts/audit-course-content.mjs
