@@ -196,6 +196,7 @@ nav.tabs button:hover{color:var(--teal)}
 .acc.open>button .chev{transform:rotate(90deg)}
 .acc .body{display:none;padding:0 20px 18px;font-size:.92rem}
 .acc.open .body{display:block}
+.acc.sub:not(.open)>.body{display:none}
 .acc .body h4{font-family:var(--font-head);color:var(--teal-deep);margin:14px 0 4px;font-size:.98rem}
 .acc .body ul{padding-left:20px;margin:4px 0}
 .acc .body li{margin:3px 0}
@@ -383,6 +384,11 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
 @media(max-width:520px){nav.tabs{gap:0;padding-left:2px;padding-right:2px}nav.tabs button{flex:1 1 0;min-width:0;font-size:.6rem;padding:6px 1px;line-height:1.15;text-align:center}nav.tabs button svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* ---------- interactive models (models.js) ---------- */
+.lm-vid{margin:12px 0}
+.lm-vid video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#0b1f3a}
+.lm-vid figcaption{font-size:.88rem;color:var(--ink-soft);margin-top:6px}
+.lm-vid-desc{font-size:.9rem;margin-top:4px}
+.lm-vid-desc summary{cursor:pointer;color:var(--teal-deep);font-weight:600}
 .mdl-controls{display:grid;gap:10px;margin:10px 0}
 .mdl-controls.two{grid-template-columns:1fr 1fr}
 @media(max-width:560px){.mdl-controls.two{grid-template-columns:1fr}}
@@ -506,7 +512,7 @@ text.a-teal,text.a-coral,text.a-gold{stroke:none;font-weight:700}
     </svg>
     <h1>MathTest Trail</h1>
     <p><b>MCR3U · Grade 11 Functions.</b><br>Build confidence with guided lessons, worked examples, interactive graphing and exam-style practice.</p>
-    <div class="signin-proof" aria-label="Course contents"><span><b>32</b> lessons</span><span><b>266</b> questions</span><span><b>12</b> worked examples</span></div>
+    <div class="signin-proof" aria-label="Course contents"><span><b>32</b> lessons</span><span><b>266</b> questions</span><span><b>16</b> worked examples</span></div>
     <button id="btn-google" class="gbtn">
       <img alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
       Continue with Google
@@ -699,9 +705,9 @@ MCR3U.GLOSSARY = [
  ['Restriction','A value excluded from the domain of a rational expression because it makes a denominator zero.'],
  ['Radical','A root expression such as √x or ³√x.'],
  ['Conjugate','The expression formed by switching the sign between two terms, such as a − √b for a + √b; used to rationalize a binomial denominator.'],
- ['Exponential function','A function of the form y = b^x (b > 0, b ≠ 1) in which the variable is in the exponent.'],
+ ['Exponential function','A function of the form y = b^{x} (b > 0, b ≠ 1) in which the variable is in the exponent.'],
  ['Asymptote','A line a graph approaches but never reaches. Every basic exponential function has a horizontal asymptote.'],
- ['Growth rate / decay rate','The percent r in A = A₀(1 + r)^n (growth) or A = A₀(1 − r)^n (decay).'],
+ ['Growth rate / decay rate','The percent r in A = A₀(1 + r)^{n} (growth) or A = A₀(1 − r)^{n} (decay).'],
  ['Recursive formula','A rule that defines each term of a sequence using the term(s) before it, together with a starting value.'],
  ['Arithmetic sequence','A sequence with a constant difference between consecutive terms.'],
  ['Common difference','The constant amount, d, added to get from one term of an arithmetic sequence to the next.'],
@@ -723,7 +729,19 @@ MCR3U.GLOSSARY = [
  ['Period','The horizontal length of one complete cycle of a periodic function.'],
  ['Midline (axis of the curve)','The horizontal line halfway between the maximum and minimum of a sinusoidal function.'],
  ['Phase shift','The horizontal translation of a sinusoidal function from its parent function.'],
- ['Sinusoidal function','A function whose graph has the shape of a sine or cosine curve.']
+ ['Sinusoidal function','A function whose graph has the shape of a sine or cosine curve.'],
+ ['Relation','Any set of ordered pairs. Every function is a relation, but not every relation is a function.'],
+ ['Inverse function','The function that undoes f. Its graph is the reflection of y = f(x) in the line y = x, and domain and range swap.'],
+ ['Vertical line test','If any vertical line meets a graph more than once, the graph is not a function.'],
+ ['Zero (root)','An x-value that makes a function equal 0; on a graph, an x-intercept.'],
+ ['Mapping rule','A rule showing where each point goes in a transformation: (x, y) → ({x|k} + d, ay + c).'],
+ ['Extraneous root','A solution of a later step that does not work in the original equation.'],
+ ['Rational exponent','A fraction used as an exponent: x^{m/n} means the nth root of x, raised to the power m.'],
+ ['Half-life','The time for a quantity to fall to half of its value.'],
+ ['Doubling time','The time for a growing quantity to become twice as large.'],
+ ['Compounding period','How often interest is added. The rate per period is the yearly rate divided by the number of periods per year.'],
+ ['Explicit formula','A formula that gives any term directly from its position n, such as t_{n} = 5 + 3n.'],
+ ['Convergent series','An infinite series whose sums settle on one value. A geometric series converges when −1 < r < 1.']
 ];
 MCR3U.LESSONS = [
 /* ---------- Unit 1: Characteristics of Functions ---------- */
@@ -739,7 +757,7 @@ MCR3U.LESSONS = [
  ex:{p:'Describe how y = √(x + 3) − 4 is obtained from y = √x.',s:['x + 3 = x − (−3), so d = −3: a shift of 3 units left.','−4: a shift of 4 units down.','So: the graph of y = √x shifts 3 units left and 4 units down.']},
  watch:'f(x − 3) shifts RIGHT 3, not left — the sign inside is opposite to the direction many students expect.',
  check:{p:'The graph of y = f(x) is reflected in the y-axis. Which equation results?',o:['y = −f(x)','y = f(−x)','y = f(x) − 1','y = −f(−x)'],a:1,why:'Replacing x with −x reflects the graph in the y-axis.'}},
-{id:'u1-3',u:'u1',t:'Transformations II: stretches and combinations',
+{id:'u1-3',u:'u1',vid:{f:'compress',alt:'What f(2x) really does to a graph',desc:'A chalkboard shows y = f(x) becoming y = f(2x). A pupil writes “twice as wide!”. It is wiped away and replaced with “half as wide: divide every x by 2”. Then y = x^{2} and y = (2x)^{2} are drawn on the same axes. At height 16 the first curve is at x = 4 and the second is at x = 2.'},model:'transform',t:'Transformations II: stretches and combinations',
  big:'Multiplying the output by a stretches or compresses the graph vertically (and flips it if a < 0). Multiplying the input by k stretches or compresses it horizontally (and flips it if k < 0) — by a factor of {1|k}, which surprises many students.',
  how:['y = af(x): vertical stretch by |a| (a compression if 0 < |a| < 1); reflects in the x-axis if a < 0.','y = f(kx): horizontal stretch by {1|k} (so k > 1 actually compresses); reflects in the y-axis if k < 0.','For y = af(k(x − d)) + c, apply a and k first (stretches/reflections), then d and c (shifts).','Map each key point (x, y) on f to ({x|k} + d, ay + c).'],
  ex:{p:'The point (4, 2) is on y = f(x). Find the image point on y = 3f(2(x − 1)) + 5.',s:['a = 3, k = 2, d = 1, c = 5.','New x: {4|2} + 1 = 2 + 1 = 3.','New y: 3(2) + 5 = 6 + 5 = 11.','Image point: (3, 11).']},
@@ -757,7 +775,7 @@ MCR3U.LESSONS = [
  ex:{p:'Write y = 2x^{2} − 12x + 7 in vertex form.',s:['Factor 2 from the first two terms: y = 2(x^{2} − 6x) + 7.','Half of −6 is −3; (−3)^{2} = 9. Add and subtract 9 inside: y = 2(x^{2} − 6x + 9 − 9) + 7.','y = 2[(x − 3)^{2} − 9] + 7 = 2(x − 3)^{2} − 18 + 7.','y = 2(x − 3)^{2} − 11. Vertex (3, −11).']},
  watch:'Forgetting to multiply the subtracted 9 by a = 2 before moving it outside the bracket — it becomes −18, not −9.',
  check:{p:'The vertex of y = −3(x + 2)^{2} + 5 is',o:['(2, 5)','(−2, 5)','(−2, −5)','(2, −5)'],a:1,why:'y = a(x − h)^{2} + k: here x + 2 = x − (−2), so h = −2, and k = 5.'}},
-{id:'u1-6',u:'u1',mx:["mx-discriminant"],t:'Quadratic equations and the discriminant',
+{id:'u1-6',u:'u1',model:'discriminant',mx:["mx-discriminant"],t:'Quadratic equations and the discriminant',
  big:'Quadratic equations ax^{2} + bx + c = 0 can be solved by factoring when possible, or always by the quadratic formula. The discriminant b^{2} − 4ac tells you how many real solutions to expect before you even finish solving.',
  how:['Try factoring first if the numbers look friendly.','Otherwise use x = {−b ± √(b^{2} − 4ac)|2a}.','Compute the discriminant Δ = b^{2} − 4ac: positive gives 2 real roots, zero gives 1, negative gives none.','State exact values (with radicals) unless told to round.'],
  ex:{p:'Solve 2x^{2} − 3x − 5 = 0 and state the nature of the roots.',s:['a = 2, b = −3, c = −5. Δ = (−3)^{2} − 4(2)(−5) = 9 + 40 = 49.','Δ = 49 > 0 and a perfect square, so there are two rational roots.','x = {3 ± 7|4}: x = {10|4} = {5|2} or x = {−4|4} = −1.']},
@@ -818,7 +836,7 @@ MCR3U.LESSONS = [
  ex:{p:'A bacteria culture of 200 cells doubles every 3 hours. How many cells are there after 12 hours?',s:['A(t) = 200(2)^{t/3}.','A(12) = 200(2)^{12/3} = 200(2)^{4} = 200(16) = 3200.','There are 3200 cells after 12 hours.']},
  watch:'Using A = A₀(2)^{t} instead of A = A₀(2)^{t/p} — the exponent must be divided by the doubling (or halving) period, not just t itself.',
  check:{p:'A city of 40 000 people grows by 3% per year. What is the population after 5 years, to the nearest person?',ans:46370.962972,tol:0.6,un:'people',h:'Use A = A₀(1 + r)^{n} with A₀ = 40000, r = 0.03, n = 5.',s:['A = 40000(1.03)^{5}.','(1.03)^{5} ≈ 1.159274.','A ≈ 40000(1.159274) ≈ 46 371 people.']}},
-{id:'u2-7',u:'u2',t:'Compound interest as an exponential model',
+{id:'u2-7',u:'u2',model:'growth',t:'Compound interest as an exponential model',
  big:'Compound interest is an exponential model: the account balance grows by a fixed PERCENT each period, not a fixed dollar amount, so the balance after n periods is A = P(1 + i)^{n}.',
  how:['Find i, the interest rate per compounding period (annual rate ÷ number of periods per year).','Find n, the total number of compounding periods (years × periods per year).','Substitute into A = P(1 + i)^{n}.','Interest earned: I = A − P.'],
  ex:{p:'$2500 is invested at 6%/year, compounded quarterly, for 3 years. Find the final amount.',s:['i = {0.06|4} = 0.015 per quarter.','n = 3 × 4 = 12 quarters.','A = 2500(1.015)^{12}.','A ≈ 2500(1.195618) ≈ $2989.05.']},
@@ -849,10 +867,10 @@ MCR3U.LESSONS = [
  ex:{p:'Find the sum of the arithmetic series 5 + 9 + 13 + ⋯ + 101.',s:['a = 5, d = 4, last term tₙ = 101.','Find n: 5 + (n − 1)4 = 101 → (n − 1)4 = 96 → n − 1 = 24 → n = 25.','S₂₅ = {25|2}(5 + 101) = {25|2}(106) = 25(53) = 1325.']},
  watch:'Using the wrong n because the last term was never actually solved for — always find n before using the sum formula.',
  check:{p:'Evaluate Σ (n = 1 to 20) of (3n − 1).',ans:610,h:'This is an arithmetic series: at n = 1 the term is 2, and each term increases by 3 as n increases by 1.',s:['At n = 1, the term is 2; at n = 20, the term is 3(20) − 1 = 59. This is arithmetic with a = 2, d = 3, 20 terms.','S₂₀ = {20|2}(2 + 59) = 10(61) = 610.']}},
-{id:'u3-5',u:'u3',mx:["mx-geometric-sum"],t:'Geometric series: finite and infinite',
+{id:'u3-5',u:'u3',model:'series',mx:["mx-geometric-sum"],t:'Geometric series: finite and infinite',
  big:'A finite geometric series can be summed with a formula instead of adding every term. An infinite geometric series only has a finite sum when |r| < 1 — otherwise the terms don’t shrink and the sum grows without bound.',
  how:['Finite: Sₙ = {a(r^{n} − 1)|r − 1} (the equivalent {a(1 − r^{n})|1 − r} gives the same value).','Infinite: check |r| < 1 first. If it holds, S∞ = {a|1 − r}. If not, the series diverges (it has no sum).','Identify a and r directly from the first few terms.','A repeating decimal like 0.777… is a geometric series in disguise (a = 0.7, r = 0.1).'],
- ex:{p:'Find the sum of 4 + 2 + 1 + {1|2} + ⋯ to 8 terms, and find the sum to infinity.',s:['a = 4, r = {1|2}.','S₈ = {4(({1|2})^{8} − 1)|{1|2} − 1} = {4({1|256} − 1)|−{1|2}} = {255|32} = 7.96875.','Since |{1|2}| < 1, S∞ = {4|1 − {1|2}} = {4|{1|2}} = 8.']},
+ ex:{p:'Find the sum of 4 + 2 + 1 + {1|2} + ⋯ to 8 terms, and find the sum to infinity.',s:['a = 4, r = {1|2}.','S₈ = {4(0.5^{8} − 1)|0.5 − 1} = {4(0.00390625 − 1)|−0.5} = 7.96875, which is {255|32}.','Since |{1|2}| < 1, S∞ = {4|1 − 0.5} = {4|0.5} = 8.']},
  watch:'Using the infinite-series formula on a FINITE sum, or forgetting to check |r| < 1 before using the infinite formula at all.',
  check:{p:'Does Σ (infinite) of 5(1.2)^{n−1} converge? If so, to what?',o:['Converges to 25','Converges to {5|0.2} = 25, by a different route','Diverges, since |r| = 1.2 > 1','Converges to 6'],a:2,why:'Here r = 1.2, and |1.2| > 1, so the series diverges — it has no finite sum.'}},
 {id:'u3-6',u:'u3',t:'Compound interest, revisited as a geometric sequence',
@@ -866,7 +884,7 @@ MCR3U.LESSONS = [
  how:['Identify R (the regular payment), i (the interest rate per period) and n (the number of payments).','Substitute into FV = R·{(1 + i)^{n} − 1|i}.','The last payment earns no interest (it is made at the very end); only the earlier payments do.','Total contributed = R×n; interest earned = FV − (R×n).'],
  ex:{p:'$200 is deposited at the end of every month into an account earning 6%/year compounded monthly, for 5 years. Find the future value.',s:['i = {0.06|12} = 0.005 per month; n = 5 × 12 = 60 months.','FV = 200·{(1.005)^{60} − 1|0.005}.','(1.005)^{60} ≈ 1.348850.','FV ≈ 200·{0.348850|0.005} ≈ $13 954.01. (Contributed $12 000, so about $1954.01 in interest.)']},
  watch:'Using the compound-interest formula A = P(1 + i)^{n} for an annuity — an annuity has many deposits, not one, so it needs the annuity formula instead.',
- check:{p:'$150 is deposited at the end of every month at 4.8%/year, compounded monthly, for 10 years. Find the future value, to the nearest cent.',ans:23044.79385156019,tol:0.006,un:'$',h:'i = {0.048|12} = 0.004 per month; n = 10 × 12 = 120 months.',s:['FV = 150·{(1.004)^{120} − 1|0.004}.','(1.004)^{120} ≈ 1.614586.','FV ≈ $23 044.79.']}},
+ check:{p:'$150 is deposited at the end of every month at 4.8%/year, compounded monthly, for 10 years. Find the future value, to the nearest cent.',ans:23044.79385156019,tol:0.006,un:'$',h:'i = {0.048|12} = 0.004 per month; n = 10 × 12 = 120 months.',s:['FV = 150·{(1.004)^{120} − 1|0.004}.','(1.004)^{120} ≈ 1.614528.','FV ≈ $23 044.79.']}},
 {id:'u3-8',u:'u3',t:'Present value of an annuity',
  big:'The present value of an annuity is the lump sum you would need today to produce the same n future payments — it is smaller than the total of the payments, since money today can earn interest.',
  how:['Identify R, i and n as with future value.','Substitute into PV = R·{1 − (1 + i)^{−n}|i}.','This is the model for a loan: PV is the amount borrowed, and R is the regular payment that pays it off over n periods.','Check that PV < R×n — future payments are always worth less than their total today.'],
@@ -874,7 +892,7 @@ MCR3U.LESSONS = [
  watch:'Forgetting the negative sign on the exponent — (1 + i)^{−n}, not (1 + i)^{n}, is what belongs in the present-value formula.',
  check:{p:'A car loan of $18 000 at 6%/year compounded monthly is repaid in equal payments at the end of each month for 4 years. Find the monthly payment, to the nearest cent.',ans:422.73052286284917,tol:0.006,un:'$',h:'Solve 18000 = R·{1 − (1.005)^{−48}|0.005} for R, with i = {0.06|12} = 0.005 and n = 48.',s:['{1 − (1.005)^{−48}|0.005} ≈ 42.580318.','R = {18000|42.580318} ≈ $422.73 per month.']}},
 /* ---------- Unit 4: Trigonometric Functions ---------- */
-{id:'u4-1',u:'u4',t:'Trigonometric ratios in standard position',
+{id:'u4-1',u:'u4',model:'cast',t:'Trigonometric ratios in standard position',
  big:'An angle in standard position has its vertex at the origin and its initial arm on the positive x-axis. For a point (x, y) on the terminal arm, r = √(x^{2} + y^{2}) is always positive, and the three primary ratios come from x, y and r — this works for ANY angle from 0° to 360°, not just the right-triangle ratios from Grade 10.',
  how:['Plot (or identify) a point (x, y) on the terminal arm, and compute r = √(x^{2} + y^{2}).','sin θ = {y|r}, cos θ = {x|r}, tan θ = {y|x}.','The sign of each ratio in a quadrant follows the CAST rule.','To go from a ratio to an angle, find the reference angle first, then place it in the correct quadrant(s).'],
  ex:{p:'The point (−3, 4) lies on the terminal arm of θ in standard position. Find the three primary trigonometric ratios.',s:['r = √((−3)^{2} + 4^{2}) = √(9 + 16) = √25 = 5.','sin θ = {4|5}, cos θ = {−3|5}, tan θ = {4|−3} = −{4|3}.']},
@@ -886,7 +904,7 @@ MCR3U.LESSONS = [
  ex:{p:'Prove that {sin θ|cos θ} + {cos θ|sin θ} = csc θ·sec θ.',s:['Work on the left side only: use a common denominator sin θ cos θ.','LS = {sin^{2}θ + cos^{2}θ|sin θ cos θ}.','sin^{2}θ + cos^{2}θ = 1, so LS = {1|sin θ cos θ}.','= {1|sin θ}·{1|cos θ} = csc θ·sec θ = RS.']},
  watch:'Cross-multiplying or moving terms across the equal sign in a proof — in a proof you only ever simplify one side.',
  check:{p:'If sin θ = {5|13} and θ is in Q2, find cot θ.',o:['−{12|5}','{12|5}','−{5|12}','{5|12}'],a:0,why:'In Q2, cos θ is negative: cos θ = −{12|13} (a 5–12–13 triple). cot θ = {cos θ|sin θ} = {−12/13|5/13} = −{12|5}.'}},
-{id:'u4-3',u:'u4',mx:["mx-ambiguous-case"],t:'The sine law, including the ambiguous case',
+{id:'u4-3',u:'u4',model:'ambiguous',mx:["mx-ambiguous-case"],t:'The sine law, including the ambiguous case',
  big:'The sine law relates the sides and angles of ANY triangle, not just right triangles: each side divided by the sine of its opposite angle gives the same value. When you are given two sides and a non-included angle (SSA), there might be 0, 1 or 2 valid triangles — this is the ambiguous case.',
  how:['Set up {a|sin A} = {b|sin B} = {c|sin C}, matching each side with the angle directly across from it.','Use it when you know two angles and a side (AAS/ASA), or two sides and a non-included angle (SSA).','For SSA, after finding a possible angle with sin⁻¹, also test its supplement (180° minus that angle).','Keep a second triangle only if, together with the known angle, its three angles still add to less than 180°.'],
  ex:{p:'In △ABC, A = 40°, a = 10, b = 13. Find how many triangles are possible, and solve for angle B in each case.',s:['{sin B|13} = {sin 40°|10}, so sin B = {13 sin 40°|10} ≈ 0.8356.','B ≈ sin⁻¹(0.8356) ≈ 56.7°, or the supplement B ≈ 180° − 56.7° = 123.3°.','Check each with A = 40°: 40 + 56.7 = 96.7 < 180 ✔. 40 + 123.3 = 163.3 < 180 ✔.','Both work: this is the ambiguous case, with two possible triangles, B ≈ 56.7° or B ≈ 123.3°.']},
@@ -910,7 +928,7 @@ MCR3U.LESSONS = [
  ex:{p:'A ship sails 40 km on a bearing of N50°E, then 60 km on a bearing of N110°E. Find the interior angle of the triangle at the turning point.',s:['The first leg has forward bearing 50°; its back bearing is 50° + 180° = 230°.','The second leg has bearing 110°.','Interior angle = |230° − 110°| = 120°.']},
  watch:'Using the forward bearing of the first leg instead of its BACK bearing — the interior angle of the triangle is measured from the direction you came FROM, not the direction you were heading.',
  check:{p:'A hiker walks 5 km on a bearing of N20°E, then 8 km on a bearing of S70°E. What is the interior angle at the turning point?',o:['90°','80°','100°','70°'],a:0,why:'The first leg (bearing 20°) has back bearing 20° + 180° = 200°. The second leg has bearing S70°E = 180° − 70° = 110°. Interior angle = |200° − 110°| = 90°.'}},
-{id:'u4-7',u:'u4',t:'Graphs of the sine and cosine functions',
+{id:'u4-7',u:'u4',model:'sinusoid',t:'Graphs of the sine and cosine functions',
  big:'The graphs of y = sin x and y = cos x are smooth, repeating waves. Every sinusoidal graph can be described by four key features: amplitude, period, equation of the axis, and phase shift — matching the parameters of y = a·sin(k(x − d)) + c or y = a·cos(k(x − d)) + c.',
  how:['Amplitude |a| is half the distance between the maximum and minimum values.','Equation of the axis: y = c, the halfway line between the max and min (c = {max + min|2}).','Period = {360°|k} (in degrees), so k = {360°|period}.','Phase shift d moves the graph left/right; read it from where a key point (max, min, or axis-crossing) occurs.'],
  ex:{p:'A sinusoidal graph has a maximum of 10 at x = 0° and a minimum of 2, with period 180°. Determine a, k and c, and write the equation using cosine.',s:['Equation of the axis: c = {10 + 2|2} = 6.','Amplitude: a = {10 − 2|2} = 4.','k = {360|180} = 2.','Since the max occurs at x = 0°, use cosine with no phase shift: y = 4cos(2x) + 6.']},
@@ -949,12 +967,12 @@ MCR3U.WORKED = [
  tip:'Whenever the target amount is a nice fraction of the original (here {1|8}), look for a common-base shortcut before reaching for any other method.'},
 {u:'u2',t:'Comparing two exponential growth models',
  p:'Town A has a population of 15 000 growing at 4% per year. Town B has a population of 10 000 growing at 7% per year. In how many whole years will Town B’s population first exceed Town A’s? (Use systematic trial with a table of values.)',
- s:['Model A: A(n) = 15000(1.04)^n. Model B: B(n) = 10000(1.07)^n.','Build a table: n=10 → A ≈ 22 203, B ≈ 19 672 (B still smaller). n=15 → A ≈ 27 014, B ≈ 27 590 (B has just passed A).','Check n=14: A ≈ 25 975, B ≈ 25 785 (B still smaller). n=15: B > A as found above.','Town B’s population first exceeds Town A’s during year 15.'],
- m:'Trying to solve the equation 15000(1.04)^n = 10000(1.07)^n algebraically for an exact n — without logarithms, this equation cannot be isolated exactly, so a table of values (systematic trial) is the correct, expected method in this course.',
+ s:['Model A: A(n) = 15000(1.04)^{n}. Model B: B(n) = 10000(1.07)^{n}.','Build a table: n=10 → A ≈ 22 203, B ≈ 19 672 (B still smaller). n=15 → A ≈ 27 014, B ≈ 27 590 (B has just passed A).','Check n=14: A ≈ 25 975, B ≈ 25 785 (B still smaller). n=15: B > A as found above.','Town B’s population first exceeds Town A’s during year 15.'],
+ m:'Trying to solve the equation 15000(1.04)^{n} = 10000(1.07)^{n} algebraically for an exact n — without logarithms, this equation cannot be isolated exactly, so a table of values (systematic trial) is the correct, expected method in this course.',
  tip:'When two exponential models with different bases need to be compared and logarithms are not available, build a table and narrow in on the crossover point — this is a standard MCR3U technique, not a shortcut around the real method.'},
 {u:'u2',t:'Comparing investment options with compound interest',
  p:'$5000 is invested for 4 years. Option A pays 5%/year compounded annually. Option B pays 4.8%/year compounded monthly. Which option gives more money, and by how much (to the nearest cent)?',
- s:['Option A: A = 5000(1.05)^4 ≈ 5000(1.215506) ≈ $6077.53.','Option B: i = {0.048|12} = 0.004 per month, n = 4 × 12 = 48 months. A = 5000(1.004)^{48} ≈ 5000(1.212401) ≈ $6062.00.','Difference: $6077.53 − $6062.00 = $15.53.','Option A (5% compounded annually) gives more money, by about $15.53.'],
+ s:['Option A: A = 5000(1.05)^{4} ≈ 5000(1.215506) ≈ $6077.53.','Option B: i = {0.048|12} = 0.004 per month, n = 4 × 12 = 48 months. A = 5000(1.004)^{48} ≈ 5000(1.212401) ≈ $6062.00.','Difference: $6077.53 − $6062.00 = $15.53.','Option A (5% compounded annually) gives more money, by about $15.53.'],
  m:'Comparing the two nominal rates (5% vs. 4.8%) directly without computing the actual compounded amounts — more frequent compounding at a lower rate does not automatically beat less frequent compounding at a higher rate.',
  tip:'Always compute both final amounts fully before comparing investment or loan options — nominal rates alone can be misleading once compounding frequency differs.'},
 /* Unit 3 */
@@ -976,7 +994,7 @@ MCR3U.WORKED = [
 /* Unit 4 */
 {u:'u4',w:1,t:'Indirect measurement: cliff height from two angles of elevation',
  p:'A surveyor stands at point A and measures the angle of elevation to the top of a cliff as 25°. Walking 100 m directly toward the base of the cliff to point B, the angle of elevation is now 42°. Find the height of the cliff, to the nearest tenth of a metre.',
- s:['Let h = height of the cliff, and d = horizontal distance from B to the base.','From B: tan 42° = {h|d}, so d = {h|tan 42°}.','From A: tan 25° = {h|d + 100}, so d + 100 = {h|tan 25°}.','Subtract: {h|tan 25°} − {h|tan 42°} = 100, so h({1|tan 25°} − {1|tan 42°}) = 100.','h = {100|{1|tan 25°} − {1|tan 42°}} ≈ {100|2.1445 − 1.1106} ≈ {100|1.0339} ≈ 96.7 m.'],
+ s:['Let h = height of the cliff, and d = horizontal distance from B to the base.','From B: tan 42° = {h|d}, so d = {h|tan 42°}.','From A: tan 25° = {h|d + 100}, so d + 100 = {h|tan 25°}.','Subtract: {h|tan 25°} − {h|tan 42°} = 100, so h({1|tan 25°} − {1|tan 42°}) = 100.','h = 100 ÷ ({1|tan 25°} − {1|tan 42°}) ≈ {100|2.1445 − 1.1106} ≈ {100|1.0339} ≈ 96.7 m.'],
  m:'Setting up only one right triangle and trying to use the 100 m directly as a side of it — the 100 m is the DIFFERENCE between the two unknown horizontal distances, which only emerges by combining both triangles.',
  tip:'In two-angle elevation/depression problems, express the same unknown horizontal distance (or height) from each triangle, then subtract the two equations to eliminate the distance you don’t want.'},
 {u:'u4',t:'Cosine law application: force resultant triangle',
@@ -989,6 +1007,26 @@ MCR3U.WORKED = [
  s:['Equation of the axis: c = {15.5 + 8.5|2} = 12.','Amplitude: a = {15.5 − 8.5|2} = 3.5.','Period = 365 days, so k = {360|365} ≈ 0.9863.','The maximum occurs at t = 172, so use cosine with a phase shift: h(t) = 3.5 cos(0.9863(t − 172)) + 12.'],
  m:'Using 360° or 2π directly as the period value itself, instead of using it to SOLVE for k via k = {360|period} — the period (365 days) and the constant k are related but not the same number.',
  tip:'Always set up the four parameters (a, k, d, c) one at a time from the given information before writing the final equation — trying to write the formula from memory first invites parameter mix-ups.'},
+ {u:'u1',t:'Dividing rational expressions with restrictions',
+  p:'Simplify {x^{2} − 9|x^{2} + 5x + 6} ÷ {x^{2} − 3x|x + 2} and state all restrictions.',
+  s:['Factor everything: {(x − 3)(x + 3)|(x + 2)(x + 3)} ÷ {x(x − 3)|x + 2}.','Restrictions from the denominators: x ≠ −2 and x ≠ −3.','Dividing by a fraction also means its numerator can’t be zero: x ≠ 0 and x ≠ 3.','Multiply by the reciprocal: {(x − 3)(x + 3)|(x + 2)(x + 3)} × {x + 2|x(x − 3)}.','Cancel (x − 3), (x + 3) and (x + 2): the answer is {1|x}, with x ≠ −3, −2, 0, 3.'],
+  m:'Leaving out x ≠ 3, which comes from the numerator of the second fraction. Reading restrictions from the simplified answer.',
+  tip:'Check with an easy number: at x = 1 the question gives {−8|12} ÷ {−2|3} = 1, and {1|x} = 1. ✓'},
+ {u:'u2',t:'Exponential equation with a hidden common base',
+  p:'Solve 9^{x+1} = 27^{2x−1}.',
+  s:['Write both bases as powers of 3: 9 = 3^{2} and 27 = 3^{3}.','(3^{2})^{x+1} = (3^{3})^{2x−1}, so 3^{2x+2} = 3^{6x−3}.','The bases match, so the exponents are equal: 2x + 2 = 6x − 3.','5 = 4x, so x = {5|4}.','Check: 9^{2.25} = 3^{4.5} and 27^{1.5} = 3^{4.5}. ✓'],
+  m:'Multiplying only the first term of the exponent: 2(x + 1) is 2x + 2, not 2x + 1.',
+  tip:'If both bases are powers of the same small number, rewrite them first. You rarely need trial and error.'},
+ {u:'u3',w:1,t:'Car loan: payment and total interest',
+  p:'A car loan of $18 000 is repaid with equal payments at the end of each month for 5 years. Interest is 6% per year, compounded monthly. Find the monthly payment and the total interest.',
+  s:['i = {0.06|12} = 0.005 per month and n = 5 × 12 = 60 payments.','The loan is the present value: 18 000 = {R[1 − (1.005)^{−60}]|0.005}.','R = {18 000 × 0.005|1 − (1.005)^{−60}} = {90|1 − 0.741372}.','R ≈ {90|0.258628} ≈ $347.99 per month.','Total paid = 60 × 347.99 = $20 879.40, so the interest is 20 879.40 − 18 000 = $2879.40.'],
+  m:'Using the future value formula for a loan. Using i = 0.06 with monthly payments.',
+  tip:'Money you receive now and pay back later is a present value. Money you save up is a future value.'},
+ {u:'u4',t:'Ambiguous case: solve both triangles',
+  p:'In △ABC, ∠A = 40°, a = 8 cm and b = 11 cm. How many triangles are possible? Solve for the remaining side c in each.',
+  s:['Height: h = b sin A = 11 sin 40° ≈ 7.07 cm. Since h < a < b (7.07 < 8 < 11), there are two triangles.','sin B = {11 sin 40°|8} ≈ 0.8838, so ∠B ≈ 62.1° or ∠B ≈ 180° − 62.1° = 117.9°.','Triangle 1: ∠C ≈ 180° − 40° − 62.1° = 77.9°, so c = {8 sin 77.9°|sin 40°} ≈ 12.2 cm.','Triangle 2: ∠C ≈ 180° − 40° − 117.9° = 22.1°, so c = {8 sin 22.1°|sin 40°} ≈ 4.7 cm.'],
+  m:'Giving only the calculator’s angle. The inverse sine key never shows the obtuse option.',
+  tip:'Compare a with b and h before using the sine law. It tells you how many answers to expect.'}
 ];
 MCR3U.WORKED_DONE = true;
 MCR3U.Q = [
@@ -1037,7 +1075,7 @@ MCR3U.Q.push(
 /* ===================== UNIT 2: Exponential Functions ===================== */
 MCR3U.Q.push(
 {id:'q201',u:'u2',c:'K',t:'num',p:'Evaluate 8^{2/3}.',ans:4,h:'Take the cube root first, then square the result.',s:['8^{2/3} = (³√8)² = 2² = 4.']},
-{id:'q202',u:'u2',c:'K',t:'num',p:'Evaluate 16^{−1/2}.',ans:0.25,h:'A negative exponent means reciprocal; {1/2} power means square root.',s:['16^{1/2} = 4, so 16^{−1/2} = {1|4} = 0.25.']},
+{id:'q202',u:'u2',c:'K',t:'num',p:'Evaluate 16^{−1/2}.',ans:0.25,h:'A negative exponent means reciprocal; the {1|2} power means square root.',s:['16^{1/2} = 4, so 16^{−1/2} = {1|4} = 0.25.']},
 {id:'q203',u:'u2',c:'K',t:'num',p:'Evaluate ({1|4})^{−3}.',ans:64,h:'A negative exponent on a fraction flips it, then applies the positive exponent.',s:['({1|4})^{−3} = 4³ = 64.']},
 {id:'q204',u:'u2',c:'K',t:'mc',p:'Simplify {(3x²)^{3}|x^{4}}.',o:['27x²','9x²','27x^{10}','3x²'],a:0,h:'Apply the exponent to every factor inside the brackets first.',s:['(3x²)³ = 27x⁶. Divide by x⁴: 27x^{6−4} = 27x².']},
 {id:'q205',u:'u2',c:'K',t:'num',p:'Solve 2^{3x} = 2^{12} for x.',ans:4,h:'Same base means the exponents must be equal.',s:['3x = 12, so x = 4.']},
@@ -1095,7 +1133,7 @@ MCR3U.Q.push(
 MCR3U.Q.push(
 {id:'q311',u:'u3',c:'A',t:'num',p:'An arithmetic sequence begins at 12 and has common difference 3. Which term number has the value 90?',ans:27,h:'Set tₙ = 90 and solve for n using tₙ = a + (n−1)d.',s:['90 = 12 + (n − 1)(3) → 78 = (n−1)(3) → n − 1 = 26 → n = 27.']},
 {id:'q312',u:'u3',c:'A',t:'num',p:'A new employee starts at a salary of $25 000/year, with a $1200 raise each year. Find the TOTAL amount earned over the first 15 years (sum of all 15 years’ salaries).',ans:501000,un:'$',h:'This is an arithmetic series with a = 25000, d = 1200, n = 15.',s:['S₁₅ = {15|2}(2(25000) + 14(1200)) = 7.5(50000 + 16800) = 7.5(66800) = 501000.']},
-{id:'q313',u:'u3',c:'A',t:'num',p:'A $12 000 loan at 6%/year compounded monthly is repaid with equal payments at the end of each month for 3 years. Find the monthly payment, to the nearest cent.',ans:365.0632494186685,tol:0.006,un:'$',h:'Solve PV = R·{1 − (1+i)^{−n}|i} for R, with i = {0.06|12}, n = 36.',s:['R = {12000|{1 − (1.005)^{−36}|0.005}} ≈ {12000|32.871016} ≈ $365.06.']},
+{id:'q313',u:'u3',c:'A',t:'num',p:'A $12 000 loan at 6%/year compounded monthly is repaid with equal payments at the end of each month for 3 years. Find the monthly payment, to the nearest cent.',ans:365.0632494186685,tol:0.006,un:'$',h:'Solve PV = R·{1 − (1+i)^{−n}|i} for R, with i = {0.06|12}, n = 36.',s:['R = 12000 ÷ {1 − (1.005)^{−36}|0.005} ≈ {12000|32.871016} ≈ $365.06.']},
 {id:'q314',u:'u3',c:'A',t:'num',p:'$100 is deposited at the end of every month into an account earning 5%/year compounded monthly, for 10 years. Find the future value, to the nearest cent.',ans:15528.22794456672,tol:0.006,un:'$',h:'Use FV = R·{(1+i)^{n} − 1|i} with i = {0.05|12}, n = 120.',s:['FV = 100·{(1.0041̴6)^{120} − 1|0.0041̴6} ≈ $15 528.23.']},
 {id:'q315',u:'u3',c:'A',t:'mc',p:'A stadium’s rows have 20 seats in row 1, increasing by 4 seats per row. How many seats are in row 10?',o:['56','60','64','50'],a:0,h:'This is arithmetic with a = 20, d = 4.',s:['t₁₀ = 20 + (10−1)(4) = 20 + 36 = 56.']},
 {id:'q316',u:'u3',c:'A',t:'mc',p:'A ball is dropped and each bounce reaches 70% of the height of the previous bounce. If it is dropped from 5 m, find the height of the 4th bounce, to the nearest hundredth of a metre.',o:['1.72 m','2.45 m','1.20 m','0.86 m'],a:2,h:'This is geometric: the height after the first bounce is t₁ = 5(0.7). Use tₙ = a·r^{n−1} with a = 5(0.7), r = 0.7.',s:['Bounce heights: a = 5(0.7) = 3.5, r = 0.7.','4th bounce: t₄ = 3.5(0.7)^{3} = 3.5(0.343) ≈ 1.20 m.']}
@@ -1198,7 +1236,7 @@ MCR3U.Q = MCR3U.Q.concat([
  {id:'r209',u:'u2',c:'T',h2:1,t:'mc',ind:1,p:'Which function is decreasing, has the horizontal asymptote y = −4 and has y-intercept 2?',o:['y = 2(3)^{x − 1} − 4','y = 2({1|3})^{x + 1} − 4','y = 2({1|3})^{x − 1} − 4','y = 2({1|3})^{x − 1} + 4'],a:2,n:'Several options pass one or two of the tests. Check all three: the base, the number added at the end, and the value at x = 0.',h:['Topic: features of exponential functions.','Method: eliminate by asymptote and by base, then substitute x = 0.','First step: which bases give a decreasing function?'],s:['Decreasing needs a base between 0 and 1, and the asymptote y = −4 needs − 4 at the end.','At x = 0, 2({1|3})^{−1} − 4 = 6 − 4 = 2.','The other candidate gives 2({1|3}) − 4, which is not 2.']},
  {id:'r210',u:'u2',c:'T',h2:1,t:'num',p:'Simplify (x^{3/4})^{8/3} · x^{−1}, then evaluate at x = 16.',ans:16,h:'Power of a power: multiply the exponents. Then add the exponents.',s:['(x^{3/4})^{8/3} = x^{2}.','x^{2} · x^{−1} = x, and at x = 16 the value is 16.']},
  {id:'r211',u:'u2',c:'T',h2:1,w:1,t:'mc',ind:1,p:'Carbon-14 has a half-life of 5730 years. A piece of wood from a dig has 8.89% of its original C-14 left. Which is the best estimate of its age?',o:['770 years','10 400 years','20 000 years','28 600 years'],a:2,n:'The percent remaining is given and the time is wanted. You do not have to solve for the time: test each choice in the half-life formula and see which leaves 8.89%.',h:['Topic: half-life.','Method: the fraction left is ({1|2})^{t/5730}; evaluate it for the choices and compare with 0.0889.','First step: write 8.89% as a decimal and work out how many half-lives each choice is.'],s:['8.89% is 0.0889, which is between ({1|2})^{3} = 0.125 and ({1|2})^{4} = 0.0625, so the age is between 3 and 4 half-lives.','3 half-lives is 17 190 years and 4 half-lives is 22 920 years.','Check 20 000 years: ({1|2})^{20 000/5730} ≈ 0.0890, so the wood is about 20 000 years old.']},
- {id:'r212',u:'u2',c:'C',h2:1,t:'write',p:'Explain why compounding interest more often (yearly → monthly → daily) increases the final amount, and why the increase gets smaller each time you compound more often.',model:'With more frequent compounding, interest is added to the balance sooner, so it starts earning interest of its own earlier, and the "interest on interest" effect grows. For example, at 6% per year, compounding monthly gives (1 + 0.005)^12 ≈ 1.0617 per year instead of 1.06. But each step adds less: going from yearly to monthly adds about 0.17%, while monthly to daily adds only about 0.01%. The period rate shrinks as the number of periods grows, so the growth factor (1 + r/n)^n levels off at a limit and can never grow without bound.',chk:['States interest is added sooner and then earns interest itself','Gives or uses the factor (1 + r/n)^n','Shows or states that each increase in frequency adds less','Notes the growth factor approaches a limit rather than growing forever']},
+ {id:'r212',u:'u2',c:'C',h2:1,t:'write',p:'Explain why compounding interest more often (yearly → monthly → daily) increases the final amount, and why the increase gets smaller each time you compound more often.',model:'With more frequent compounding, interest is added to the balance sooner, so it starts earning interest of its own earlier, and the "interest on interest" effect grows. For example, at 6% per year, compounding monthly gives (1 + 0.005)^{12} ≈ 1.0617 per year instead of 1.06. But each step adds less: going from yearly to monthly adds about 0.17%, while monthly to daily adds only about 0.01%. The period rate shrinks as the number of periods grows, so the growth factor (1 + r/n)^{n} levels off at a limit and can never grow without bound.',chk:['States interest is added sooner and then earns interest itself','Gives or uses the factor (1 + r/n)^{n}','Shows or states that each increase in frequency adds less','Notes the growth factor approaches a limit rather than growing forever']},
 /* Unit 3: Discrete Functions */
  {id:'r301',u:'u3',c:'T',h2:1,w:1,t:'num',ind:1,p:'In a stadium section, each row has the same number of seats more than the row in front of it. Row 5 has 17 seats and row 12 has 45 seats. Which row has 117 seats?',ans:30,n:'The words describe an arithmetic sequence without naming it, and the unknown is the position of a term, not the term itself.',h:['Topic: arithmetic sequences.','Method: find d from the two rows, then solve t_{n} = 117 for n.','First step: how many steps of d separate row 5 from row 12?'],s:['7d = 45 − 17 = 28, so d = 4.','t_{1} = 17 − 4 × 4 = 1.','117 = 1 + (n − 1)(4), so n = 30.']},
  {id:'r302',u:'u3',c:'T',h2:1,t:'num',ind:1,p:'In a geometric sequence the second term is 12 and the fifth term is 324. Which term number is equal to 8748?',ans:8,n:'The unknown is the position, not the value. Find the ratio and the first term, then count how many multiplications reach 8748.',h:['Topic: geometric sequences.','Method: find r from the two terms, then solve t_{n} = 8748 by matching powers.','First step: how many factors of r separate the second and fifth terms?'],s:['r^{3} = {324|12} = 27, so r = 3 and t_{1} = 4.','4 × 3^{n − 1} = 8748 gives 3^{n − 1} = 2187 = 3^{7}.','n = 8.']},
@@ -1251,7 +1289,7 @@ MCR3U.Q = MCR3U.Q.concat([
 ]);
 /* ---------- Weekly additions 2026-11-09 ---------- */
 MCR3U.Q = MCR3U.Q.concat([
- {id:'w261109f01',u:'u1',c:'T',h2:1,w:1,t:'num',p:'A farmer fences a rectangular field beside a straight river, so no fence is needed along the river. Fence runs along the two ends and the far side, and one extra fence parallel to the ends divides the field into two sections. The farmer has 240 m of fencing. What is the maximum possible area of the field?',ans:4800,un:'m^{2}',h:'Let W be the length of each end fence. Write the length along the river in terms of W, then find the vertex of the area function.',s:['Three fences of length W (two ends and the divider) plus one length L: 3W + L = 240, so L = 240 − 3W.','A = LW = W(240 − 3W) = −3W^{2} + 240W.','The vertex is at W = −{240|2(−3)} = 40 m, so L = 120 m.','Maximum area = 40 × 120 = 4800 m^{2}.']},
+ {id:'w261109f01',u:'u1',c:'T',h2:1,w:1,t:'num',p:'A farmer fences a rectangular field beside a straight river, so no fence is needed along the river. Fence runs along the two ends and the far side, and one extra fence parallel to the ends divides the field into two sections. The farmer has 240 m of fencing. What is the maximum possible area of the field?',ans:4800,un:'m²',h:'Let W be the length of each end fence. Write the length along the river in terms of W, then find the vertex of the area function.',s:['Three fences of length W (two ends and the divider) plus one length L: 3W + L = 240, so L = 240 − 3W.','A = LW = W(240 − 3W) = −3W^{2} + 240W.','The vertex is at W = −{240|2(−3)} = 40 m, so L = 120 m.','Maximum area = 40 × 120 = 4800 m^{2}.']},
  {id:'w261109f02',u:'u1',c:'T',t:'mc',p:'The graph of g(x) = f(2x − 6) + 1 is obtained from y = f(x) by which transformations?',o:['Horizontal compression by a factor of {1|2}, right 6, up 1','Horizontal stretch by a factor of 2, right 3, up 1','Vertical stretch by a factor of 2, right 6, up 1','Horizontal compression by a factor of {1|2}, right 3, up 1'],a:3,h:'Factor the 2 out of the bracket first: f(2x − 6) = f(2(x − 6/2)).',s:['2x − 6 = 2(x − 3), so g(x) = f(2(x − 3)) + 1.','The factor 2 inside the bracket compresses horizontally by {1|2}. The (x − 3) shifts the graph right 3. The +1 shifts it up 1.','Reading the shift as 6 forgets to factor out the 2 first.']},
  {id:'w261109f03',u:'u2',c:'T',h2:1,w:1,t:'num',p:'Culture A starts with 1600 bacteria and its population halves every 3 hours. Culture B starts with 100 bacteria and its population doubles every 6 hours. After how many hours do the two cultures have the same population?',ans:8,un:'hours',h:'Write both populations as powers of 2 with the same base, then set the exponents equal. Note 1600 = 100 × 16.',s:['A(t) = 1600(2)^{−t/3} and B(t) = 100(2)^{t/6}.','Set equal: 1600(2)^{−t/3} = 100(2)^{t/6}, so 16(2)^{−t/3} = 2^{t/6}.','Write 16 = 2^{4}: 2^{4 − t/3} = 2^{t/6}, so 4 − {t|3} = {t|6}.','4 = {t|2}, so t = 8 hours (both cultures are about 252 bacteria).']},
  {id:'w261109f04',u:'u2',c:'T',t:'mc',p:'What is the range of y = −2(3)^{x + 1} + 5?',o:['y > 5','y ≤ 5','y > −2','y < 5'],a:3,h:'Start from the range of 3^{x + 1}, then apply the reflection, stretch and shift in order.',s:['3^{x + 1} > 0 for every x.','Multiplying by −2 gives −2(3)^{x + 1} < 0.','Adding 5 gives y < 5. The horizontal asymptote y = 5 is approached but never reached, so the inequality is strict.']},
@@ -2204,7 +2242,7 @@ MCR3U.Q = MCR3U.Q.concat([
   "mx": "mx-geometric-sum",
   "p": "Find S₅ of 4, 8, 16, …",
   "ans": 124,
-  "h": "S_n = a(r^n − 1) ÷ (r − 1).",
+  "h": "S_{n} = a(r^{n} − 1) ÷ (r − 1).",
   "s": [
    "a = 4, r = 2, n = 5.",
    "S₅ = 4(2⁵ − 1) ÷ 1 = 4(31) = 124."
@@ -2395,7 +2433,14 @@ function plain(s){ return String(s).replace(/\^\{([^}]*)\}/g,'^$1').replace(/_\{
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2600); }
 function fmtDate(ts){ return new Date(ts).toLocaleDateString("en-CA",{month:"short",day:"numeric"}) + " · " + new Date(ts).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit"}); }
 function fmtDur(sec){ const m = Math.floor(sec/60), s = sec%60; return m + ":" + String(s).padStart(2,"0"); }
-function fmtN(v){ const r = Math.round(v*100)/100; return String(r).replace("-","−"); }
+/* 2 decimals; small answers keep 3 significant digits (scientific form below 0.001) so 0.005 never shows as 0.01 */
+function fmtN(v){
+  if (v && Math.abs(v) < 0.0995){
+    const [m, e] = v.toExponential(2).split("e");
+    return (Math.abs(v) >= 0.001 ? String(+v.toPrecision(3)) : +m + " × 10" + String(+e).replace(/./g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] || "⁻")).replace("-", "−");
+  }
+  const r = Math.round(v*100)/100; return String(r).replace("-","−");
+}
 /* Ontario achievement levels; top marks = Level 4 (80%+) */
 function pctClass(p){ return p >= 80 ? "good" : p >= 65 ? "mid" : "low"; }
 function barCls(p){ return p >= 80 ? "" : p >= 65 ? "warn" : "low"; }
@@ -3095,10 +3140,10 @@ function guidedHTML(){
     <div class="card" style="padding:14px;margin-top:12px">
       <div class="qtext m">${M(g.p)}</div>
       ${g.steps.map((s, i) => i < st.step
-        ? `<div class="gd-step done"><b>Step ${i + 1} ✔</b> <span class="m">${M(s.q)}</span><div class="why m">→ <b class="mono">${esc(st.vals[i])}</b>${s.un ? " " + esc(s.un) : ""} · ${M(s.why)}</div></div>`
+        ? `<div class="gd-step done"><b>Step ${i + 1} ✔</b> <span class="m">${M(s.q)}</span><div class="why m">→ <b class="mono">${esc(st.vals[i])}</b>${s.un ? " " + M(s.un) : ""} · ${M(s.why)}</div></div>`
         : i === st.step
         ? `<div class="gd-step cur"><b>Step ${i + 1} of ${g.steps.length}</b> <span class="m">${M(s.q)}</span>
-            <div class="gd-row"><input id="gd-in" class="field mono" inputmode="decimal" autocomplete="off" aria-label="Answer for step ${i + 1}" style="width:150px">${s.un ? `<span>${esc(s.un)}</span>` : ""}<button class="btn primary" id="gd-check">Check</button>${st.wrong >= 2 ? `<button class="btn ghost" id="gd-show">Show me</button>` : ""}</div>
+            <div class="gd-row"><input id="gd-in" class="field mono" inputmode="decimal" autocomplete="off" aria-label="Answer for step ${i + 1}" style="width:150px">${s.un ? `<span>${M(s.un)}</span>` : ""}<button class="btn primary" id="gd-check">Check</button>${st.wrong >= 2 ? `<button class="btn ghost" id="gd-show">Show me</button>` : ""}</div>
             ${st.wrong ? `<div class="explain bad" style="margin-top:8px"><b>Not yet${st.wrong >= 2 ? " (try once more or select Show me)" : ""}.</b> <span class="m">💡 ${M(s.h)}</span></div>` : ""}</div>`
         : `<div class="gd-step" style="opacity:.45"><b>Step ${i + 1}</b> 🔒</div>`).join("")}
       ${fin ? `<div class="explain good celebrate"><b>Solved! 🎉</b> ${st.miss ? `You needed help on ${st.miss} step${st.miss === 1 ? "" : "s"}. Redo it tomorrow from memory to lock it in.` : "Every step right on the first go."}</div>
@@ -3121,8 +3166,8 @@ function wireGuided(){
 }
 
 /* ================= interactive models (loaded from models.js) ================= */
-const MODEL_LIST = [["transform", "📈 Transformations"], ["growth", "💰 Growth & interest"], ["series", "🔢 Sequences & series"], ["ambiguous", "📐 Sine law: ambiguous case"], ["sinusoid", "〰️ Sinusoids"]];
-let modelSel = "energy", modelsMod = null;
+const MODEL_LIST = [["transform", "📈 Transformations"], ["discriminant", "🔍 Discriminant"], ["growth", "💰 Growth & interest"], ["series", "🔢 Sequences & series"], ["ambiguous", "📐 Sine law: ambiguous case"], ["cast", "🧭 Angles & CAST"], ["sinusoid", "〰️ Sinusoids"]];
+let modelSel = "transform", modelsMod = null;
 let modelBumpAt = 0;
 function mountModels(){
   if (!adminMode && views.querySelector("[data-model]") && Date.now() - modelBumpAt > 60000){ modelBumpAt = Date.now(); LMUsage.bump(store, "model"); persist(); }
@@ -3224,7 +3269,7 @@ function answerBody(item, showFeedback, st){
   }
   if (q.t === "num"){
     const locked = showFeedback;
-    return `<div class="numwrap"><label for="num-in" class="note">Your answer${q.un ? " (" + esc(q.un) + ")" : ""} · accepts forms like 2.5, −3/4, 5pi/6, 2sqrt(3)</label>
+    return `<div class="numwrap"><label for="num-in" class="note">Your answer${q.un ? " (" + M(q.un) + ")" : ""} · accepts forms like 2.5, −3/4, 5pi/6, 2sqrt(3)</label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="num-in" class="field mono" type="text" autocomplete="off" spellcheck="false" value="${esc(item.val)}" ${locked ? "disabled" : ""} style="flex:1;min-width:160px;font-size:1.05rem">
       ${locked ? "" : `<button class="btn primary" id="btn-numcheck" style="padding:10px 18px">${st.kind === "quiz" ? "Check" : (item.answered ? "Update answer" : "Save answer")}</button>`}</div>
       ${item.answered && st.kind === "mock" ? `<p class="note" style="margin-top:6px">Saved: <b class="mono">${esc(item.val)}</b></p>` : ""}
@@ -3233,7 +3278,7 @@ function answerBody(item, showFeedback, st){
   // written (Communication): self-check against a model answer
   return `<textarea id="wr-in" class="field" rows="5" placeholder="Write your explanation here first, in full sentences." ${item.answered ? "disabled" : ""}>${esc(item.val)}</textarea>
     ${item.answered ? `<div class="explain good"><b>Model answer</b><br><span class="m">${M(q.model)}</span></div>
-      <div style="margin-top:10px"><b style="font-size:.9rem">Tick what your answer included:</b>${q.chk.map((c, i) => `<label class="chk"><input type="checkbox" data-chk="${i}" ${item.chk[i] ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>`
+      <div style="margin-top:10px"><b style="font-size:.9rem">Tick what your answer included:</b>${q.chk.map((c, i) => `<label class="chk"><input type="checkbox" data-chk="${i}" ${item.chk[i] ? "checked" : ""}> <span class="m">${M(c)}</span></label>`).join("")}</div>`
       : `<div style="margin-top:10px"><button class="btn primary" id="btn-model">Show model answer</button></div>`}`;
 }
 function renderQuestion(){
@@ -3374,7 +3419,7 @@ function renderResults(a, st){
     const q = it.q;
     let yours, right;
     if (q.t === "mc"){ yours = it.sel !== null ? M(q.o[it.order[it.sel]]) : "—"; right = M(q.o[q.a]); }
-    else if (q.t === "num"){ yours = it.val ? esc(it.val) : "—"; right = (Number.isInteger(q.ans) ? fmtN(q.ans) : "≈ " + fmtN(q.ans)) + (q.un ? " " + esc(q.un) : ""); }
+    else if (q.t === "num"){ yours = it.val ? esc(it.val) : "—"; right = (Number.isInteger(q.ans) ? fmtN(q.ans) : "≈ " + fmtN(q.ans)) + (q.un ? " " + M(q.un) : ""); }
     else { yours = it.val ? esc(it.val) : "—"; right = "see model answer"; }
     return `<div class="review-item ${it.correct ? "right" : ""}">
       <div class="rq m">${i + 1}. ${M(q.p)}</div>
@@ -3501,19 +3546,28 @@ const CL = LMClinic.create({
 });
 const lessonCheck = {};
 const workedShown = {};
+/* Short self-hosted chalkboard animation (source: /films/chalk). Never autoplays; has controls, a poster and a text description. */
+function videoHTML(v){
+  const src = "/MCR3U/media/" + v.f;
+  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>🎬 Watch:</b> ${M(v.alt)}</figcaption>
+    <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
+}
 function lessonHTML(l){
   const c = lessonCheck[l.id], done = !!store.lessons[l.id];
   return `<div class="acc sub" data-lid="${l.id}"><button><span>${done ? "✔ " : ""}${l.u.slice(1)}.${l.id.split("-")[1]} · ${M(l.t)}</span><span class="chev">›</span></button><div class="body">
     <p class="big">${M(l.big)}</p>
+    ${l.vid ? videoHTML(l.vid) : ""}
     <h4>How to do it</h4><ol class="steps">${l.how.map(s => `<li class="m">${M(s)}</li>`).join("")}</ol>
     <div class="example"><h4 style="margin-top:0">Example</h4><p class="m" style="font-weight:600">${M(l.ex.p)}</p><ol class="steps">${l.ex.s.map(s => `<li class="m">${M(s)}</li>`).join("")}</ol></div>
+    ${l.model ? `<div class="mdlbox" style="margin:10px 0"><h4 style="margin-top:0">🔬 Try it</h4><div data-model="${l.model}"></div></div>` : ""}
     <div class="explain bad"><b>⚠️ Watch out.</b> <span class="m">${M(l.watch)}</span></div>
     ${CL.blockHTML(l.id, l.mx)}
     <div class="qcheck"><h4 style="margin-top:0">Quick check</h4><p class="m">${M(l.check.p)}</p>${l.check.o ? `<div class="opts" style="margin-top:8px">${l.check.o.map((o, i) => {
       let cls = "opt"; if (c !== undefined){ if (i === l.check.a) cls += " correct"; else if (i === c) cls += " wrong"; }
       return `<button class="${cls}" data-lc="${l.id}" data-i="${i}" ${c !== undefined ? "disabled" : ""}><span class="key">${"ABCD"[i]}</span><span class="m">${M(o)}</span></button>`; }).join("")}</div>
       ${c !== undefined ? `<div class="explain ${c === l.check.a ? "good" : "bad"}"><b>${c === l.check.a ? "Nailed it! ✔" : "Not quite."}</b> <span class="m">${M(l.check.why)}</span></div><button class="btn soft" data-lcr="${l.id}" style="margin-top:8px;padding:7px 14px">Try again</button>` : ""}`
-      : /* numeric quick check: c holds { v, ok } once answered */ `<div class="gd-row"><input class="field mono" data-lcin="${l.id}" inputmode="decimal" autocomplete="off" aria-label="Quick check answer" style="width:160px" ${c ? `value="${esc(c.v)}" disabled` : ""}>${l.check.un ? `<span>${esc(l.check.un)}</span>` : ""}${c ? "" : `<button class="btn primary" data-lcn="${l.id}" style="padding:8px 14px">Check</button>`}</div>
+      : /* numeric quick check: c holds { v, ok } once answered */ `<div class="gd-row"><input class="field mono" data-lcin="${l.id}" inputmode="decimal" autocomplete="off" aria-label="Quick check answer" style="width:160px" ${c ? `value="${esc(c.v)}" disabled` : ""}>${l.check.un ? `<span>${M(l.check.un)}</span>` : ""}${c ? "" : `<button class="btn primary" data-lcn="${l.id}" style="padding:8px 14px">Check</button>`}</div>
       ${c ? `<div class="explain ${c.ok ? "good" : "bad"}"><b>${c.ok ? "Nailed it! ✔" : "Not quite."}</b><ol class="steps">${l.check.s.map(x => `<li class="m">${M(x)}</li>`).join("")}</ol></div><button class="btn soft" data-lcr="${l.id}" style="margin-top:8px;padding:7px 14px">Try again</button>` : l.check.h ? `<p class="note" style="margin-top:6px">💡 ${M(l.check.h)}</p>` : ""}`}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="btn ${done ? "soft" : "primary"}" data-ldone="${l.id}" style="padding:9px 16px">${done ? "✔ Done (tap to undo)" : "Mark lesson as done"}</button>
@@ -3523,7 +3577,7 @@ function lessonHTML(l){
 }
 function workedHTML(w, i){
   const n = workedShown[i] || 0, done = n >= w.s.length;
-  return `<div class="worked" id="wk${i}"><p style="font-weight:700;color:var(--teal-deep)">${w.w ? "🧩 " : ""}${esc(w.t)}</p><p class="m" style="margin-top:4px">${M(w.p)}</p>
+  return `<div class="worked" id="wk${i}"><p style="font-weight:700;color:var(--teal-deep)">${w.w ? "🧩 " : ""}${M(w.t)}</p><p class="m" style="margin-top:4px">${M(w.p)}</p>
     <ol class="steps">${w.s.slice(0, n).map(s => `<li class="m">${M(s)}</li>`).join("")}</ol>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${done ? "" : `<button class="btn primary" data-wn="${i}" style="padding:7px 14px">Show step ${n + 1} of ${w.s.length}</button><button class="btn soft" data-wa="${i}" style="padding:7px 14px">Show all</button>`}${n ? `<button class="btn soft" data-wr="${i}" style="padding:7px 14px">Hide steps</button>` : ""}</div>
     ${done ? `<div class="explain bad"><b>Common mistakes.</b> <span class="m">${M(w.m)}</span></div><div class="explain good"><b>Test tip.</b> <span class="m">${M(w.tip)}</span></div>` : ""}</div>`;
@@ -3743,7 +3797,7 @@ function curve(f, x0, x1, sx, sy, ymin, ymax, breaks){
   return d;
 }
 const clipDef = (id, g, o) => `<defs><clipPath id="${id}"><rect x="${g.pad}" y="10" width="${o.W - g.pad - 10}" height="${o.H - g.pad - 10}"/></clipPath></defs>`;
-const statsHtml = rows => `<div class="factgrid">${rows.map(x => `<div class="fact"><b>${x[0]}</b><br><span class="m">${M(x[1])}</span></div>`).join("")}</div>`;
+const statsHtml = rows => `<div class="factgrid">${rows.map(x => `<div class="fact"><b>${M(x[0])}</b><br><span class="m">${M(x[1])}</span></div>`).join("")}</div>`;
 function sliders(defs){ return `<div class="toolgrid">${defs.map(d => `<label for="${d.id}">${d.l} <span id="v${d.id}" class="mono"></span><input type="range" id="${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.v}"></label>`).join("")}</div>`; }
 
 /* unit circle */

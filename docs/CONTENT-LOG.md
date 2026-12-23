@@ -1,5 +1,11 @@
 # Weekly content log
 
+## 2026-12-23 (every course to the chemistry standard)
+- **MPT and LMCA**: new study content in `MPT/course.js` and `LMCA/course.js` (see `docs/PREP-KIT.md`). MPT: 32 lessons, 12 worked examples, 7 guided problems, 51 formula cards, 44 terms, 24 Challenge questions, hints on all 258 bank questions. LMCA: 24 lessons, 10 worked examples, 5 guided problems, 40 formula cards, 41 terms, 20 Challenge questions, 25 written questions, hints on all 139 bank questions.
+- **MHF4U**: 5 worked examples (15→20), 21 glossary terms (25→46), 5 new models. **MCR3U**: 4 worked examples (12→16), 12 glossary terms (35→47), 2 new models; all 7 models now also appear inside lessons; film `compress` in lesson 1.3.
+- **Fixes**: SCH4U calculators failed to open; written-answer checklists showed raw markup; small numeric answers were rounded to 0.01 in reviews; `s315` accepted 0 as correct; `m210` and `w261101c25` repeated another question's wording; MCR3U u3-7 quoted 1.004^120 as 1.614586 (it is 1.614528; the final answer was already right).
+- Arithmetic written in the MPT and LMCA text is recomputed by `scripts/test-prep-kit.mjs`.
+
 ## 2026-12-23 (fresh MPT and LMCA questions)
 MPT 228→258, LMCA 114→139. Original questions only. Every wrong choice has a `dx` note (why it is tempting). Computed answers were recomputed separately in Python with exact fractions and matched to the marked choice; conceptual and pedagogy items were reviewed by hand. LMCA items are written to be done without a calculator.
 - **Count fix**: the ten `X01`–`X10` questions in each of these two courses are added in the page's module script, which the audit did not read, so they were live but uncounted (earlier entries say 218 and 104). `scripts/audit-course-content.mjs` now reads them, and the displayed counts include them.

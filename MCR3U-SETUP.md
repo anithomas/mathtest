@@ -68,7 +68,7 @@ All MCR3U content is in the `MCR3U` object inside `MCR3U/index.html`:
   partial sums and convergence, the sine-law ambiguous case (0, 1 or 2 triangles drawn), and a sinusoid builder in
   degrees.
 - Lesson quick checks can be numeric (`check.ans`/`tol`) as well as multiple choice.
-- 12 worked examples, a 46-entry formula sheet, a 35-term glossary and an 8-week plan.
+- 16 worked examples, a 46-entry formula sheet, a 47-term glossary, seven interactive models shown inside lessons, one chalkboard film (lesson 1.3) and an 8-week plan.
 - One built-in interactive tool (Tools tab): a sign-chart grapher for polynomial/rational inequalities, directly
   supporting Unit 1.
 

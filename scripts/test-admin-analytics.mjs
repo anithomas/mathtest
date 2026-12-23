@@ -43,7 +43,7 @@ for (const c of ['MPT', 'LMCA']) {
   test(c + ': normalizeStore defaults usage', () => assert.match(html, /function normalizeStore\(\)\{[^\n]*store\.usage = store\.usage \|\| \{\};/));
   test(c + ': persist saves usage', () => assert.match(html, /mlog: store\.mlog \|\| \{\}, usage: store\.usage \|\| \{\}, updated: Date\.now\(\) \};/));
   test(c + ': loadCloud merges usage from both devices', () => assert.match(html, /store\.usage = LMUsage\.merge\(data && data\.usage, lu\)/));
-  test(c + ': go() counts the section only for students', () => assert.match(html, /function go\(view\)\{[\s\S]{0,400}!adminMode[\s\S]{0,80}LMUsage\.bump\(store, view\)/));
+  test(c + ': go() counts the section only for students', () => assert.match(html, /function go\(view(?:, opt)?\)\{[\s\S]{0,400}!adminMode[\s\S]{0,80}LMUsage\.bump\(store, view\)/));
 }
 
 /* ---------- Task 4: aggregation ---------- */
