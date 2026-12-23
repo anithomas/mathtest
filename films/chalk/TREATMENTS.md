@@ -83,5 +83,7 @@ Each matches a heading in the LMCA Study Hub notes and is placed under it.
 Same structure as the films above: the claim on the board, one wipe, the right idea in the same place, the evidence on the second board, then the wide shot. Silent; orange marks the one thing each film tracks.
 
 - **qk** (SCH4U 4.8): K = 49, Q = 25; the pupil writes "Q < K so it shifts left"; wiped to "Q < K → goes forward, makes more product". Second board: a number line with Q climbing to K (orange), then the three rules. Orange = K and "forward".
+- **secant** (MCV4U 2.1): "slope of y = x² at x = 1?"; the pupil has one point and writes 0 ÷ 0; wiped to "add a second point at x = 1 + h". Second board: secants with slopes 3, 2.5 and 2.01 turn toward the tangent of slope 2. Orange = the tangent.
+- **product** (MCV4U 2.5): "y = x² × x³, derivative = ?"; the pupil writes 2x × 3x²; wiped to the two-term rule. Second board checks it against x⁵. Orange = the factor that is differentiated.
 - **logs** (MHF4U 4.4): "log a + log b = ?"; the pupil writes log(a + b); wiped to log(a × b). Second board checks with 100 and 1000 (both sides give 5), and notes that log 1100 is only about 3. Orange = the product a × b.
 - **area** (MPT, Spatial Sense): a 3 × 3 square, sides doubled; the pupil writes "area doubles to 18"; wiped to "area = 36 (× 4)". Second board: the 6 × 6 square split into four 3 × 3 squares, then "sides × 2 → area × 4". Orange = the ×4 and the split lines.

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const [course, onlyUnit] = process.argv.slice(2);
-if (!['SCH4U', 'MHF4U', 'MCR3U'].includes(course)) { console.error('usage: node scripts/list-challenge.mjs SCH4U|MHF4U|MCR3U [unit-id]'); process.exit(1); }
+if (!['SCH4U', 'MHF4U', 'MCR3U', 'MCV4U'].includes(course)) { console.error('usage: node scripts/list-challenge.mjs SCH4U|MHF4U|MCR3U|MCV4U [unit-id]'); process.exit(1); }
 const html = fs.readFileSync(`${course}/index.html`, 'utf8');
 const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const source = blocks.find(b => b.includes(`var ${course}`));

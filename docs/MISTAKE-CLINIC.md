@@ -2,7 +2,7 @@
 
 One shared module, `/clinic.js`, gives every course the same mistake-recovery loop. Each course supplies only its content (cards and tagged questions) and a small adapter.
 
-## What students see (identical in all five courses)
+## What students see (identical in all six courses)
 - **Study Hub > Mistake Clinic:** cards for the slips that cost the most marks. Each card shows a common wrong answer, why it fails, the fix and a one-question redo.
 - **Your focus right now:** up to three items chosen from the student's own answers, with a one-tap *Smart review*.
 - **My mistake log:** the last questions missed, the option chosen, the correct answer and the explanation, until they are answered correctly.
@@ -29,6 +29,7 @@ No new collections and no rule changes: the rules are per-document. Nothing is s
 | SCH4U | 24 | 51 | yes | also 3 new lessons and the quantum-number explorer |
 | MHF4U | 16 | 32 | yes | |
 | MCR3U | 17 | 34 | yes | |
+| MCV4U | 19 | 61 | yes | added 2026-12-23 with the course |
 | MPT | 14 | 28 | no | bank-style course: cards sit at the top of the Study Hub |
 | LMCA | 12 | 26 | no | same as MPT |
 

@@ -23,7 +23,7 @@ test('merge: ignores non-object and non-numeric values', () => assert.deepEqual(
 
 /* ---------- Tasks 2-3: students' pages record usage ---------- */
 import fs from 'node:fs';
-for (const c of ['MHF4U', 'MCR3U', 'SCH4U']) {
+for (const c of ['MHF4U', 'MCR3U', 'SCH4U', 'MCV4U']) {
   const html = fs.readFileSync(new URL('../' + c + '/index.html', import.meta.url), 'utf8');
   test(c + ': loads /usage.js', () => assert.match(html, /<script src="\/usage\.js"><\/script>/));
   test(c + ': normalizeStore defaults usage', () => assert.match(html, /function normalizeStore\(\)\{[^\n]*store\.usage = store\.usage \|\| \{\};/));
@@ -164,7 +164,7 @@ test('describeError separates missing rules from other failures', () => {
 });
 
 /* ---------- Task 6: Admin page mounts the analytics panel ---------- */
-for (const c of ['MPT', 'LMCA', 'MHF4U', 'MCR3U', 'SCH4U']) {
+for (const c of ['MPT', 'LMCA', 'MHF4U', 'MCR3U', 'SCH4U', 'MCV4U']) {
   const html = fs.readFileSync(new URL('../' + c + '/index.html', import.meta.url), 'utf8');
   test(c + ': Admin mounts analytics after rendering, for admins only', () => {
     assert.match(html, /function mountAnalytics\(\)\{\s*\n\s*if \(!adminMode\) return;/);
@@ -197,8 +197,8 @@ function loadAnalytics() {
   return { ctx, events };
 }
 const GA_KEYS = new Set(['course_code', 'page_location', 'page_referrer', 'page_title', 'section_name']);
-test('GA: SCH4U and MCR3U are registered pages', () => {
-  for (const [c, path] of [['SCH4U', '/SCH4U/'], ['MCR3U', '/MCR3U/']]) {
+test('GA: SCH4U, MCR3U and MCV4U are registered pages', () => {
+  for (const [c, path] of [['SCH4U', '/SCH4U/'], ['MCR3U', '/MCR3U/'], ['MCV4U', '/MCV4U/']]) {
     const g = loadAnalytics(); g.ctx.lmTrackPage(c);
     const view = g.events().find(e => e[1] === 'page_view'); assert.ok(view, c + ' page_view'); assert.equal(view[2].page_location, 'https://mathtest.logicmanse.ca' + path);
   }
@@ -225,7 +225,7 @@ test('GA: no event ever carries a key outside the fixed list', () => {
 });
 test('Firestore rules: admins can read every course progress collection and never write it', () => {
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
-  for (const coll of ['mpt', 'mhf4u', 'lmca', 'sch4u', 'mcr3u']) {
+  for (const coll of ['mpt', 'mhf4u', 'lmca', 'sch4u', 'mcr3u', 'mcv4u']) {
     const m = rules.match(new RegExp('match /' + coll + String.raw`/\{uid\} \{([\s\S]*?)
     \}`));
     assert.ok(m, 'no rule block for ' + coll);
@@ -236,14 +236,14 @@ test('Firestore rules: admins can read every course progress collection and neve
     assert.ok(stmts.some(x => /request\.auth\.uid == uid/.test(x)), coll + ': owner rule still present');
   }
 });
-for (const c of ['MPT', 'LMCA', 'MHF4U', 'MCR3U', 'SCH4U']) {
+for (const c of ['MPT', 'LMCA', 'MHF4U', 'MCR3U', 'SCH4U', 'MCV4U']) {
   const html = fs.readFileSync(new URL('../' + c + '/index.html', import.meta.url), 'utf8');
   test(c + ': section and Challenge events are sent for students only', () => {
     assert.match(html, /if \(!adminMode\)\{ LMUsage\.bump\(store, view\); persist\(\); if \(window\.lmTrackEvent\) window\.lmTrackEvent\("section_opened", view\); \}/);
     assert.match(html, /if \(!adminMode && \/Challenge\/\.test\(label \|\| ""\)\)\{ LMUsage\.bump\(store, "challenge"\); persist\(\); if \(window\.lmTrackEvent\) window\.lmTrackEvent\("challenge_started"\); \}/);
   });
 }
-for (const c of ['MHF4U', 'MCR3U', 'SCH4U']) {
+for (const c of ['MHF4U', 'MCR3U', 'SCH4U', 'MCV4U']) {
   const html = fs.readFileSync(new URL('../' + c + '/index.html', import.meta.url), 'utf8');
   test(c + ': guided and review events are sent for students only', () => {
     assert.match(html, /LMUsage\.bump\(store, "guided"\); persist\(\); if \(window\.lmTrackEvent\) window\.lmTrackEvent\("guided_completed"\); \}/);
@@ -299,7 +299,7 @@ test('render: question wording and unit order are asked for the course being sho
   assert.ok(asked.includes('MHF4U') && orderAsked.includes('MHF4U'));
   assert.ok(host.innerHTML.includes('Open that course') && !host.innerHTML.includes('Chem wording'), 'explains why other-course questions show as ids');
 });
-for (const c of ['MPT', 'LMCA', 'MHF4U', 'MCR3U', 'SCH4U']) {
+for (const c of ['MPT', 'LMCA', 'MHF4U', 'MCR3U', 'SCH4U', 'MCV4U']) {
   const html = fs.readFileSync(new URL('../' + c + '/index.html', import.meta.url), 'utf8');
   test(c + ': a page that cannot load /usage.js still works (safe fallback)', () => {
     assert.match(html, /<script src="\/usage\.js"><\/script>\s*\n<script>window\.LMUsage = window\.LMUsage \|\| \{ SECTIONS: \[\], bump: function \(\) \{\}, merge: function \(a, b\) \{ return Object\.assign\(\{\}, a, b\); \} \};<\/script>/);
