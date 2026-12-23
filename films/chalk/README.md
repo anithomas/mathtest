@@ -12,6 +12,7 @@ Short, silent chalkboard animations shown in course lessons. Only the rendered `
 | `backwards` | LMCA · Study Hub → Algebra → Working backwards | `LMCA/media/backwards.mp4` |
 | `mean` | LMCA · Study Hub → Data → Central tendency | `LMCA/media/mean.mp4` |
 | `markup` | LMCA · Study Hub → Commercial → Markup vs margin | `LMCA/media/markup.mp4` |
+| `workers` | LMCA · lesson n-7 Direct or inverse? | `LMCA/media/workers.mp4` |
 | `qk` | SCH4U · lesson 4.8 Reaction quotient | `SCH4U/media/qk.mp4` |
 | `logs` | MHF4U · lesson 4.4 Laws of logarithms | `MHF4U/media/logs.mp4` |
 | `compress` | MCR3U · lesson 1.3 Transformations II | `MCR3U/media/compress.mp4` |
