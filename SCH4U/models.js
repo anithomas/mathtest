@@ -396,8 +396,17 @@ function conceptMap(el){
 
 const MODELS = { energy: energyModel, titration: titrationModel, cell: cellModel, vsepr: vseprModel, qnum: qnumModel, buffer: bufferModel };
 
+// Sliders sit inside labels that also hold their live value; give each one a plain, steady name for screen readers.
+function nameControls(el){
+  el.querySelectorAll("label input,label select").forEach(c => {
+    if (c.hasAttribute("aria-label")) return;
+    const copy = c.closest("label").cloneNode(true); copy.querySelectorAll("output,input,select").forEach(x => x.remove());
+    const name = copy.textContent.replace(/\s+/g, " ").replace(/\s*:\s*/, " ").trim();
+    if (name) c.setAttribute("aria-label", name);
+  });
+}
 export function mountAll(root){
-  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }
 export { titrationPH, tailFraction, bufferPH, waterPH };

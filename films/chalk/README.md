@@ -14,13 +14,21 @@ Short, silent chalkboard animations shown in course lessons. Only the rendered `
 | `markup` | LMCA · Study Hub → Commercial → Markup vs margin | `LMCA/media/markup.mp4` |
 | `qk` | SCH4U · lesson 4.8 Reaction quotient | `SCH4U/media/qk.mp4` |
 | `logs` | MHF4U · lesson 4.4 Laws of logarithms | `MHF4U/media/logs.mp4` |
+| `compress` | MCR3U · lesson 1.3 Transformations II | `MCR3U/media/compress.mp4` |
 | `secant` | MCV4U · lesson 2.1 Rates of change | `MCV4U/media/secant.mp4` |
 | `product` | MCV4U · lesson 2.5 The product rule | `MCV4U/media/product.mp4` |
 | `area` | MPT · Study Hub → Spatial Sense → Area & perimeter | `MPT/media/area.mp4` |
 
 ## Render
 
-Needs the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) with its core tier installed
+`render.mjs` needs only Node 20+, Playwright's Chromium and ffmpeg:
+
+```sh
+node films/chalk/render.mjs compress --still 5,12          # preview stills in out/
+node films/chalk/render.mjs compress --poster 25.5         # out/compress.mp4 + out/compress.jpg
+```
+
+The older `build.sh` also runs the library's reading-time check. It needs the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) with its core tier installed
 (`sh plugin/skills/lemo-opuscar/scripts/setup.sh deps`), Node 20+ and ffmpeg.
 
 ```sh

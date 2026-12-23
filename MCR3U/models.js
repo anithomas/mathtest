@@ -1,6 +1,6 @@
-/* MCR3U interactive models: function transformations, exponential growth, sequences & series, the sine-law
-   ambiguous case and sinusoids, plus unit concept maps. Self-contained (plain SVG + DOM, no dependencies). The
-   course page loads this with a dynamic import and calls mountAll(root) after rendering the Study Hub. */
+/* MCR3U interactive models: function transformations, the discriminant, exponential growth, sequences & series,
+   the sine-law ambiguous case, angles in standard position and sinusoids, plus unit concept maps.
+   Self-contained (plain SVG + DOM, no dependencies). The course page loads this with a dynamic import and calls mountAll(root) after rendering the Study Hub. */
 
 const fmt = (v, d = 2) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
 const num = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : fmt(v, 2)).replace("-", "−");
@@ -228,7 +228,67 @@ function sinusoidModel(el){
   draw();
 }
 
-/* ---------------- 6. Unit concept maps ---------------- */
+/* ---------------- 6. Quadratic equations and the discriminant ---------------- */
+function discriminantModel(el){
+  el.innerHTML = `
+    <p>Change a, b and c in <b>y = ax² + bx + c</b>. The discriminant tells you how many times the parabola meets the x-axis before you solve anything.</p>
+    <div class="mdl-controls two">
+      ${slider("di-a", "a", -3, 3, 0.5, 1)}
+      ${slider("di-b", "b", -6, 6, 1, -2)}
+      ${slider("di-c", "c", -6, 6, 1, -3)}
+    </div>
+    <svg id="di-svg" viewBox="0 0 360 260" role="img" aria-label="Parabola with its real roots marked" class="mdl-svg"></svg>
+    <div class="mdl-readout" id="di-read" aria-live="polite"></div>`;
+  const g = id => el.querySelector(id);
+  function draw(){
+    let a = +g("#di-a").value; const b = +g("#di-b").value, c = +g("#di-c").value;
+    if (a === 0){ a = 0.5; g("#di-a").value = a; }
+    g("#di-a-o").textContent = num(a); g("#di-b-o").textContent = num(b); g("#di-c-o").textContent = num(c);
+    const D = b * b - 4 * a * c, f = x => a * x * x + b * x + c, fr = frame(-8, 8, -10, 10), v = -b / (2 * a) || 0;
+    const roots = D < 0 ? [] : D === 0 ? [v] : [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((p, q) => p - q);
+    const far = roots.some(r => Math.abs(r) > 8);
+    g("#di-svg").innerHTML = `${fr.grid}${fr.axes}<path d="${fr.path(f, 0.02)}" class="mdl-curve main"/>
+      ${roots.filter(r => Math.abs(r) <= 8).map(r => `<circle cx="${fr.X(r)}" cy="${fr.Y(0)}" r="5" class="mdl-dot now"/>`).join("")}`;
+    const how = D > 0 ? "<b>two different real roots</b>" : D === 0 ? "<b>one repeated real root</b> (the vertex sits on the x-axis)" : "<b>no real roots</b>", rt = Number.isInteger(Math.sqrt(D));
+    const eq = (roots.some(r => Math.abs(r * 100 - Math.round(r * 100)) > 1e-9)) ? "≈" : "=";
+    g("#di-read").innerHTML = `b² − 4ac = (${num(b)})² − 4(${num(a)})(${num(c)}) = <b>${num(D)}</b>, which is ${D > 0 ? "positive" : D === 0 ? "zero" : "negative"}: ${how}.<br>` +
+      (D < 0 ? "The formula needs the square root of a negative number, so it has no real answer.<br>" : `x = <span class="fr"><span>${num(-b || 0)} ± √${num(D)}</span><span>${num(2 * a)}</span></span>, so x ${eq} ${roots.map(num).join(" or ")}.${far ? " (A root is off the edge of the graph.)" : ""}<br>`) +
+      `Vertex: (${num(v)}, ${num(f(v))}).<br>🔍 ` + (D > 0 && rt && Number.isInteger(a) ? "The discriminant is a perfect square, so this quadratic factors with rational numbers." : D > 0 && !rt ? "The discriminant isn't a perfect square, so the roots are irrational: use the formula, not factoring." : D === 0 ? "A repeated root means the quadratic is a perfect square trinomial (times a)." : D < 0 ? "Move c toward the other side of zero until the parabola just touches the axis: D is 0 there." : "The roots are the same distance on each side of the vertex.");
+  }
+  el.querySelectorAll("input").forEach(i => i.addEventListener("input", draw));
+  draw();
+}
+
+/* ---------------- 7. Angles in standard position (CAST) ---------------- */
+function castModel(el){
+  el.innerHTML = `
+    <p>Turn the terminal arm from 0° to 360°. The point where it meets the circle of radius 1 has coordinates (cos θ, sin θ), so its signs come from the quadrant.</p>
+    <div class="mdl-controls">${slider("ca-t", "θ (degrees)", 0, 360, 5, 150)}</div>
+    <svg id="ca-svg" viewBox="0 0 360 260" role="img" aria-label="Angle in standard position with its reference triangle" class="mdl-svg"></svg>
+    <div class="mdl-readout" id="ca-read" aria-live="polite"></div>`;
+  const g = id => el.querySelector(id), sg = v => v > 1e-9 ? "+" : v < -1e-9 ? "−" : "0";
+  function draw(){
+    const t = +g("#ca-t").value, th = rad(t), c = Math.cos(th), s = Math.sin(th); g("#ca-t-o").textContent = t + "°";
+    const R = 100, ox = 180, oy = 130, px = ox + R * c, py = oy - R * s, axis = t % 90 === 0;
+    const q = axis ? 0 : Math.floor(t / 90) + 1, ref = [0, t, 180 - t, t - 180, 360 - t][q];
+    const arc = t === 0 ? "" : t === 360 ? `<circle cx="${ox}" cy="${oy}" r="26" class="mdl-curve cool"/>` : `<path d="M${ox + 26} ${oy}A26 26 0 ${t > 180 ? 1 : 0} 0 ${ox + 26 * c} ${oy - 26 * s}" class="mdl-curve cool"/>`;
+    const L = [["A", "all", 1, 1], ["S", "sine", -1, 1], ["T", "tangent", -1, -1], ["C", "cosine", 1, -1]];
+    g("#ca-svg").innerHTML = `<circle cx="${ox}" cy="${oy}" r="${R}" class="mdl-guide" fill="none"/><path d="M${ox - 125} ${oy}H${ox + 125}M${ox} 10V250" class="mdl-axis"/>
+      ${L.map(([k, w, x, y], i) => `<text x="${ox + x * 138}" y="${oy - y * 92}" text-anchor="middle" class="mdl-lbl ${i + 1 === q ? "a-coral" : "b"}">${k}: ${w}</text>`).join("")}
+      ${axis ? "" : `<path d="M${ox} ${oy}L${px} ${oy}L${px} ${py}" class="mdl-guide strong" fill="none"/>`}${arc}
+      <line x1="${ox}" y1="${oy}" x2="${px}" y2="${py}" class="mdl-curve main"/><circle cx="${px}" cy="${py}" r="5" class="mdl-dot now"/>`;
+    const tan = Math.abs(c) < 1e-9 ? "undefined" : fmt(s / c + 0, 3).replace("-", "−"), w = v => fmt(Math.abs(v) < 1e-9 ? 0 : v, 3).replace("-", "−");
+    g("#ca-read").innerHTML = `sin ${t}° = <b>${w(s)}</b> · cos ${t}° = <b>${w(c)}</b> · tan ${t}° = <b>${Math.abs(s) < 1e-9 ? "0.000" : tan}</b><br>` +
+      (axis ? `The arm lies on an axis, so there is no reference triangle.` : `Quadrant ${q}: signs sin ${sg(s)}, cos ${sg(c)}, tan ${sg(s / c)}. <b>Reference angle ${ref}°</b>${q === 1 ? "" : ` (${["", "", `180 − ${t}`, `${t} − 180`, `360 − ${t}`][q]})`}.`) +
+      (axis ? "" : `<br>🔍 The same sine happens at <b>${t < 180 ? 180 - t : 540 - t}°</b>, and the same cosine at <b>${360 - t}°</b>. That's why a trig equation usually has two answers from 0° to 360°.`);
+  }
+  el.querySelectorAll("input").forEach(i => i.addEventListener("input", draw));
+  draw();
+}
+
+const MODELS = { transform: transformModel, discriminant: discriminantModel, growth: growthModel, series: seriesModel, ambiguous: ambiguousModel, cast: castModel, sinusoid: sinusoidModel };
+
+/* ---------------- 8. Unit concept maps ---------------- */
 // nodes: [id, label (\n for a second line), column 0–2, row, lessonId]; edges: [from, to, label]
 const MAPS = {
   u1: { n: [["fn", "Functions\ndomain · range", 0, 0, "u1-1"], ["tr", "Transformations\na, k, d, c", 1, 0, "u1-3"], ["inv", "Inverse\nfunctions", 2, 0, "u1-4"], ["vf", "Quadratics\nvertex form", 0, 1, "u1-5"], ["qe", "Quadratic\nequations", 1, 1, "u1-6"], ["disc", "Discriminant\nb² − 4ac", 2, 1, "u1-6"], ["app", "Applications\nmax · min", 0, 2, "u1-7"], ["rad", "Radical\nexpressions", 1, 2, "u1-8"], ["rat", "Rational\nexpressions", 2, 2, "u1-9"]],
@@ -267,8 +327,16 @@ function conceptMap(el){
   });
 }
 
-const MODELS = { transform: transformModel, growth: growthModel, series: seriesModel, ambiguous: ambiguousModel, sinusoid: sinusoidModel };
+// Sliders sit inside labels that also hold their live value; give each one a plain, steady name for screen readers.
+function nameControls(el){
+  el.querySelectorAll("label input,label select").forEach(c => {
+    if (c.hasAttribute("aria-label")) return;
+    const copy = c.closest("label").cloneNode(true); copy.querySelectorAll("output,input,select").forEach(x => x.remove());
+    const name = copy.textContent.replace(/\s+/g, " ").replace(/\s*:\s*/, " ").trim();
+    if (name) c.setAttribute("aria-label", name);
+  });
+}
 export function mountAll(root){
-  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }

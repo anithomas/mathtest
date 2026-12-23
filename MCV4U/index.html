@@ -196,6 +196,7 @@ nav.tabs button:hover{color:var(--teal)}
 .acc.open>button .chev{transform:rotate(90deg)}
 .acc .body{display:none;padding:0 20px 18px;font-size:.92rem}
 .acc.open .body{display:block}
+.acc.sub:not(.open)>.body{display:none}
 .acc .body h4{font-family:var(--font-head);color:var(--teal-deep);margin:14px 0 4px;font-size:.98rem}
 .acc .body ul{padding-left:20px;margin:4px 0}
 .acc .body li{margin:3px 0}
@@ -1302,7 +1303,14 @@ function plain(s){ return String(s).replace(/\^\{([^}]*)\}/g,'^$1').replace(/_\{
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2600); }
 function fmtDate(ts){ return new Date(ts).toLocaleDateString("en-CA",{month:"short",day:"numeric"}) + " · " + new Date(ts).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit"}); }
 function fmtDur(sec){ const m = Math.floor(sec/60), s = sec%60; return m + ":" + String(s).padStart(2,"0"); }
-function fmtN(v){ const r = Math.round(v*100)/100; return String(r).replace("-","−"); }
+/* 2 decimals; small answers keep 3 significant digits (scientific form below 0.001) so 0.005 never shows as 0.01 */
+function fmtN(v){
+  if (v && Math.abs(v) < 0.0995){
+    const [m, e] = v.toExponential(2).split("e");
+    return (Math.abs(v) >= 0.001 ? String(+v.toPrecision(3)) : +m + " × 10" + String(+e).replace(/./g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] || "⁻")).replace("-", "−");
+  }
+  const r = Math.round(v*100)/100; return String(r).replace("-","−");
+}
 /* Ontario achievement levels; top marks = Level 4 (80%+) */
 function pctClass(p){ return p >= 80 ? "good" : p >= 65 ? "mid" : "low"; }
 function barCls(p){ return p >= 80 ? "" : p >= 65 ? "warn" : "low"; }

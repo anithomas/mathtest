@@ -196,6 +196,7 @@ nav.tabs button:hover{color:var(--teal)}
 .acc.open>button .chev{transform:rotate(90deg)}
 .acc .body{display:none;padding:0 20px 18px;font-size:.92rem}
 .acc.open .body{display:block}
+.acc.sub:not(.open)>.body{display:none}
 .acc .body h4{font-family:var(--font-head);color:var(--teal-deep);margin:14px 0 4px;font-size:.98rem}
 .acc .body ul{padding-left:20px;margin:4px 0}
 .acc .body li{margin:3px 0}
@@ -512,7 +513,7 @@ text.a-teal,text.a-coral,text.a-gold{stroke:none;font-weight:700}
     </svg>
     <h1>MathTest Trail</h1>
     <p><b>MHF4U · Grade 12 Advanced Functions.</b><br>Build confidence with guided lessons, worked examples, interactive graphing and exam-style practice.</p>
-    <div class="signin-proof" aria-label="Course contents"><span><b>43</b> lessons</span><span><b>337</b> questions</span><span><b>15</b> worked examples</span></div>
+    <div class="signin-proof" aria-label="Course contents"><span><b>43</b> lessons</span><span><b>337</b> questions</span><span><b>20</b> worked examples</span></div>
     <button id="btn-google" class="gbtn">
       <img alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
       Continue with Google
@@ -708,28 +709,49 @@ MHF4U.FORMULAS = [
 
 MHF4U.GLOSSARY = [
  ['Amplitude','Half the distance between the maximum and minimum of a periodic function.'],
+ ['Angular velocity','How fast an angle changes: ω = {θ|t}, often in radians per second.'],
+ ['Arc length','The distance along part of a circle: a = rθ, with θ in radians.'],
  ['Asymptote','A line the graph approaches more and more closely as x or y grows without bound. A graph never crosses a vertical asymptote, but it can cross a horizontal one.'],
+ ['Average rate of change','The change in y divided by the change in x over an interval; the slope of the secant line.'],
  ['CAST rule','Tells which trig ratios are positive in each quadrant: Cosine, All, Sine, Tangent.'],
+ ['Common logarithm','A logarithm with base 10, written log x with no base shown.'],
  ['Composition','Using the output of one function as the input of another: f(g(x)).'],
+ ['Compound angle formula','A formula that expands the sine, cosine or tangent of a sum or difference of two angles, such as sin(x + y).'],
+ ['Coterminal angles','Angles with the same terminal arm. They differ by a multiple of 2π.'],
+ ['Decibel (dB)','The unit of sound level, L = 10 log({I|I_{0}}). An increase of 10 dB means 10 times the intensity.'],
  ['Degree','The highest exponent of x in a polynomial.'],
  ['End behaviour','What y does as x gets very large in the positive or negative direction.'],
- ['Extraneous root','A solution of a later step that does not satisfy the original equation.'],
  ['Even function','f(−x) = f(x); the graph is symmetric about the y-axis.'],
+ ['Extraneous root','A solution of a later step that does not satisfy the original equation.'],
+ ['Family of functions','All functions that share a feature, such as the same zeros; one extra point picks out a single member.'],
+ ['Finite differences','Differences between consecutive y-values when x goes up by equal steps. The nth differences of a degree n polynomial are constant.'],
+ ['Half-life','The time for a quantity to fall to half of its value.'],
  ['Hole','A single missing point on a graph, caused by a factor that cancels.'],
+ ['Horizontal asymptote','The horizontal line a graph approaches as x → ∞ or x → −∞.'],
  ['Identity','An equation that is true for every value where both sides are defined.'],
  ['Instantaneous rate of change','How fast a quantity is changing at one moment; the slope of the tangent line.'],
+ ['Interval notation','A way to write a set of numbers: round brackets leave an end out, square brackets include it.'],
+ ['Interval of increase','A set of x-values over which y rises as x increases.'],
  ['Inverse function','A function that undoes another: if f(2) = 7, then f^{−1}(7) = 2.'],
  ['Leading coefficient','The number in front of the highest-power term.'],
  ['Logarithm','An exponent: log_{b} x is the power you raise b to in order to get x.'],
  ['Midline','The horizontal line halfway between the maximum and minimum of a periodic graph.'],
  ['Multiplicity','How many times a factor repeats; it controls whether a graph crosses or touches at a zero.'],
  ['Odd function','f(−x) = −f(x); the graph is unchanged by a half-turn about the origin.'],
+ ['One-to-one function','A function in which each y-value comes from only one x-value, so its inverse is also a function.'],
  ['Period','The horizontal length of one full cycle of a periodic function.'],
  ['Phase shift','The horizontal translation of a periodic function.'],
+ ['Point of tangency','The point where a tangent line meets the curve.'],
+ ['Polynomial function','A sum of terms with whole-number exponents, such as 2x^{3} − 5x + 1.'],
+ ['Quotient identity','tan x = {sin x|cos x}, true wherever cos x ≠ 0.'],
  ['Radian','The angle that cuts off an arc equal in length to the radius. π rad = 180°.'],
+ ['Rational function','A polynomial divided by a polynomial that is not zero.'],
+ ['Reciprocal function','The function y = {1|f(x)}. It has a vertical asymptote at each zero of f.'],
  ['Reference angle','The acute angle between the terminal arm and the x-axis.'],
+ ['Remainder Theorem','When P(x) is divided by (x − b), the remainder is P(b).'],
  ['Secant line','A line through two points on a curve; its slope is the average rate of change.'],
  ['Sign chart','A number line showing where an expression is positive, negative, zero or undefined.'],
+ ['Superposition','Building a new function by adding or subtracting two functions point by point.'],
  ['Tangent line','A line that touches a curve at a point and has the same steepness as the curve there.'],
  ['Turning point','A point where the graph changes from increasing to decreasing, or the reverse.']
 ];
@@ -742,7 +764,7 @@ MHF4U.LESSONS = [
  ex:{p:'Describe the end behaviour of f(x) = −3x^{4} + 2x − 1.',s:['Leading term −3x^{4}: degree 4 (even), a = −3 (negative).','Even degree and negative: both ends go down.','As x → −∞, y → −∞, and as x → ∞, y → −∞ (Q3 to Q4).']},
  watch:'Do not read the degree from the first term you see. In f(x) = 5 + 2x − x^{3} the leading term is −x^{3}.',
  check:{p:'What is the end behaviour of y = 2x(x − 3)^{2}(1 − x)?',o:['Q3 to Q1','Q2 to Q4','Q2 to Q1','Q3 to Q4'],a:3,why:'Leading term: 2x · x^{2} · (−x) = −2x^{4}. Even degree, negative coefficient: both ends down, Q3 to Q4.'}},
-{id:'u1-2',u:'u1',mx:["mx-multiplicity"],t:'Zeros, multiplicity and sketching',
+{id:'u1-2',u:'u1',model:'zeros',mx:["mx-multiplicity"],t:'Zeros, multiplicity and sketching',
  big:'In factored form, each factor (x − r) gives a zero at x = r. The exponent on the factor is its multiplicity, and it tells you what the graph does at that zero. A polynomial of degree n has at most n zeros and at most n − 1 turning points.',
  how:['Find each zero and its multiplicity.','Multiplicity 1: the graph crosses the x-axis like a straight line.','Multiplicity 2: the graph touches the axis and turns back, like a parabola.','Multiplicity 3: the graph crosses but flattens out, like y = x^{3}.','Find the y-intercept (x = 0), use the end behaviour, and join the pieces smoothly.'],
  ex:{p:'Sketch f(x) = (x + 2)(x − 1)^{2}.',s:['Zeros: x = −2 (multiplicity 1, crosses) and x = 1 (multiplicity 2, touches).','y-intercept: f(0) = (2)(1) = 2.','Leading term x · x^{2} = x^{3}: odd and positive, so Q3 to Q1.','Start low on the left, cross at −2, rise through (0, 2), come down to touch at 1, then rise to the right.']},
@@ -797,7 +819,7 @@ MHF4U.LESSONS = [
  ex:{p:'Find the key features of f(x) = {2x − 1|x + 3}.',s:['Vertical asymptote: x = −3.','Horizontal asymptote: y = {2|1} = 2.','x-intercept: 2x − 1 = 0, so x = {1|2}.','y-intercept: f(0) = −{1|3}.','Test x = −2.9: f = {−6.8|0.1} = −68. The right branch drops toward −∞ near x = −3.']},
  watch:'The horizontal asymptote uses the x-coefficients, not the constants. For {4x + 1|2x − 6} it is y = 2.',
  check:{p:'For f(x) = {4x + 1|2x − 6}, the asymptotes are',o:['x = 3 and y = 2','x = −3 and y = 2','x = 6 and y = 4','x = 3 and y = −{1|6}'],a:0,why:'2x − 6 = 0 gives x = 3. The ratio of x-coefficients is {4|2} = 2.'}},
-{id:'u2-3',u:'u2',mx:["mx-hole-vs-va","mx-horizontal-asymptote"],t:'Holes, asymptotes and degree rules',
+{id:'u2-3',u:'u2',model:'hole',mx:["mx-hole-vs-va","mx-horizontal-asymptote"],t:'Holes, asymptotes and degree rules',
  big:'Always factor first. A factor that cancels makes a hole (one missing point). A zero of the denominator that remains makes a vertical asymptote. The degrees of the top and bottom decide the horizontal asymptote.',
  how:['Factor fully and write the restrictions from the original denominator.','Cancelled factor (x − a): hole at x = a. Get its y-value from the simplified function.','Remaining zeros of the denominator: vertical asymptotes.','Top degree smaller: y = 0. Equal degrees: ratio of leading coefficients. Top degree bigger: no horizontal asymptote.','Enrichment (ask your teacher if it is tested): if the top degree is one more than the bottom, divide to find an oblique asymptote.'],
  ex:{p:'Analyse f(x) = {x^{2} − 1|x^{2} + x − 2}.',s:['f(x) = {(x − 1)(x + 1)|(x − 1)(x + 2)}, with x ≠ 1 and x ≠ −2.','(x − 1) cancels: g(x) = {x + 1|x + 2}. g(1) = {2|3}, so the hole is at (1, {2|3}).','Vertical asymptote: x = −2.','Equal degrees: horizontal asymptote y = 1.']},
@@ -822,7 +844,7 @@ MHF4U.LESSONS = [
  watch:'Multiplying {x + 1|x − 2} ≤ 3 through by (x − 2) flips the answer for every x < 2.',
  check:{p:'Solve {x − 1|x + 4} < 0.',o:['x < −4 or x > 1','−4 < x < 1','−4 ≤ x ≤ 1','x > 1'],a:1,why:'Critical values −4 and 1. The fraction is negative between them. Neither endpoint counts: −4 makes it undefined and 1 makes it 0.'}},
 /* ---------- Unit 3 ---------- */
-{id:'u3-1',u:'u3',mx:["mx-radian-arc"],t:'Radians, arc length and angular velocity',
+{id:'u3-1',u:'u3',model:'radian',mx:["mx-radian-arc"],t:'Radians, arc length and angular velocity',
  big:'A radian is the angle that cuts off an arc exactly as long as the radius. Once around a circle is 2π radians, so π radians = 180°. Radians make arc length and speed formulas simple.',
  how:['Degrees to radians: multiply by {π|180}. Radians to degrees: multiply by {180|π}.','Arc length: a = rθ, with θ in radians.','Angular velocity: ω = {θ|t}, in radians per second (or minute).','One revolution is 2π radians, so n revolutions per minute is 2πn rad/min.'],
  ex:{p:'Convert 225° to radians. Then find the arc length on a circle of radius 8 cm for θ = {3π|4}.',s:['225 × {π|180} = {5π|4}.','a = rθ = 8 × {3π|4} = 6π ≈ 18.85 cm.']},
@@ -883,7 +905,7 @@ MHF4U.LESSONS = [
  ex:{p:'State the asymptote, y-intercept and range of y = 3(2)^{x} − 5.',s:['Asymptote: y = −5 (shifted down 5).','y-intercept: 3(1) − 5 = −2.','Range: y > −5.']},
  watch:'(−2)^{x} is not an exponential function. The base must be positive and not 1.',
  check:{p:'In a table, y is multiplied by 1.5 each time x increases by 1. What kind of function is it?',o:['linear','quadratic','exponential growth','exponential decay'],a:2,why:'A constant ratio greater than 1 means exponential growth with b = 1.5.'}},
-{id:'u4-2',u:'u4',t:'Logarithms',
+{id:'u4-2',u:'u4',model:'loginv',t:'Logarithms',
  big:'A logarithm answers the question "what exponent?". log_{2} 8 = 3 because 2^{3} = 8. The logarithm is the inverse of the exponential function.',
  how:['log_{b} x = y means exactly the same as b^{y} = x.','To evaluate without a calculator, write x as a power of b.','log x with no base means base 10.','Logs of 0 and of negative numbers are undefined.'],
  ex:{p:'Evaluate log_{2} 32, log_{3}({1|9}), log 0.001 and log_{4} 8.',s:['2^{5} = 32, so log_{2} 32 = 5.','3^{−2} = {1|9}, so log_{3}({1|9}) = −2.','10^{−3} = 0.001, so log 0.001 = −3.','4^{3/2} = (√4)^{3} = 8, so log_{4} 8 = {3|2}.']},
@@ -927,7 +949,7 @@ MHF4U.LESSONS = [
  ex:{p:'A town had 12 400 people in 2015 and 14 200 in 2023. Find the average rate of change.',s:['Change in population: 14 200 − 12 400 = 1800.','Change in time: 8 years.','Average rate = {1800|8} = 225 people per year.']},
  watch:'Subtract in the same order on the top and bottom.',
  check:{p:'For f(x) = x^{3}, what is the average rate of change on [1, 3]?',o:['13','26','9','8'],a:0,why:'{27 − 1|3 − 1} = {26|2} = 13.'}},
-{id:'u5-2',u:'u5',t:'Estimating the instantaneous rate of change',
+{id:'u5-2',u:'u5',model:'secant',t:'Estimating the instantaneous rate of change',
  big:'The instantaneous rate of change is how fast something is changing at one moment, like a speedometer reading. On a graph it is the slope of the tangent line. In MHF4U you estimate it with secant lines over very short intervals.',
  how:['Choose a very short interval around the point, such as [a − 0.01, a + 0.01] (centred) or [a, a + 0.001].','Calculate the secant slope on that interval.','Try a shorter interval to see what value the slopes are settling toward.','From a graph: draw the tangent line and find its slope from two points on it.','Write the answer with ≈ and units.'],
  ex:{p:'Estimate the instantaneous rate of change of f(x) = 2^{x} at x = 3.',s:['Centred interval [2.99, 3.01].','f(3.01) ≈ 8.0556 and f(2.99) ≈ 7.9447.','Slope ≈ {8.0556 − 7.9447|0.02} ≈ 5.55.','f is increasing at about 5.55 units per unit at x = 3.']},
@@ -1080,7 +1102,32 @@ MHF4U.WORKED = [
   p:'A cup of coffee cools according to T(t) = 20 + 70(0.9)^{t}, where T is in °C and t in minutes. (a) Find the average rate of change over the first 10 minutes. (b) Estimate the instantaneous rate of change at t = 5.',
   s:['T(0) = 20 + 70 = 90. T(10) = 20 + 70(0.9)^{10} ≈ 20 + 24.41 = 44.41.','(a) Average rate ≈ {44.41 − 90|10} ≈ −4.56 °C/min.','(b) Centred interval [4.99, 5.01]: T(5.01) ≈ 61.2908 and T(4.99) ≈ 61.3779.','Slope ≈ {61.2908 − 61.3779|0.02} ≈ −4.36 °C/min.','At 5 minutes the coffee is cooling at about 4.36 °C per minute. The negative sign means the temperature is falling.'],
   m:'Reporting a positive rate for a falling temperature. Leaving out units.',
-  tip:'Keep 4 decimal places in the middle of the calculation, because the differences are small.'}
+  tip:'Keep 4 decimal places in the middle of the calculation, because the differences are small.'},
+ {u:'u1',t:'Two unknown coefficients',
+  p:'When P(x) = 2x^{3} + ax^{2} + bx − 6 is divided by (x − 1) the remainder is 0. When it is divided by (x − 2) the remainder is 20. Find a and b, then find all real zeros of P(x).',
+  s:['Remainder Theorem: P(1) = 2 + a + b − 6 = 0, so a + b = 4.','P(2) = 16 + 4a + 2b − 6 = 20, so 4a + 2b = 10, which gives 2a + b = 5.','Subtract the equations: a = 1. Then b = 3, so P(x) = 2x^{3} + x^{2} + 3x − 6.','(x − 1) is a factor. Divide: P(x) = (x − 1)(2x^{2} + 3x + 6).','For 2x^{2} + 3x + 6, b^{2} − 4ac = 9 − 48 = −39 < 0, so it has no real zeros. The only real zero is x = 1.'],
+  m:'Using P(−1) for division by (x − 1). Stopping after finding a and b.',
+  tip:'Each remainder gives one equation, so two unknowns need two remainders.'},
+ {u:'u2',t:'Solve a rational equation and reject a root',
+  p:'Solve {x|x − 3} − {2|x + 1} = {12|x^{2} − 2x − 3}.',
+  s:['Factor the last denominator: x^{2} − 2x − 3 = (x − 3)(x + 1). Restrictions: x ≠ 3 and x ≠ −1.','Multiply every term by (x − 3)(x + 1): x(x + 1) − 2(x − 3) = 12.','x^{2} + x − 2x + 6 = 12, so x^{2} − x − 6 = 0.','(x − 3)(x + 2) = 0, so x = 3 or x = −2.','x = 3 breaks a restriction, so it is extraneous. The solution is x = −2.','Check: {−2|−5} − {2|−1} = 0.4 + 2 = 2.4, and {12|4 + 4 − 3} = {12|5} = 2.4. ✓'],
+  m:'Forgetting that −2(x − 3) = −2x + 6. Keeping x = 3 as an answer.',
+  tip:'Write the restrictions before you multiply. Then rejecting a root takes one glance.'},
+ {u:'u3',t:'Double and compound angles from one ratio',
+  p:'Given sin x = {3|5} with {π|2} < x < π, find exact values of sin 2x, cos 2x and cos(x − {π|3}).',
+  s:['x is in quadrant 2, so cos x is negative: cos x = −√(1 − {9|25}) = −{4|5}.','sin 2x = 2 sin x cos x = 2({3|5})(−{4|5}) = −{24|25}.','cos 2x = 1 − 2 sin^{2}x = 1 − {18|25} = {7|25}.','cos(x − {π|3}) = cos x cos {π|3} + sin x sin {π|3} = (−{4|5})({1|2}) + ({3|5})({√3|2}).','= {3√3 − 4|10} ≈ 0.120.'],
+  m:'Using cos x = +{4|5}. Doubling the ratio: sin 2x is not 2 sin x.',
+  tip:'Find the sign from the quadrant before you use any formula. Then check: (−{24|25})^{2} + ({7|25})^{2} = 1.'},
+ {u:'u4',w:1,t:'Word problem: sound levels',
+  p:'Sound level is L = 10 log({I|I_{0}}) decibels. (a) A concert is 110 dB and a conversation is 60 dB. How many times as intense is the concert? (b) One speaker plays at 85 dB. What is the level with two identical speakers?',
+  s:['(a) Subtract the levels: 110 − 60 = 10 log({I_{1}|I_{2}}), using the quotient law.','log({I_{1}|I_{2}}) = 5, so {I_{1}|I_{2}} = 10^{5}. The concert is 100 000 times as intense.','(b) Two speakers double the intensity: L = 10 log({2I|I_{0}}).','L = 10 log 2 + 10 log({I|I_{0}}) = 10 log 2 + 85.','L ≈ 3.01 + 85 ≈ 88.0 dB.'],
+  m:'Dividing the decibel levels (110 ÷ 60). Adding levels to get 170 dB.',
+  tip:'On a log scale, subtract levels to compare. A difference of 10 dB is a factor of 10.'},
+ {u:'u5',t:'Inverse of a transformed exponential',
+  p:'Find the inverse of f(x) = 3(2^{x−1}) + 4, and state the domain and range of f^{−1}.',
+  s:['Write y = 3(2^{x−1}) + 4, then swap: x = 3(2^{y−1}) + 4.','Subtract 4 and divide by 3: {x − 4|3} = 2^{y−1}.','Take log base 2: log_{2}({x − 4|3}) = y − 1.','f^{−1}(x) = log_{2}({x − 4|3}) + 1.','The range of f is y > 4, so the domain of f^{−1} is x > 4. Its range is all real numbers.','Check: f(3) = 3(4) + 4 = 16, and f^{−1}(16) = log_{2} 4 + 1 = 3. ✓'],
+  m:'Multiplying 3 × 2 to get 6^{x−1}. Taking the log before isolating the power.',
+  tip:'Undo the steps in reverse order: the last thing done to x is the first thing you undo.'}
 ];
 
 MHF4U.Q = [
@@ -1286,7 +1333,7 @@ MHF4U.Q = MHF4U.Q.concat([
  {id:'m207',u:'u2',c:'T',h2:1,w:1,t:'num',ind:1,p:'A 120 km trip takes T(v) = {120|v} hours at an average speed of v km/h. Estimate the instantaneous rate of change of T at v = 60, in hours per km/h. Include the sign.',ans:-1/30,tol:0.0005,n:'The question is about how fast the travel time changes, not about the travel time itself. The rate should be negative, because driving faster takes less time.',h:['Topic: instantaneous rate of change.','Method: use the slope of a very short secant around v = 60.','First step: evaluate T(59.99) and T(60.01).'],s:['T(60.01) = 1.999667 and T(59.99) = 2.000333.','Rate ≈ {1.999667 − 2.000333|0.02} = −0.0333.','At 60 km/h, each extra 1 km/h saves about 0.033 h (2 minutes).']},
  {id:'m208',u:'u2',c:'T',h2:1,t:'num',ind:1,p:'The graph of f(x) = {ax + 3|2x − b} gets arbitrarily close to the vertical line x = 4 and, far to the left and right, to the horizontal line y = 3. Where does it cross the y-axis? (Give the y-value.)',ans:-0.375,tol:0.002,n:'The two lines are the asymptotes, described without the word. Each one fixes one unknown, and only then can you answer the question actually asked.',h:['Topic: asymptotes of rational functions.','Method: vertical line from the zero of the denominator, horizontal line from the ratio of leading coefficients, then f(0).','First step: set the denominator to zero at x = 4.'],s:['2(4) − b = 0, so b = 8.','{a|2} = 3, so a = 6.','f(0) = {3|−8} = −0.375.']},
  {id:'m209',u:'u2',c:'T',h2:1,w:1,t:'num',p:'Pipe A alone fills a tank in 6 hours. Pipes A and B together fill it in 4 hours. How many hours would pipe B take alone?',ans:12,un:'h',h:'Add the rates: {1|6} + {1|t} = {1|4}.',s:['Rates add: {1|6} + {1|t} = {1|4}.','{1|t} = {1|4} − {1|6} = {3 − 2|12} = {1|12}.','t = 12 hours.']},
- {id:'m210',u:'u2',c:'T',h2:1,t:'mc',p:'Which function has a hole at x = 1 and a vertical asymptote at x = −3?',o:['y = {x − 1|(x − 1)(x + 3)}','y = {x + 3|(x − 1)(x + 3)}','y = {(x − 1)(x + 3)|x + 3}','y = {x − 1|x + 3}'],a:0,h:'A hole comes from a factor that cancels; an asymptote comes from a factor left in the denominator.',s:['y = {x − 1|(x − 1)(x + 3)}: the factor x − 1 cancels, so there is a hole at x = 1.','x + 3 remains in the denominator, so there is a VA at x = −3.']},
+ {id:'m210',u:'u2',c:'T',h2:1,t:'mc',p:'Which function has a hole at x = 2 and a vertical asymptote at x = −5?',o:['y = {x − 2|(x − 2)(x + 5)}','y = {x + 5|(x − 2)(x + 5)}','y = {(x − 2)(x + 5)|x + 5}','y = {x − 2|x + 5}'],a:0,h:'A hole comes from a factor that cancels; an asymptote comes from a factor left in the denominator.',s:['y = {x − 2|(x − 2)(x + 5)}: the factor x − 2 cancels, so there is a hole at x = 2.','x + 5 remains in the denominator, so there is a VA at x = −5.']},
  {id:'m211',u:'u2',c:'T',h2:1,w:1,t:'num',ind:1,p:'Brine is pumped into a tank, and the salt concentration after t minutes is c(t) = {30t|200 + t} g/L. After how many minutes has the concentration reached two thirds of the value it approaches in the long run?',ans:400,un:'min',n:'The target concentration is not given. The long-run value is the horizontal asymptote, so read that first.',h:['Topic: rational functions in context.','Method: find the horizontal asymptote, take two thirds of it, then solve c(t) equal to that value.','First step: what does c(t) approach as t grows very large?'],s:['As t → ∞, c(t) → 30 g/L.','Two thirds of 30 is 20 g/L, so {30t|200 + t} = 20.','30t = 4000 + 20t, so t = 400 minutes.']},
  {id:'m212',u:'u2',c:'C',h2:1,t:'write',p:'Explain why the graph of a rational function can cross its horizontal asymptote, but can never cross a vertical asymptote.',model:'A horizontal asymptote describes end behaviour: it tells us the value y approaches as x → ±∞. For moderate x-values, nothing stops the function from equalling that y-value, so the graph can cross it (for example, solve f(x) = the HA value and get a real solution). A vertical asymptote occurs at an x-value where the denominator is zero and the numerator is not, so the function is undefined there. There is no point on the graph with that x-value, so the graph can never touch or cross the vertical line.',chk:['States the HA describes behaviour only as x → ±∞','States the function can equal the HA value at a finite x (crossing is possible)','States the function is undefined where the denominator is zero','Concludes no point exists on the VA, so it cannot be crossed']},
 /* Unit 3: Trigonometric Functions */
@@ -1314,7 +1361,7 @@ MHF4U.Q = MHF4U.Q.concat([
  {id:'m409',u:'u4',c:'T',h2:1,t:'num',p:'Given log 2 = 0.3010 and log 3 = 0.4771, find log 72 without a calculator.',ans:1.8572,tol:0.0005,h:'72 = 2^{3} × 3^{2}. Use the product and power laws.',s:['log 72 = log(2^{3} · 3^{2}) = 3 log 2 + 2 log 3.','= 3(0.3010) + 2(0.4771) = 0.9030 + 0.9542 = 1.8572.']},
  {id:'m410',u:'u4',c:'T',h2:1,t:'num',ind:1,p:'The graph of y = log_{2} x is reflected in the x-axis, then moved 3 units left and 1 unit up. Where does the new graph cross the x-axis? (Give the x-value.)',ans:-1,n:'No equation is given. Write one from the transformations first; each move changes a specific part of the function.',h:['Topic: transformations of logarithmic functions.','Method: build the equation, then set y = 0.','First step: reflection gives a negative sign in front; left 3 changes the argument.'],s:['The new function is y = −log_{2}(x + 3) + 1.','Setting y = 0 gives log_{2}(x + 3) = 1.','x + 3 = 2, so x = −1.']},
  {id:'m411',u:'u4',c:'T',h2:1,w:1,t:'num',ind:1,p:'A town\'s population, in thousands, is modelled by P(t) = 2 · 3^{t − 1} + 4, where t is in decades. After how many decades does the model give 58 000 people?',ans:4,n:'The population is given in people but the model works in thousands. You are solving for the input, which is the inverse of the usual substitution.',h:['Topic: exponential models.','Method: set P(t) equal to the value in thousands, isolate the power and match bases.','First step: what value of P stands for 58 000 people?'],s:['2 · 3^{t − 1} + 4 = 58, so 3^{t − 1} = 27 = 3^{3}.','t − 1 = 3.','t = 4 decades.']},
- {id:'m412',u:'u4',c:'C',h2:1,t:'write',p:'Explain why log_{b} x is undefined for x ≤ 0 (with b > 0, b ≠ 1). Then use this to explain why the domain of y = log(x^{2} − 9) is x < −3 or x > 3.',model:'log_{b} x asks "what exponent on b gives x?". With a positive base, b^{y} is positive for every real exponent y, so no exponent can produce 0 or a negative number. That is why the logarithm of a value ≤ 0 is undefined. For y = log(x² − 9), the argument must be positive: x² − 9 > 0, so (x − 3)(x + 3) > 0. This product is positive when both factors have the same sign, which happens when x < −3 or x > 3. Between −3 and 3 (inclusive) the argument is zero or negative, so the function is undefined there.',chk:['Interprets log_b x as the exponent on b that gives x','States b^y is always positive for b > 0','Sets the argument x² − 9 > 0','Solves to x < −3 or x > 3 with a reason (sign analysis)']},
+ {id:'m412',u:'u4',c:'C',h2:1,t:'write',p:'Explain why log_{b} x is undefined for x ≤ 0 (with b > 0, b ≠ 1). Then use this to explain why the domain of y = log(x^{2} − 9) is x < −3 or x > 3.',model:'log_{b} x asks "what exponent on b gives x?". With a positive base, b^{y} is positive for every real exponent y, so no exponent can produce 0 or a negative number. That is why the logarithm of a value ≤ 0 is undefined. For y = log(x² − 9), the argument must be positive: x² − 9 > 0, so (x − 3)(x + 3) > 0. This product is positive when both factors have the same sign, which happens when x < −3 or x > 3. Between −3 and 3 (inclusive) the argument is zero or negative, so the function is undefined there.',chk:['Interprets log_b x as the exponent on b that gives x','States b^{y} is always positive for b > 0','Sets the argument x² − 9 > 0','Solves to x < −3 or x > 3 with a reason (sign analysis)']},
 /* Unit 5: Characteristics of Functions */
  {id:'m501',u:'u5',c:'T',h2:1,t:'num',ind:1,p:'A line is drawn through the two points on the graph of y = x^{3} − 2x where x = 1 and x = 3. What is the slope of this line?',ans:11,n:'No y-values are given and the line is not named. It is the secant, and its slope is the average rate of change over the interval.',h:['Topic: average rate of change.','Method: find both y-values, then divide the change in y by the change in x.','First step: evaluate the function at x = 1 and x = 3.'],s:['At x = 3: y = 21. At x = 1: y = −1.','Slope = {21 − (−1)|3 − 1}.','The slope is 11.']},
  {id:'m502',u:'u5',c:'T',h2:1,w:1,t:'num',ind:1,p:'The volume of water in a tank after t minutes is V(t) = t^{3} − 2t + 50 litres. Estimate how fast the volume is increasing at exactly t = 2, in L/min.',ans:10,tol:0.05,un:'L/min',n:'"How fast at exactly t = 2" is an instantaneous rate, not the volume at t = 2 and not an average from the start. Use a very short interval around 2.',h:['Topic: instantaneous rate of change.','Method: find the slope of a secant on a tiny interval centred at t = 2.','First step: evaluate V(1.999) and V(2.001).'],s:['V(2.001) = 54.010006 and V(1.999) = 53.990006.','Rate ≈ {54.010006 − 53.990006|0.002}.','The volume is increasing at about 10 L/min.']},
@@ -2585,7 +2632,14 @@ function plain(s){ return String(s).replace(/\^\{([^}]*)\}/g,'^$1').replace(/_\{
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2600); }
 function fmtDate(ts){ return new Date(ts).toLocaleDateString("en-CA",{month:"short",day:"numeric"}) + " · " + new Date(ts).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit"}); }
 function fmtDur(sec){ const m = Math.floor(sec/60), s = sec%60; return m + ":" + String(s).padStart(2,"0"); }
-function fmtN(v){ const r = Math.round(v*100)/100; return String(r).replace("-","−"); }
+/* 2 decimals; small answers keep 3 significant digits (scientific form below 0.001) so 0.005 never shows as 0.01 */
+function fmtN(v){
+  if (v && Math.abs(v) < 0.0995){
+    const [m, e] = v.toExponential(2).split("e");
+    return (Math.abs(v) >= 0.001 ? String(+v.toPrecision(3)) : +m + " × 10" + String(+e).replace(/./g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] || "⁻")).replace("-", "−");
+  }
+  const r = Math.round(v*100)/100; return String(r).replace("-","−");
+}
 /* Ontario achievement levels; top marks = Level 4 (80%+) */
 function pctClass(p){ return p >= 80 ? "good" : p >= 65 ? "mid" : "low"; }
 function barCls(p){ return p >= 80 ? "" : p >= 65 ? "warn" : "low"; }
@@ -3285,10 +3339,10 @@ function guidedHTML(){
     <div class="card" style="padding:14px;margin-top:12px">
       <div class="qtext m">${M(g.p)}</div>
       ${g.steps.map((s, i) => i < st.step
-        ? `<div class="gd-step done"><b>Step ${i + 1} ✔</b> <span class="m">${M(s.q)}</span><div class="why m">→ <b class="mono">${esc(st.vals[i])}</b>${s.un ? " " + esc(s.un) : ""} · ${M(s.why)}</div></div>`
+        ? `<div class="gd-step done"><b>Step ${i + 1} ✔</b> <span class="m">${M(s.q)}</span><div class="why m">→ <b class="mono">${esc(st.vals[i])}</b>${s.un ? " " + M(s.un) : ""} · ${M(s.why)}</div></div>`
         : i === st.step
         ? `<div class="gd-step cur"><b>Step ${i + 1} of ${g.steps.length}</b> <span class="m">${M(s.q)}</span>
-            <div class="gd-row"><input id="gd-in" class="field mono" inputmode="decimal" autocomplete="off" aria-label="Answer for step ${i + 1}" style="width:150px">${s.un ? `<span>${esc(s.un)}</span>` : ""}<button class="btn primary" id="gd-check">Check</button>${st.wrong >= 2 ? `<button class="btn ghost" id="gd-show">Show me</button>` : ""}</div>
+            <div class="gd-row"><input id="gd-in" class="field mono" inputmode="decimal" autocomplete="off" aria-label="Answer for step ${i + 1}" style="width:150px">${s.un ? `<span>${M(s.un)}</span>` : ""}<button class="btn primary" id="gd-check">Check</button>${st.wrong >= 2 ? `<button class="btn ghost" id="gd-show">Show me</button>` : ""}</div>
             ${st.wrong ? `<div class="explain bad" style="margin-top:8px"><b>Not yet${st.wrong >= 2 ? " (try once more or select Show me)" : ""}.</b> <span class="m">💡 ${M(s.h)}</span></div>` : ""}</div>`
         : `<div class="gd-step" style="opacity:.45"><b>Step ${i + 1}</b> 🔒</div>`).join("")}
       ${fin ? `<div class="explain good celebrate"><b>Solved! 🎉</b> ${st.miss ? `You needed help on ${st.miss} step${st.miss === 1 ? "" : "s"}. Redo it tomorrow from memory to lock it in.` : "Every step right on the first go."}</div>
@@ -3311,8 +3365,8 @@ function wireGuided(){
 }
 
 /* ================= interactive models (loaded from models.js) ================= */
-const MODEL_LIST = [["ferris", "🎡 Ferris wheel: when is it high?"]];
-let modelSel = "ferris", modelsMod = null;
+const MODEL_LIST = [["zeros", "📈 Zeros & multiplicity"], ["hole", "🕳️ Hole or asymptote?"], ["radian", "📏 What is a radian?"], ["loginv", "🪞 Exponential & log mirror"], ["secant", "🎯 Secant to tangent"], ["ferris", "🎡 Ferris wheel: when is it high?"]];
+let modelSel = "zeros", modelsMod = null;
 let modelBumpAt = 0;
 function mountModels(){
   if (!adminMode && views.querySelector("[data-model]") && Date.now() - modelBumpAt > 60000){ modelBumpAt = Date.now(); LMUsage.bump(store, "model"); persist(); }
@@ -3414,7 +3468,7 @@ function answerBody(item, showFeedback, st){
   }
   if (q.t === "num"){
     const locked = showFeedback;
-    return `<div class="numwrap"><label for="num-in" class="note">Your answer${q.un ? " (" + esc(q.un) + ")" : ""} · accepts forms like 2.5, −3/4, 5pi/6, 2sqrt(3)</label>
+    return `<div class="numwrap"><label for="num-in" class="note">Your answer${q.un ? " (" + M(q.un) + ")" : ""} · accepts forms like 2.5, −3/4, 5pi/6, 2sqrt(3)</label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="num-in" class="field mono" type="text" autocomplete="off" spellcheck="false" value="${esc(item.val)}" ${locked ? "disabled" : ""} style="flex:1;min-width:160px;font-size:1.05rem">
       ${locked ? "" : `<button class="btn primary" id="btn-numcheck" style="padding:10px 18px">${st.kind === "quiz" ? "Check" : (item.answered ? "Update answer" : "Save answer")}</button>`}</div>
       ${item.answered && st.kind === "mock" ? `<p class="note" style="margin-top:6px">Saved: <b class="mono">${esc(item.val)}</b></p>` : ""}
@@ -3423,7 +3477,7 @@ function answerBody(item, showFeedback, st){
   // written (Communication): self-check against a model answer
   return `<textarea id="wr-in" class="field" rows="5" placeholder="Write your explanation here first, in full sentences." ${item.answered ? "disabled" : ""}>${esc(item.val)}</textarea>
     ${item.answered ? `<div class="explain good"><b>Model answer</b><br><span class="m">${M(q.model)}</span></div>
-      <div style="margin-top:10px"><b style="font-size:.9rem">Tick what your answer included:</b>${q.chk.map((c, i) => `<label class="chk"><input type="checkbox" data-chk="${i}" ${item.chk[i] ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>`
+      <div style="margin-top:10px"><b style="font-size:.9rem">Tick what your answer included:</b>${q.chk.map((c, i) => `<label class="chk"><input type="checkbox" data-chk="${i}" ${item.chk[i] ? "checked" : ""}> <span class="m">${M(c)}</span></label>`).join("")}</div>`
       : `<div style="margin-top:10px"><button class="btn primary" id="btn-model">Show model answer</button></div>`}`;
 }
 function renderQuestion(){
@@ -3564,7 +3618,7 @@ function renderResults(a, st){
     const q = it.q;
     let yours, right;
     if (q.t === "mc"){ yours = it.sel !== null ? M(q.o[it.order[it.sel]]) : "—"; right = M(q.o[q.a]); }
-    else if (q.t === "num"){ yours = it.val ? esc(it.val) : "—"; right = (Number.isInteger(q.ans) ? fmtN(q.ans) : "≈ " + fmtN(q.ans)) + (q.un ? " " + esc(q.un) : ""); }
+    else if (q.t === "num"){ yours = it.val ? esc(it.val) : "—"; right = (Number.isInteger(q.ans) ? fmtN(q.ans) : "≈ " + fmtN(q.ans)) + (q.un ? " " + M(q.un) : ""); }
     else { yours = it.val ? esc(it.val) : "—"; right = "see model answer"; }
     return `<div class="review-item ${it.correct ? "right" : ""}">
       <div class="rq m">${i + 1}. ${M(q.p)}</div>
@@ -3720,7 +3774,7 @@ function lessonHTML(l){
 }
 function workedHTML(w, i){
   const n = workedShown[i] || 0, done = n >= w.s.length;
-  return `<div class="worked" id="wk${i}"><p style="font-weight:700;color:var(--teal-deep)">${w.w ? "🧩 " : ""}${esc(w.t)}</p><p class="m" style="margin-top:4px">${M(w.p)}</p>
+  return `<div class="worked" id="wk${i}"><p style="font-weight:700;color:var(--teal-deep)">${w.w ? "🧩 " : ""}${M(w.t)}</p><p class="m" style="margin-top:4px">${M(w.p)}</p>
     <ol class="steps">${w.s.slice(0, n).map(s => `<li class="m">${M(s)}</li>`).join("")}</ol>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${done ? "" : `<button class="btn primary" data-wn="${i}" style="padding:7px 14px">Show step ${n + 1} of ${w.s.length}</button><button class="btn soft" data-wa="${i}" style="padding:7px 14px">Show all</button>`}${n ? `<button class="btn soft" data-wr="${i}" style="padding:7px 14px">Hide steps</button>` : ""}</div>
     ${done ? `<div class="explain bad"><b>Common mistakes.</b> <span class="m">${M(w.m)}</span></div><div class="explain good"><b>Test tip.</b> <span class="m">${M(w.tip)}</span></div>` : ""}</div>`;
@@ -3935,7 +3989,7 @@ function curve(f, x0, x1, sx, sy, ymin, ymax, breaks){
   return d;
 }
 const clipDef = (id, g, o) => `<defs><clipPath id="${id}"><rect x="${g.pad}" y="10" width="${o.W - g.pad - 10}" height="${o.H - g.pad - 10}"/></clipPath></defs>`;
-const statsHtml = rows => `<div class="factgrid">${rows.map(x => `<div class="fact"><b>${x[0]}</b><br><span class="m">${M(x[1])}</span></div>`).join("")}</div>`;
+const statsHtml = rows => `<div class="factgrid">${rows.map(x => `<div class="fact"><b>${M(x[0])}</b><br><span class="m">${M(x[1])}</span></div>`).join("")}</div>`;
 function sliders(defs){ return `<div class="toolgrid">${defs.map(d => `<label for="${d.id}">${d.l} <span id="v${d.id}" class="mono"></span><input type="range" id="${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.v}"></label>`).join("")}</div>`; }
 
 /* unit circle */

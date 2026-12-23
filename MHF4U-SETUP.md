@@ -54,7 +54,7 @@ All MHF4U content is in the `MHF4U` object inside `MHF4U/index.html`:
   show when the rider is above that height and for how long. **Lesson film**: lesson 4.4 carries a silent chalkboard
   film on log(ab) = log a + log b (file `MHF4U/media/logs.mp4`, source `films/chalk/`), shown with the same
   `vid:{f,alt,desc}` pattern as SCH4U.
-- 15 worked examples, a formula sheet, a glossary and an 8-week plan.
+- 20 worked examples, a formula sheet, a 46-term glossary, six interactive models shown inside lessons and an 8-week plan.
 
 ## Adding courses
 

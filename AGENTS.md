@@ -43,3 +43,7 @@ Build MathTest Trail as a LogicManse-branded study product that helps students u
 4. Update the root catalogue, course access/enrolment flow, and privacy disclosures as needed.
 5. Include the shared Mistake Clinic (`/clinic.js`): add a card set for the course, tag its practice questions, and wire the adapter, so the self-learning loop works the same in every course (see `docs/MISTAKE-CLINIC.md`).
 6. Describe clearly what is implemented versus planned; do not claim a learning feature exists until it is present in the course.
+
+## MPT and LMCA questions
+
+Every question in the MPT and LMCA banks needs a hint: put `h:'…'` on the question, or add it to `HINTS` in the course's `course.js`. Then update the displayed counts and run `node scripts/audit-course-content.mjs` and `node scripts/test-prep-kit.mjs`. See `docs/PREP-KIT.md`.
