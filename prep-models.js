@@ -20,6 +20,9 @@ export function salePrice(price, off, tax) { const sale = price * (1 - off / 100
 export function markupMargin(cost, price) { const profit = price - cost; return { profit, markup: 100 * profit / cost, margin: 100 * profit / price }; }
 export function boxArea(l, w, h, lid) { return 2 * (l * h + w * h) + l * w * (lid ? 2 : 1); }
 
+export function crew(people, hours, now) { const work = people * hours; return { work, time: work / now, direct: hours * now / people }; }
+export function can(r, h) { const base = 3.14 * r * r, side = 2 * 3.14 * r * h; return { base, side, volume: base * h, area: side + 2 * base }; }
+
 /* ---------------- helpers ---------------- */
 let uid = 0;
 const slider = (id, label, min, max, step, v, un) => `<label>${label}: <output data-o="${id}">${num(v)}</output>${un || ""}<input data-i="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
@@ -178,6 +181,31 @@ function backwards(el) {
       return { svg: g, title: `${s} times ${k} plus ${b} is ${end}, and the steps undone`, text: `Forwards: ${s} × ${k} + ${b} = ${end}. Backwards: ${end} − ${b} = ${mid}, then ${mid} ÷ ${k} = <b>${s}</b>. As an equation: ${k}x + ${b} = ${end}, so x = ${s}.<br>🔍 Undoing in the wrong order gives ${end} ÷ ${k} − ${b} = ${num(end / k - b)}, which fails the check.` };
     } });
 }
+/* ---------------- inverse proportion: the same job shared by more or fewer people ---------------- */
+function inverse(el) {
+  model(el, {
+    intro: "Each square is one hour of work for one person. Change the size of the crew: the <b>number of squares never changes</b>, only how they are shared.",
+    controls: slider("p", "Usual crew", 2, 6, 1, 4, " people") + slider("t", "Usual time", 2, 8, 1, 6, " h") + slider("n", "Crew today", 1, 8, 1, 3, " people"), view: [380, 210],
+    draw: ({ p, t, n }) => {
+      const { work, time, direct } = crew(p, t, n), u = Math.min(300 / Math.max(t, time), 20), hrs = v => num(v) + (r2(v) === 1 ? " hour" : " hours"), about = Number.isInteger(r2(time)) || r2(time) === time ? "=" : "≈";
+      const block = (y, rows, len, c, rh) => { let g = ""; for (let i = 0; i < rows; i++) for (let k = 0; k < len; k++) { const w = Math.min(1, len - k); if (w > 1e-9) g += `<rect x="${r2(60 + k * u)}" y="${r2(y + i * rh)}" width="${r2(w * u)}" height="${rh}" style="fill:var(--${c});fill-opacity:.5;stroke:var(--ink-soft);stroke-width:.7"/>`; } return g; };
+      const g = T(52, 14 + p * 6.5, p + " ppl", "mdl-lbl b", "end") + block(10, p, t, "gold", 13) + T(66 + t * u, 14 + p * 6.5, num(t) + " h", "mdl-lbl b", "start")
+        + T(52, 104 + n * 6, n + " ppl", "mdl-lbl b", "end") + block(100, n, time, "teal", 12) + T(66 + time * u, 104 + n * 6, num(time) + " h", "mdl-lbl b", "start");
+      return { svg: g, title: `${p} people for ${t} hours and ${n} people for ${num(time)} hours, both ${work} person-hours`, text: `The job is ${p} × ${t} = <b>${work} person-hours</b>. With ${n} ${n === 1 ? "person" : "people"}: ${work} ÷ ${n} ${about} <b>${hrs(time)}</b>.<br>🔍 ` + (n === p ? "Same crew, same time. Move the last slider." : `Scaling both the same way would give ${hrs(direct)}. That can't be right: ${n > p ? "more people should finish sooner" : "fewer people should take longer"}.`) };
+    } });
+}
+/* ---------------- cylinder: unrolled into a rectangle and two circles ---------------- */
+function cylinder(el) {
+  model(el, {
+    intro: "Unroll the can. The side becomes a rectangle, and its length is the <b>distance around the circle</b>.",
+    controls: slider("r", "Radius", 1, 6, 1, 3, " cm") + slider("h", "Height", 2, 12, 1, 10, " cm"), view: [380, 240],
+    draw: ({ r, h }) => {
+      const { base, side, volume, area } = can(r, h), len = 2 * 3.14 * r, u = Math.min(340 / len, 196 / (h + 4 * r)), w = len * u, H = h * u, R = r * u, x0 = 190 - w / 2, y0 = 8 + 2 * R;
+      const circ = cy => `<circle cx="190" cy="${r2(cy)}" r="${r2(R)}" style="fill:var(--gold);fill-opacity:.5;stroke:var(--ink-soft)"/>`;
+      const g = `<rect x="${r2(x0)}" y="${r2(y0)}" width="${r2(w)}" height="${r2(H)}" style="fill:var(--teal);fill-opacity:.4;stroke:var(--ink-soft)"/>` + circ(y0 - R) + circ(y0 + H + R) + T(190, y0 + H / 2 + 4, `${num(len)} cm × ${h} cm`, "mdl-lbl b") + T(190, 234, `radius ${r} cm, height ${h} cm`);
+      return { svg: g, title: `Net of a cylinder with radius ${r} cm and height ${h} cm`, text: `Using π ≈ 3.14. Side: ${num(len)} × ${h} = ${num(side)} cm². Two circles: 2 × ${num(base)} = ${num(2 * base)} cm². Surface area: <b>${num(area)} cm²</b>. Volume: ${num(base)} × ${h} = <b>${num(volume)} cm³</b>.<br>🔍 Mixing up diameter and radius would give a volume of ${num(can(2 * r, h).volume)} cm³, 4 times too big.` };
+    } });
+}
 /* ---------------- 11. sort assessment examples ---------------- */
 const SORT = [
   ["An exit ticket shows half the class mixes up area and perimeter, so the teacher plans a mini-lesson for tomorrow.", 0, "The teacher uses evidence to decide the next teaching step."],
@@ -203,7 +231,7 @@ function sort(el) {
   };
   draw(false);
 }
-export const MODELS = { numline, fracadd, line, centre: centreModel, chance, discount, pythag, markup, solid, backwards, sort };
+export const MODELS = { numline, fracadd, line, centre: centreModel, chance, discount, pythag, markup, solid, backwards, sort, inverse, cylinder };
 
 /* ---------------- concept maps (same look as the unit courses) ---------------- */
 // map: { n: [[id, "label\nsecond line", column 0–2, row, lessonId]], e: [[from, to, label]] }

@@ -25,9 +25,9 @@ Measurement, Patterning & Algebra, Data Management & Probability, Commercial & F
 same engine. Not affiliated with or endorsed by Lakehead University. The real assessment is confirmed (per
 Lakehead's own "Making Sense of the MCA" materials) to be 15 open-response questions worth 3 marks each
 (45 marks total), 2 hours, no calculator or formula sheet, with manipulatives provided and a 75% pass line —
-this app has original multiple-choice questions for quick self-checking and 25 original written questions with a
+this app has original multiple-choice questions for quick self-checking and 27 original written questions with a
 3-mark self-marking checklist and a 15-question written simulation. None of them is a copy of an official question.
-It also has 24 lessons, 10 worked examples, guided problems, interactive models, flashcards and a Challenge level. Five short chalkboard films in the Study Hub (fractions, percents,
+It also has 27 lessons, 11 worked examples, guided problems, interactive models, flashcards and a Challenge level. Five short chalkboard films in the Study Hub (fractions, percents,
 working backwards, the mean and outliers, markup vs margin) take on common mistakes, and a percent slider shows why +50% then −50% does not return to the start; source in [films/chalk/](films/chalk/README.md).
 
 **Grade 12 University Chemistry (SCH4U):** https://mathtest.logicmanse.ca/SCH4U/. Same engine, sign-in and
@@ -110,8 +110,8 @@ Financial Literacy 26 · Pedagogy 48) that feeds quizzes and mocks, plus 24 Chal
 
 Questions are written for this app — official EQAO practice questions stay on [mathproficiencytest.ca](https://mathproficiencytest.ca), where the Study Hub links to them.
 
-184 original questions for LMCA, covering Grade 6/7-level Ontario elementary math across Lakehead's
-five named strands: a 139-question bank, 20 Challenge questions and 25 written questions. Its Study Hub includes an interactive equal-parts fraction
+195 original questions for LMCA, covering Grade 6/7-level Ontario elementary math across Lakehead's
+five named strands: a 148-question bank, 20 Challenge questions and 27 written questions. Its Study Hub includes an interactive equal-parts fraction
 model and written-response strategies to support the real assessment format.
 
 The MHF4U and SCH4U banks contain 337 and 386 questions, respectively, balanced across their five in-app
