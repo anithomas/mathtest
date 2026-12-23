@@ -1,6 +1,7 @@
 /* MHF4U interactive models (zeros and multiplicity, holes and asymptotes, radians, exponential and log inverses, secant
    slopes, Ferris wheel) and unit concept maps. Self-contained (plain SVG + DOM, no dependencies); the course page loads
    this with a dynamic import and calls mountAll(root) after rendering the Study Hub. More graphs live in the Tools tab. */
+import { addPlay } from "../motion.js";
 
 /* ---------------- Ferris wheel: when is the rider above a height? ---------------- */
 const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
@@ -286,6 +287,6 @@ function nameControls(el){
   });
 }
 export function mountAll(root){
-  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); addPlay(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }

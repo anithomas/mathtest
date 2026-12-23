@@ -33,7 +33,7 @@ if (!part) {
   process.exit(failures.length ? 1 : 0);
 }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+const TYPES = { '.vtt': 'text/vtt', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   let file = path.normalize(path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
   if (file.endsWith(path.sep)) file += 'index.html';
@@ -70,7 +70,10 @@ async function open(viewport) {
   return page;
 }
 const tab = (page, v) => page.click(`nav.tabs [data-view="${v}"]`);
-const shot = async (page, name) => { if (shots) await page.screenshot({ path: path.join(shots, `${id}-${name}.png`), fullPage: true }); };
+const shot = async (page, name, sel) => { // the whole page, or one section: a page with every unit open is too tall to look at
+  if (!shots) return; const file = { path: path.join(shots, `${id}-${name}.png`) };
+  if (sel) await page.locator(sel).first().screenshot(file); else await page.screenshot({ ...file, fullPage: true });
+};
 const noSideways = async page => { const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (over > 1) fail(`page scrolls sideways by ${over}px`); };
 const badText = async (page, sel) => { // a text piece that is only "undefined" is a bug; "the slope is undefined" is maths
   const t = await page.locator(sel).first().innerText(), m = t.match(/\bNaN\b|\[object|[^\n]{0,40}[\^_]\{[^\n]{0,20}/);
@@ -94,6 +97,17 @@ const exercise = async (scope, label) => { // move every control to both ends an
   for (const c of await box.locator('input[type=checkbox]').all()) { controls++; await c.click(); changed ||= (await box.innerHTML()) !== before; await badText(page, scope); }
   for (const c of await box.locator('select').all()) { controls++; for (const v of await c.locator('option').evaluateAll(o => o.map(x => x.value))) { await c.selectOption(v); changed ||= (await box.innerHTML()) !== before; await badText(page, scope); } }
   const buttons = await box.locator('button').count(); for (let i = 0; i < buttons; i++) { controls++; const b = box.locator('button').nth(i); if (await b.count() && await b.isEnabled()) { await b.click(); changed ||= (await box.innerHTML()) !== before; await badText(page, scope); } }
+  if (await box.locator('.mdl-play').count()) { // Play must move the picture by itself, and Pause must stop it
+    const play = box.locator('.mdl-play'), picture = () => box.evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('.mdl-play').forEach(b => b.remove()); return c.innerHTML; });
+    await page.emulateMedia({ reducedMotion: 'no-preference' }); await box.locator('input[type=range]').evaluateAll(els => els.forEach(e => { e.value = e.min; e.dispatchEvent(new Event('input', { bubbles: true })); }));
+    if (/Pause/.test(await play.innerText())) await play.click();
+    await play.click(); const from = await picture(); let moved = false;
+    for (let i = 0; i < 25 && !moved; i++) { await page.waitForTimeout(80); moved = (await picture()) !== from; }
+    if (!moved) fail(`${label}: Play does not move anything`);
+    if (/Pause/.test(await play.innerText())) await play.click();
+    const still = await picture(); await page.waitForTimeout(150); if ((await picture()) !== still) fail(`${label}: Pause does not stop it`);
+    await badText(page, scope); await page.emulateMedia({ reducedMotion: 'reduce' });
+  }
   if (!controls && !(await box.locator('input').count())) fail(`${label} has nothing to interact with`); else if (controls && !changed) fail(`${label} does not respond to its controls`);
   const unnamed = await box.locator('input,select').evaluateAll(els => els.filter(e => !e.labels?.length && !e.getAttribute('aria-label')).length); if (unnamed) fail(`${label}: ${unnamed} control(s) have no name for a screen reader (inside a label that holds an <output> first, the label names the output: add aria-label)`);
   for (const s of await box.locator('svg').all()) if (!(await s.evaluate(e => e.getAttribute('aria-hidden') === 'true' || !!e.querySelector('title') || !!e.getAttribute('aria-label') || !!e.closest('[role=img]')))) fail(`${label}: a drawing has no text title`);
@@ -110,12 +124,13 @@ else if (part === 'study') {
     else { await page.locator(`[data-sec="${u}"] .cm-node`).first().focus(); await page.keyboard.press('Enter'); }
     for (const b of await page.locator(`[data-sec="${u}"] [data-wa]`).evaluateAll(b => b.map(x => x.dataset.wa))) await page.click(`[data-wa="${b}"]`);
     for (const m of await page.locator(`[data-sec="${u}"] [data-model]`).evaluateAll(e => e.map(x => x.dataset.model))) await exercise(`[data-sec="${u}"] [data-model="${m}"]`, `in-lesson model "${m}"`);
-    await shot(page, `unit-${u}`);
+    if (!(await page.locator(`[data-sec="${u}"]`).locator('video, .mdl-play, [data-moves]').count())) fail('nothing in this unit moves: add a film or a model with a Play button');
+    await shot(page, `unit-${u}`, `[data-sec="${u}"]`);
   });
   await step('lesson quick check', async () => { await openSec(data.units[0]); await page.locator('[data-lc]').first().click(); if (!(await page.locator('.qcheck .explain').count())) fail('no feedback after answering'); });
   await step('mark lesson done', async () => { await page.locator('[data-ldone]').first().click(); });
-  await step('interactive models', async () => { if (!(await openSec('models'))) return; for (const k of await page.locator('[data-msel]').evaluateAll(b => b.map(x => x.dataset.msel))) { where = `model ${k}`; await page.click(`[data-msel="${k}"]`); await page.waitForTimeout(120); await exercise(`[data-sec="models"] [data-model="${k}"]`, k); await shot(page, `model-${k}`); } });
-  await step('tools', async () => { if (!(await openSec('tools'))) return; for (const k of await page.locator('[data-tool]').evaluateAll(b => b.map(x => x.dataset.tool))) { where = `tool ${k}`; await page.click(`[data-tool="${k}"]`); if ((await badText(page, '#toolbox')).length < 60) fail('almost empty'); for (const r of await page.locator('#toolbox input[type=range]').all()) await r.evaluate(e => { e.value = e.max; e.dispatchEvent(new Event('input', { bubbles: true })); }); await badText(page, '#toolbox'); await shot(page, `tool-${k}`); } });
+  await step('interactive models', async () => { if (!(await openSec('models'))) return; for (const k of await page.locator('[data-msel]').evaluateAll(b => b.map(x => x.dataset.msel))) { where = `model ${k}`; await page.click(`[data-msel="${k}"]`); await page.waitForTimeout(120); await exercise(`[data-sec="models"] [data-model="${k}"]`, k); await shot(page, `model-${k}`, '[data-sec="models"]'); } });
+  await step('tools', async () => { if (!(await openSec('tools'))) return; for (const k of await page.locator('[data-tool]').evaluateAll(b => b.map(x => x.dataset.tool))) { where = `tool ${k}`; await page.click(`[data-tool="${k}"]`); if ((await badText(page, '#toolbox')).length < 60) fail('almost empty'); for (const r of await page.locator('#toolbox input[type=range]').all()) await r.evaluate(e => { e.value = e.max; e.dispatchEvent(new Event('input', { bubbles: true })); }); await badText(page, '#toolbox'); await shot(page, `tool-${k}`, '[data-sec="tools"]'); } });
   await step('guided problems', async () => { if (!(await openSec('guided'))) return; for (const g of data.guided) { where = `guided ${g.id}`; await page.click(`[data-gsel="${g.id}"]`); for (const a of g.ans) { await page.fill('#gd-in', String(a)); await page.click('#gd-check'); } if (!(await page.locator('[data-sec="guided"] .explain.good').count())) fail('correct answers did not solve it'); } });
   await step('Mistake Clinic', async () => { if (!(await openSec('clinic'))) return fail('missing'); await badText(page, '[data-sec="clinic"]'); });
 }
@@ -153,7 +168,7 @@ if (data && part === 'practice') {
 if (part === 'phone') for (const v of views) await step(`phone: tab ${v}`, async () => { await tab(page, v); await noSideways(page); });
 if (data && part === 'phone') {
   for (const u of data.units) await step(`phone: unit ${u}`, async () => { await openSec(u); for (const l of await page.locator(`[data-sec="${u}"] .acc.sub`).all()) if (!(await l.evaluate(e => e.classList.contains('open')))) await l.locator('> button').click(); await noSideways(page); });
-  for (const s of ['models', 'tools', 'guided', 'clinic']) await step(`phone: ${s}`, async () => { if (await openSec(s)) for (const k of await page.locator(`[data-sec="${s}"] [data-msel], [data-sec="${s}"] [data-tool]`).evaluateAll(b => b.map(x => x.dataset.msel ? `[data-msel="${x.dataset.msel}"]` : `[data-tool="${x.dataset.tool}"]`))) { await page.click(k); await page.waitForTimeout(80); await noSideways(page); } await shot(page, `phone-${s}`); });
+  for (const s of ['models', 'tools', 'guided', 'clinic']) await step(`phone: ${s}`, async () => { if (await openSec(s)) for (const k of await page.locator(`[data-sec="${s}"] [data-msel], [data-sec="${s}"] [data-tool]`).evaluateAll(b => b.map(x => x.dataset.msel ? `[data-msel="${x.dataset.msel}"]` : `[data-tool="${x.dataset.tool}"]`))) { await page.click(k); await page.waitForTimeout(80); await noSideways(page); } await shot(page, `phone-${s}`, `[data-sec="${s}"]`); });
 }
 await browser.close(); server.close();
 

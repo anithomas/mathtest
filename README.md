@@ -18,6 +18,13 @@ tier), seven interactive models (limits, tangent and derivative, the number e, m
 and plane in space), a vector calculator, 19 Mistake Clinic cards, guided problems, spaced-review flashcards, unit
 concept maps, two chalkboard films and an 8-week plan. See [MCV4U-SETUP.md](MCV4U-SETUP.md).
 
+**Grade 12 Data Management (MDM4U):** https://mathtest.logicmanse.ca/MDM4U/. Same engine, sign-in and
+allowlist, with 43 lessons in six units, 24 worked examples, 360 practice questions (including a 114-question Challenge
+tier), nine interactive models with a Play button (Pascal's triangle, dice in the long run, 100 people, binomial, marbles
+without replacement, mean and median, normal curve, 95% confidence, line of best fit), five calculators, 26 Mistake Clinic
+cards, guided problems, spaced-review flashcards, unit concept maps, two films and an 8-week plan. Every answer has a
+second, independent solve on record. See [MDM4U-SETUP.md](MDM4U-SETUP.md).
+
 **Lakehead Math Competency (LMCA):** https://mathtest.logicmanse.ca/LMCA/. An independent study aid for
 Lakehead University's Mathematics Competency Assessment (Primary/Junior division, EDUC 0450) — Grade 6/7-level
 math practice across the five strands named in Lakehead's own prep materials (Number Sense & Numeration,
@@ -58,7 +65,7 @@ explainer. Every course app's footer links directly to every other live course, 
 - **Cheatsheet** — the MPT Formula Sheet (2D + 3D) plus quick-reference facts for every strand and the pedagogy component.
 - **Score tracking** — every session saved, strand-mastery bars, history, synced across devices via Firestore.
 - **Study Hub** — key concepts per strand, official EQAO practice tests and framework, pedagogy source documents (Growing Success, Learning for All), and curated free resources.
-- **Concept visuals** — MHF4U interactive function graphs; MCV4U limit, tangent, motion, optimization and vector models; SCH4U equilibrium concentration and particle-flow model; MPT and LMCA equal-part fraction bars; MCR3U sign-chart tool for polynomial/rational inequalities. The models are optional and labelled to explain their limits.
+- **Concept visuals** — MHF4U interactive function graphs; MCV4U limit, tangent, motion, optimization and vector models; MDM4U counting, probability, distribution and regression models; SCH4U equilibrium concentration and particle-flow model; MPT and LMCA equal-part fraction bars; MCR3U sign-chart tool for polynomial/rational inequalities. The models are optional and labelled to explain their limits.
 - **Course library** — the root catalogue reads each student's own Firestore progress (read-only) and shows it directly on every course card they have access to, once they sign in with the same Google account used in the course apps.
 - **Test-day tools** — on-screen calculator and Formula Sheet overlay on every question, like the real test's toolbar; per-question calculator/mental-math guidance and 🌱/🌿/🌋 difficulty modes.
 - **Personal** — profile with display name, optional age, preferred difficulty; flexible 8-week plan anchored to your own start date; XP, levels, badges, and streaks.
@@ -117,7 +124,7 @@ model and written-response strategies to support the real assessment format.
 The MHF4U and SCH4U banks contain 337 and 386 questions, respectively, balanced across their five in-app
 units that map to the official course strands. The MCR3U bank contains 266 questions, balanced across its four
 in-app units (44 each, including 13 Challenge items). Run
-`node scripts/audit-course-content.mjs` to check all six banks for unique IDs, valid answer structures, distinct
+`node scripts/audit-course-content.mjs` to check all seven banks for unique IDs, valid answer structures, distinct
 answer choices, supported quiz strands and inline JavaScript syntax, and it exercises the slider-driven learning
 visuals.
 

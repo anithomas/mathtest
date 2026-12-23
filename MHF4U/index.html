@@ -551,7 +551,7 @@ text.a-teal,text.a-coral,text.a-gold{stroke:none;font-weight:700}
   <div class="syncrow"><span id="syncchip" class="syncchip" role="status" aria-live="polite"></span></div>
   <div id="syncbanner" class="syncbanner hidden" role="status"></div>
   <main id="views"></main>
-  <footer class="foot">MathTest Trail · MHF4U · a <b>LogicManse</b> product · <a href="/" style="color:var(--teal);font-weight:600">All courses</a> · Switch: <a href="/MCV4U/" style="color:var(--teal);font-weight:600">MCV4U</a> · <a href="/SCH4U/" style="color:var(--teal);font-weight:600">SCH4U</a> · <a href="/MCR3U/" style="color:var(--teal);font-weight:600">MCR3U</a> · <a href="/MPT/" style="color:var(--teal);font-weight:600">MPT</a> · <a href="/LMCA/" style="color:var(--teal);font-weight:600">LMCA</a> · <a href="/privacy.html" style="color:var(--teal);font-weight:600">Privacy</a> · <a href="#" id="link-about" style="color:var(--teal);font-weight:600">About</a></footer>
+  <footer class="foot">MathTest Trail · MHF4U · a <b>LogicManse</b> product · <a href="/" style="color:var(--teal);font-weight:600">All courses</a> · Switch: <a href="/MDM4U/" style="color:var(--teal);font-weight:600">MDM4U</a> · <a href="/MCV4U/" style="color:var(--teal);font-weight:600">MCV4U</a> · <a href="/SCH4U/" style="color:var(--teal);font-weight:600">SCH4U</a> · <a href="/MCR3U/" style="color:var(--teal);font-weight:600">MCR3U</a> · <a href="/MPT/" style="color:var(--teal);font-weight:600">MPT</a> · <a href="/LMCA/" style="color:var(--teal);font-weight:600">LMCA</a> · <a href="/privacy.html" style="color:var(--teal);font-weight:600">Privacy</a> · <a href="#" id="link-about" style="color:var(--teal);font-weight:600">About</a></footer>
 </div>
 
 <nav class="tabs hidden" id="tabs">
@@ -767,7 +767,7 @@ MHF4U.LESSONS = [
 {id:'u1-2',u:'u1',model:'zeros',mx:["mx-multiplicity"],t:'Zeros, multiplicity and sketching',
  big:'In factored form, each factor (x − r) gives a zero at x = r. The exponent on the factor is its multiplicity, and it tells you what the graph does at that zero. A polynomial of degree n has at most n zeros and at most n − 1 turning points.',
  how:['Find each zero and its multiplicity.','Multiplicity 1: the graph crosses the x-axis like a straight line.','Multiplicity 2: the graph touches the axis and turns back, like a parabola.','Multiplicity 3: the graph crosses but flattens out, like y = x^{3}.','Find the y-intercept (x = 0), use the end behaviour, and join the pieces smoothly.'],
- ex:{p:'Sketch f(x) = (x + 2)(x − 1)^{2}.',s:['Zeros: x = −2 (multiplicity 1, crosses) and x = 1 (multiplicity 2, touches).','y-intercept: f(0) = (2)(1) = 2.','Leading term x · x^{2} = x^{3}: odd and positive, so Q3 to Q1.','Start low on the left, cross at −2, rise through (0, 2), come down to touch at 1, then rise to the right.']},
+ ex:{p:'Sketch f(x) = (x + 2)(x − 1)^{2}.',s:['Zeros: x = −2 (multiplicity 1, crosses) and x = 1 (multiplicity 2, touches).','y-intercept: f(0) = (2)(1) = 2.','Leading term x · x^{2} = x^{3}: odd and positive, so Q3 to Q1.','Start low on the left, cross at −2, rise to a peak at (−1, 4), come down through (0, 2) to touch at 1, then rise to the right.']},
  watch:'A factor like (2x − 1) gives the zero x = {1|2}, not x = 1.',
  check:{p:'At most how many turning points can a degree 5 polynomial have?',o:['5','4','6','3'],a:1,why:'Degree n has at most n − 1 turning points: 5 − 1 = 4.'}},
 {id:'u1-3',u:'u1',t:'Even and odd functions',
@@ -4149,7 +4149,7 @@ function mountAnalytics(){
   card.innerHTML = `<h3 style="margin-bottom:4px">📊 Analytics</h3><p class="note" style="margin:0 0 10px">Class and per-student progress and section use, from students' saved progress. Visible to administrators only.</p><div id="ad-analytics-body"><p class="note">Loading…</p></div>`;
   views.appendChild(card);
   const body = card.querySelector("#ad-analytics-body");
-  const COURSES = [["MPT", "MPT prep", "mpt"], ["MHF4U", "Grade 12 · MHF4U", "mhf4u"], ["MCV4U", "Grade 12 · MCV4U", "mcv4u"], ["MCR3U", "Grade 11 · MCR3U", "mcr3u"], ["SCH4U", "Grade 12 · SCH4U Chemistry", "sch4u"], ["LMCA", "Lakehead Math Competency", "lmca"]];
+  const COURSES = [["MPT", "MPT prep", "mpt"], ["MHF4U", "Grade 12 · MHF4U", "mhf4u"], ["MCV4U", "Grade 12 · MCV4U", "mcv4u"], ["MCR3U", "Grade 11 · MCR3U", "mcr3u"], ["SCH4U", "Grade 12 · SCH4U Chemistry", "sch4u"], ["LMCA", "Lakehead Math Competency", "lmca"], ["MDM4U", "Grade 12 · MDM4U Data Management", "mdm4u"]];
   const fetchCourse = async coll => {
     const f = cloud.fns, docs = [], profiles = {};
     (await f.getDocs(f.collection(cloud.db, coll))).forEach(d => docs.push({ uid: d.id, data: d.data() }));
@@ -4172,7 +4172,7 @@ function mountAnalytics(){
 async function renderAdmin(){
   if (!adminMode){ go("home"); return; }
   views.innerHTML = `<div class="viewhead"><h2>Admin</h2><p>Loading users…</p></div>`;
-  const COURSE_INFO = [["MPT", "MPT prep"], ["MHF4U", "Grade 12 · MHF4U"], ["MCV4U", "Grade 12 · MCV4U"], ["SCH4U", "Grade 12 · SCH4U Chemistry"], ["LMCA", "Lakehead Math Competency"], ["MCR3U", "Grade 11 · MCR3U"]];
+  const COURSE_INFO = [["MPT", "MPT prep"], ["MHF4U", "Grade 12 · MHF4U"], ["MCV4U", "Grade 12 · MCV4U"], ["SCH4U", "Grade 12 · SCH4U Chemistry"], ["LMCA", "Lakehead Math Competency"], ["MCR3U", "Grade 11 · MCR3U"], ["MDM4U", "Grade 12 · MDM4U Data Management"]];
   const courseLabel = id => (COURSE_INFO.find(c => c[0] === id) || [id, id])[1];
   let rows = [];
   try {
@@ -4228,7 +4228,7 @@ async function renderAdmin(){
     const name = $("#ad-name").value.trim();
     try {
       const course = $("#ad-course").value;
-      await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { name: name || null, admin: $("#ad-admin").checked, course, grade: ["MHF4U", "MCV4U", "SCH4U"].includes(course) ? 12 : course === "MCR3U" ? 11 : null, added: Date.now(), addedBy: user.email });
+      await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { name: name || null, admin: $("#ad-admin").checked, course, grade: ["MHF4U", "MCV4U", "SCH4U", "MDM4U"].includes(course) ? 12 : course === "MCR3U" ? 11 : null, added: Date.now(), addedBy: user.email });
       toast("✓ " + email + " can now sign in"); renderAdmin();
     } catch(e){ toast("Couldn't add: " + e.message); }
   };
@@ -4244,7 +4244,7 @@ async function renderAdmin(){
   });
   views.querySelectorAll("[data-course-select]").forEach(sel => sel.onchange = async () => {
     const email = sel.dataset.courseSelect, to = sel.value;
-    try { await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { course: to, grade: ["MHF4U", "MCV4U", "SCH4U"].includes(to) ? 12 : to === "MCR3U" ? 11 : null }, { merge: true }); toast(email + " assigned to " + courseLabel(to)); renderAdmin(); }
+    try { await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { course: to, grade: ["MHF4U", "MCV4U", "SCH4U", "MDM4U"].includes(to) ? 12 : to === "MCR3U" ? 11 : null }, { merge: true }); toast(email + " assigned to " + courseLabel(to)); renderAdmin(); }
     catch(e){ toast("Couldn't update: " + e.message); }
   });
   views.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {

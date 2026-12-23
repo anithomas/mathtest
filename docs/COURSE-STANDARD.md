@@ -50,6 +50,8 @@ problems, which every unit of a new course should have. "Floor" (`--level floor`
 | Written questions | 4 | | | Strategies | 8 | |
 | Mistake Clinic cards | 3 | | | Weeks in the plan | 8 | 8 |
 | Guided problems | 1 | | | Concept maps | one per unit | one per unit |
+| Lessons with an interactive model | 1 | | | Answers confirmed (see Correctness) | all | |
+| Lessons with something that moves | 1 | 1 | | | | |
 
 These are minimums, not a reason to pad. If a unit is small, say so in the course's setup file and leave the gap.
 
@@ -95,19 +97,30 @@ fraction. A fraction can't go inside another fraction, a superscript or a subscr
 subscript: rewrite the line. No LaTeX. Unit names and goals, plan titles and answer units are plain text.
 
 **Tolerance:** when a typed answer doesn't terminate, state the rounding in the question, and set `tol` to match it. When the answer is close to zero, set `tol`
-well below the answer, or 0 is marked correct.
+well below the answer, or 0 is marked correct. Always set `tol` for probabilities and for exact counts: the default accepts
+0.045 for 0.05, and 5005 for 5000 ways. Use 0.5 or less for a count.
 
-**Answer positions:** spread the right choice evenly over the four positions with a script, not by hand.
+**Answer positions:** spread the right choice evenly over the four positions with a script, not by hand. The page shuffles
+question choices, so hints, solutions and `dx` notes name a choice by its content, never "option B" or "the first".
+
+**Tables:** if students read a value from a table, such as z-scores, choose numbers that land on a table entry. A z of 1.125 falls
+halfway between two, which gives two defensible answers.
 
 ## Interactives
 
 - `<ID>/models.js` holds `MODELS` (a function per model that draws into an element) and `MAPS` (one per unit:
-  nodes `[id, label, column 0–2, row, lessonId]` and edges `[from, to, label]`). List models in `MODEL_LIST` in the page.
+  nodes `[id, label, column 0–2, row, lessonId]` and edges `[from, to, label]`). Keep an arrow label to about one short word,
+  or it overlaps the boxes, and look at each map in a screenshot. List models in `MODEL_LIST` in the page.
 - `TOOLS` and `TOOL_FN` in the page hold calculators. `sliders()` and `statsHtml()` are there to build them.
 - Each one answers a question the student would otherwise get wrong, shows its values as text as well as a picture, works
   with a keyboard and on a phone, and doesn't rely on colour alone.
 - Give each slider an `aria-label`. If the `<output>` comes first inside a `<label>`, the slider has no name.
 - Draw 3D axes right-handed (x cross y points along z), and check the picture against a known cross product.
+- Every unit has a lesson with a model, and something that moves: a film, or a model with a Play button. `/motion.js` adds
+  Play and Pause to any model with a slider (`addPlay(el)` in `mountAll`). Mark the slider worth animating with `data-play`:
+  time, angle, amount added, the thing the idea depends on. A model that moves without a slider sets `el.dataset.moves`.
+- Motion shows the idea: a tangent sliding along a curve, pH jumping at equivalence. Nothing moves until the student asks,
+  except a small looping cue such as electrons in a wire, and "reduce motion" is respected.
 - Put the mathematics in a function the audit can call, and add a numeric test to `scripts/audit-course-content.mjs`.
 
 ## Films
@@ -118,18 +131,50 @@ and have a poster and a text description. `films/chalk/render.mjs` renders them.
 
 ## Correctness
 
+No course and no new question goes live until every answer has been confirmed by a second, independent solve.
+
 1. Write original questions. Don't copy from textbooks, past exams or EQAO.
-2. Solve every question again from its wording alone, without looking at the answer or the solution. Compute it where it
-   can be computed. `--blind u1` prints a unit without answers, and `--key key.json` compares your solve with the page.
-3. Read the solution separately: its last line must match the answer. Check that the numbers describe a possible situation.
-4. Cover lesson checks, clinic questions, worked examples and guided steps too, not only `Q`.
+2. **Solve again from the wording alone.** `--blind u1` prints a unit's questions without answers: the bank, Challenge,
+   lesson checks, clinic redo questions and guided steps. The solver must not have the page, the answer or the solution in
+   view. Best is a fresh agent that gets only this list. Compute with Python where possible; look up facts that aren't certain.
+3. **Read every text.** `--review u1` prints model answers, checklists, lesson examples and worked examples. Check each line,
+   that the numbers describe a possible situation, and that the last line is the answer. Mark a good one `"ok"`; for a bad
+   one write what is wrong.
+4. **Compare and record.** `--key key.json --record` compares with the page and saves what agreed in
+   `scripts/answer-checks/<ID>.json`. When they differ, find out which side is wrong. Never copy the page's answer into the key.
+5. **Read each question's own solution, hints and `dx` notes** too. The scripts don't compare these with the answer.
+
+The record stores a fingerprint of the wording and answer. A question that is added or changed later is unconfirmed again,
+and the check fails until it is solved again (`--blind --new` lists only those). Courses made before this rule have no record
+yet: the "full" check says so, and "floor" shows a note.
+
+```
+node scripts/check-course-standard.mjs <ID> --blind u1 > /tmp/u1.jsonl
+node scripts/check-course-standard.mjs <ID> --review u1 > /tmp/u1-texts.jsonl
+node scripts/check-course-standard.mjs <ID> --key /tmp/u1-key.json --record      {"q101": 12.5, "q102": "option text", "q119": "ok"}
+```
+
+## When a request applies to every course
+
+If Ani asks for something in one course that should hold for all of them, add it here in the same pull request, without
+waiting to be asked. Add a rule to `check-course-standard.mjs` or `verify-course-ui.mjs` if a script can check it, and to
+`new-course.mjs` if a new course should start with it. The "add a course" skill reads this file each time, so it follows the
+new rule at once. The skill's own text needs a change only when the order of the work changes.
+
+| Date | Request | Where it is now |
+|---|---|---|
+| 2026-12-23 | Every course has chemistry's interactions, study material, cheat sheet and difficulty levels | Whole page |
+| 2026-12-23 | Motion graphics and interactives in every course | Interactives; Films |
+| 2026-12-23 | Questions and answers thoroughly checked before release | Correctness |
+| 2026-12-23 | Requests that apply to the skill are added to it automatically | This section |
 
 ## Where a course is wired
 
 `scripts/new-course.mjs` does these: root `index.html` card, `404.html`, `analytics.js`, `firestore.rules`, the footer and
-Admin lists of every course, the course lists in `scripts/`, and `<ID>-SETUP.md`.
+Admin lists of every course, the course lists in `scripts/`, and `<ID>-SETUP.md`. It also removes the course's own "coming
+soon" card.
 
-By hand: a "coming soon" card that names the course, `README.md`, `docs/PRODUCT-DESIGN-NOTES.md`, `docs/CONTENT-LOG.md`,
+By hand: a "coming soon" card that names this course and others, `README.md`, `docs/PRODUCT-DESIGN-NOTES.md`, `docs/CONTENT-LOG.md`,
 `docs/MISTAKE-CLINIC.md`, `docs/ADMIN-ANALYTICS.md`, `privacy.html` if the course links to Desmos or another outside
 service, and the lesson, question and worked-example counts: sign-in card, catalogue card (attributes, `aria-label` and
 visible numbers), README, setup file and design notes.
@@ -139,6 +184,8 @@ In Firebase, by an administrator: publish the rules, then create `courseSettings
 
 ## Before it goes live
 
+Run `git status` before the first commit and add only the files you meant to.
+
 ```
 node scripts/audit-course-content.mjs
 node scripts/test-challenge-hints.mjs
@@ -147,4 +194,4 @@ node scripts/check-course-standard.mjs <ID>
 node scripts/verify-course-ui.mjs <ID>
 ```
 
-All five pass, or the setup file says which target is missed and why.
+All five pass before a merge. A missed content target may stay if the setup file says why. An unconfirmed answer may not.

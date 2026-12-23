@@ -1,7 +1,7 @@
 # Admin analytics
 
 Course administrators get an **📊 Analytics** card at the bottom of each course's **Admin** tab. It shows how a class
-is doing and which parts of the course students use. It works the same in all six courses (MPT, MHF4U, MCV4U, MCR3U,
+is doing and which parts of the course students use. It works the same in all seven courses (MPT, MHF4U, MCV4U, MDM4U, MCR3U,
 SCH4U, LMCA). Design: `docs/superpowers/specs/2026-11-06-admin-analytics-design.md`.
 
 ## One-time setup (owner)

@@ -1,6 +1,7 @@
 /* Interactive models and concept maps for the test-prep courses (MPT, LMCA). Plain SVG + DOM, no dependencies.
    prep-kit.js loads this with a dynamic import and calls mountAll(root, maps) after rendering the Study Hub.
    The maths lives in small exported functions so scripts/test-prep-kit.mjs can check it without a browser. */
+import { addPlay } from "./motion.js";
 
 const r2 = v => Math.round(v * 100) / 100;
 const num = v => String(r2(v)).replace("-", "−");
@@ -25,7 +26,7 @@ export function can(r, h) { const base = 3.14 * r * r, side = 2 * 3.14 * r * h; 
 
 /* ---------------- helpers ---------------- */
 let uid = 0;
-const slider = (id, label, min, max, step, v, un) => `<label>${label}: <output data-o="${id}">${num(v)}</output>${un || ""}<input data-i="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
+const slider = (id, label, min, max, step, v, un, play) => `<label>${label}: <output data-o="${id}">${num(v)}</output>${un || ""}<input data-i="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"${play ? " data-play" : ""}></label>`;
 /* Builds controls + svg + readout, then calls draw(values, svg, readout) now and on every change. */
 function model(el, { intro, controls, view, title, draw, extra }) {
   const id = "pm" + (++uid);
@@ -64,7 +65,7 @@ function fracadd(el) {
   const bar = (y, n, d, lab, cls) => { const w = 300 / d; let g = ""; for (let i = 0; i < d; i++) g += `<rect x="${40 + i * w}" y="${y}" width="${w}" height="24" style="fill:${i < n ? `var(--${cls})` : "var(--card)"};fill-opacity:.65;stroke:var(--ink-soft)"/>`; return g + T(34, y + 17, lab, "mdl-lbl b", "end"); };
   model(el, {
     intro: "Pieces must be the same size before you can count them together. Watch both bars get re-cut into the common denominator.",
-    controls: slider("a", "Top of first fraction", 1, 5, 1, 1) + slider("b", "Bottom of first fraction", 2, 6, 1, 2) + slider("c", "Top of second fraction", 1, 5, 1, 1) + slider("d", "Bottom of second fraction", 2, 6, 1, 3), view: [380, 200],
+    controls: slider("a", "Top of first fraction", 1, 5, 1, 1) + slider("b", "Bottom of first fraction", 2, 6, 1, 2) + slider("c", "Top of second fraction", 1, 5, 1, 1) + slider("d", "Bottom of second fraction", 2, 6, 1, 3, "", true), view: [380, 200],
     draw: ({ a, b, c, d }) => {
       a = Math.min(a, b); c = Math.min(c, d); const f = addFractions(a, b, c, d), whole = f.n > f.den;
       let g = bar(8, a, b, `${a}/${b}`, "teal") + bar(38, c, d, `${c}/${d}`, "gold") + T(190, 82, "cut into equal pieces ↓") + bar(92, f.n1, f.den, `${f.n1}/${f.den}`, "teal") + bar(122, f.n2, f.den, `${f.n2}/${f.den}`, "gold");
@@ -124,7 +125,7 @@ function chance(el) {
 function discount(el) {
   model(el, {
     intro: "The discount comes off the original price. Then the tax is charged on the <b>sale</b> price.",
-    controls: slider("p", "Original price ($)", 20, 200, 10, 80) + slider("d", "Discount", 0, 60, 5, 25, "%") + slider("t", "Tax", 0, 15, 1, 13, "%"), view: [380, 130],
+    controls: slider("p", "Original price ($)", 20, 200, 10, 80) + slider("d", "Discount", 0, 60, 5, 25, "%", true) + slider("t", "Tax", 0, 15, 1, 13, "%"), view: [380, 130],
     draw: ({ p, d, t }) => {
       const s = salePrice(p, d, t), W = v => v / (p * 1.15) * 270, row = (y, v, l, c) => `<rect x="80" y="${y}" width="${W(v)}" height="24" style="fill:var(--${c});fill-opacity:.7"/>` + T(74, y + 17, l, "mdl-lbl b", "end") + T(86 + W(v), y + 17, money(v), "mdl-lbl", "start");
       return { svg: row(12, p, "original", "sage") + row(50, s.sale, `× ${num(1 - d / 100)}`, "gold") + row(88, s.final, `× ${num(1 + t / 100)}`, "teal"), title: `${money(p)} becomes ${money(s.sale)}, then ${money(s.final)}`,
@@ -173,7 +174,7 @@ function solid(el) {
 function backwards(el) {
   model(el, {
     intro: "A number goes through the machine: multiply, then add. To find the start, undo the <b>last</b> step first.",
-    controls: slider("k", "Multiply by", 2, 6, 1, 2) + slider("b", "Then add", 1, 12, 1, 5) + slider("s", "Hidden start", 1, 12, 1, 9), view: [380, 130],
+    controls: slider("k", "Multiply by", 2, 6, 1, 2) + slider("b", "Then add", 1, 12, 1, 5) + slider("s", "Hidden start", 1, 12, 1, 9, "", true), view: [380, 130],
     draw: ({ k, b, s }) => {
       const box = (x, y, t, c) => `<rect x="${x}" y="${y}" width="66" height="32" rx="9" style="fill:var(--${c});fill-opacity:.45;stroke:var(--ink-soft)"/>` + T(x + 33, y + 21, t, "mdl-lbl b"), xs = [10, 157, 304], mid = s * k, end = mid + b;
       const g = box(xs[0], 12, s, "teal") + box(xs[1], 12, mid, "gold") + box(xs[2], 12, end, "coral") + T(116, 22, `× ${k}`, "mdl-lbl b") + T(263, 22, `+ ${b}`, "mdl-lbl b") + T(116, 38, "→") + T(263, 38, "→")
@@ -259,6 +260,6 @@ function conceptMap(el, map) {
 }
 
 export function mountAll(root, maps) {
-  root.querySelectorAll("[data-model]").forEach(el => { const f = MODELS[el.dataset.model]; if (!el.dataset.mounted && f) { el.dataset.mounted = "1"; f(el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { const f = MODELS[el.dataset.model]; if (!el.dataset.mounted && f) { el.dataset.mounted = "1"; f(el); addPlay(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted) { el.dataset.mounted = "1"; conceptMap(el, maps[el.dataset.cmap]); } });
 }
