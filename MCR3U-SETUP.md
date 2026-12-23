@@ -26,10 +26,8 @@ been deployed automatically — deploy it yourself with `firebase deploy --only 
 (or paste it into the Firebase console's Rules tab) so the dedicated `mcr3u/{uid}` record actually works. Until then,
 MCR3U progress for allowlisted students still saves correctly through the automatic fallback above.
 
-Public self-enrollment remains disabled in the app until the candidate rules are deployed and course settings are
-intentionally opened. A course can be opened for free self-enrollment by an admin-created
-`courseSettings/{courseId}` document with `selfEnrollmentOpen: true` and `priceCents: 0`; no course settings means
-enrollment stays closed.
+Access is admin-add only, as in every course: an administrator adds the student's Google email in **Admin**. There is no
+self-enrollment, and no `courseSettings` document should open it.
 
 The root page is a public course catalogue. Signed-in students see their own progress (lessons done, or questions
 practiced) on every course card they have access to — see "Root catalogue / library feature" below.

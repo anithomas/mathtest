@@ -22,7 +22,8 @@ The Admin tab in MHF4U shows which mode your own account is using.
 
 The repo now contains a candidate full rules file at [`firestore.rules`](firestore.rules). It incorporates the current rules supplied by the owner, preserves legacy access during transition, and adds per-course enrollments and isolated progress paths. Review and test it in the Firebase Emulator before replacing the active rules. Do not paste the old one-rule snippet into the console; it does not enforce course-specific enrollment.
 
-Public self-enrollment remains disabled in the app until the candidate rules are deployed and course settings are intentionally opened. A course can be opened for free self-enrollment by an admin-created `courseSettings/{courseId}` document with `selfEnrollmentOpen: true` and `priceCents: 0`; no course settings means enrollment stays closed.
+Access is admin-add only, as in every course: an administrator adds the student's Google email in **Admin**. There is no
+self-enrollment, and no `courseSettings` document should open it.
 
 The root page is a public course catalogue. Course sign-in and content access continue to use the existing Firebase setup.
 

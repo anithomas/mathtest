@@ -156,6 +156,9 @@ No course and no new question goes live until every answer has been confirmed by
 4. **Compare and record.** `--key key.json --record` compares with the page and saves what agreed in
    `scripts/answer-checks/<ID>.json`. When they differ, find out which side is wrong. Never copy the page's answer into the key.
 5. **Read each question's own solution, hints and `dx` notes** too. The scripts don't compare these with the answer.
+   Work each wrong choice out from its `dx` note: the mistake described must really give that choice. Rounded steps must
+   agree with each other, no choice may give itself away ("oddly", "guessed", a unit price in a best-buy question), and
+   nothing may point to "the previous question", because questions are shuffled.
 
 The record stores a fingerprint of the wording and answer. A question that is added or changed later is unconfirmed again,
 and the check fails until it is solved again (`--blind --new` lists only those). Courses made before this rule have no record

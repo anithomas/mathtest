@@ -32,7 +32,9 @@ Turn the site into a multi-course study product that makes learning engaging, he
 - Super-admin accounts are no longer named in the rules. They are documents in the `superAdmins/{email}` collection, which only the owner can manage from the Firebase console.
 - No payment or package checkout is implemented. A future package should grant several course entitlements rather than merge courses into one inseparable record.
 
-### First public pilot: free self-enrollment
+### First public pilot: free self-enrollment (withdrawn)
+
+**Decision, 2026-12-23:** every course is admin-add only. The join screen was removed from all course pages and `courseSettings/MCV4U` was closed; nobody had joined. The notes below are kept as history only.
 
 Keep invite-only access in production until the new rules and enrollment flow are tested. The first public pilot can allow any student with a Google account to join selected free courses, with no payment integration yet. Student identity and course enrollment remain separate records.
 

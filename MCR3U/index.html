@@ -1040,7 +1040,7 @@ MCR3U.Q = [
 {id:'q106',u:'u1',c:'K',t:'num',p:'State the vertex x-coordinate of y = 2(x − 1)² − 7.',ans:1,h:'Vertex form y = a(x − h)² + k has vertex (h, k).',s:['Here h = 1, k = −7, so the vertex is (1, −7); the x-coordinate is 1.']},
 {id:'q107',u:'u1',c:'K',t:'mc',p:'Write y = x² − 8x + 10 in vertex form.',o:['y = (x − 4)² − 6','y = (x − 4)² + 6','y = (x − 8)² − 6','y = (x − 4)² − 16'],a:0,h:'Half of −8 is −4; (−4)² = 16.',s:['y = (x² − 8x + 16 − 16) + 10 = (x − 4)² − 16 + 10 = (x − 4)² − 6.']},
 {id:'q108',u:'u1',c:'K',t:'mc',p:'Simplify {x² − 9|x² − x − 12}.',o:['{x − 3|x − 4}','{x + 3|x − 4}','{x − 3|x + 4}','{x + 3|x + 4}'],a:0,h:'Factor numerator and denominator fully.',s:['x² − 9 = (x − 3)(x + 3). x² − x − 12 = (x − 4)(x + 3).','Cancel (x + 3): {x − 3|x − 4}, with x + 3 cancelled.']},
-{id:'q109',u:'u1',c:'K',t:'mc',p:'Simplify 4√45 − 2√20.',o:['8√5','12√5 − 4√5 = 8√5','4√5','10√5'],a:0,h:'√45 = 3√5; √20 = 2√5.',s:['4(3√5) − 2(2√5) = 12√5 − 4√5 = 8√5.']},
+{id:'q109',u:'u1',c:'K',t:'mc',p:'Simplify 4√45 − 2√20.',o:['8√5','2√5','4√5','10√5'],a:0,h:'√45 = 3√5; √20 = 2√5.',s:['4(3√5) − 2(2√5) = 12√5 − 4√5 = 8√5.']},
 {id:'q110',u:'u1',c:'K',t:'mc',p:'For y = f(x), the point (6, −9) lies on the graph. What point lies on y = −f(x)?',o:['(6, 9)','(−6, −9)','(−6, 9)','(6, −9)'],a:0,h:'y = −f(x) reflects in the x-axis: only the y-coordinate changes sign.',s:['(6, −9) → (6, 9), since only the output sign flips.']},
 /* Application */
 {id:'q111',u:'u1',c:'A',t:'num',p:'A rectangular garden is enclosed by fencing on three sides (the fourth side is against a wall), using 240 m of fencing in total. If x metres of fencing is used for each of the two equal sides perpendicular to the wall, find the value of x that maximizes the enclosed area.',ans:60,un:'m',h:'Let the two equal sides be x; the side parallel to the wall is 240 − 2x. Maximize Area = x(240 − 2x).',s:['A(x) = x(240 − 2x) = 240x − 2x².','Vertex: x = −{240|2(−2)} = 60.','The maximum area occurs when x = 60 m.']},
@@ -1126,7 +1126,7 @@ MCR3U.Q.push(
 {id:'q305',u:'u3',c:'K',t:'num',p:'Find the sum of the first 8 terms of the geometric series with a = 1 and r = 2.',ans:255,h:'Use Sₙ = {a(r^{n} − 1)|r − 1}.',s:['S₈ = {1(2^{8} − 1)|2 − 1} = 255.']},
 {id:'q306',u:'u3',c:'K',t:'num',p:'Find the sum to infinity of the geometric series with a = 6 and r = 0.5.',ans:12,h:'Use S∞ = {a|1 − r} (valid since |r| < 1).',s:['S∞ = {6|1 − 0.5} = {6|0.5} = 12.']},
 {id:'q307',u:'u3',c:'K',t:'num',p:'Find the sum of all the entries in row 5 of Pascal’s triangle.',ans:32,h:'The sum of row n is 2^{n}.',s:['Row 5 sum = 2^{5} = 32.']},
-{id:'q308',u:'u3',c:'K',t:'mc',p:'Which sequence is geometric?',o:['2, 5, 8, 11, …','3, 6, 12, 24, …','1, 4, 9, 16, …','5, 5, 5, 5, … (chosen as a trick option)'],a:1,h:'A geometric sequence has a constant RATIO between terms.',s:['3, 6, 12, 24 has a constant ratio of 2 between consecutive terms, so it is geometric. (The constant sequence is technically both arithmetic with d=0 and geometric with r=1, but is not the intended best answer here since option 2 is unambiguously geometric with r ≠ 1.)']},
+{id:'q308',u:'u3',c:'K',t:'mc',p:'Which sequence is geometric?',o:['2, 5, 8, 11, …','3, 6, 12, 24, …','1, 4, 9, 16, …','10, 20, 30, 40, …'],a:1,h:'A geometric sequence has a constant RATIO between terms.',s:['In 3, 6, 12, 24, … each term is 2 times the one before it, so the ratio is constant and the sequence is geometric.','2, 5, 8, 11, … and 10, 20, 30, 40, … add the same number each time, so they are arithmetic. 1, 4, 9, 16, … are the perfect squares, and their ratios change.']},
 {id:'q309',u:'u3',c:'K',t:'mc',p:'What does the recursive formula tₙ = tₙ₋₁ + 5, t₁ = 2 generate?',o:['An arithmetic sequence with a = 2, d = 5','A geometric sequence with a = 2, r = 5','The sequence 2, 10, 50, 250, …','A sequence that cannot be determined'],a:0,h:'Adding a constant amount each time is the defining feature of an arithmetic sequence.',s:['Each term adds 5 to the previous one, which is exactly an arithmetic sequence with first term 2 and common difference 5.']},
 {id:'q310',u:'u3',c:'K',t:'num',p:'In Σ (n = 1 to 5) of n², what is the value of the sum?',ans:55,h:'Substitute n = 1, 2, 3, 4, 5 and add the squares.',s:['1 + 4 + 9 + 16 + 25 = 55.']}
 );
@@ -1134,7 +1134,7 @@ MCR3U.Q.push(
 {id:'q311',u:'u3',c:'A',t:'num',p:'An arithmetic sequence begins at 12 and has common difference 3. Which term number has the value 90?',ans:27,h:'Set tₙ = 90 and solve for n using tₙ = a + (n−1)d.',s:['90 = 12 + (n − 1)(3) → 78 = (n−1)(3) → n − 1 = 26 → n = 27.']},
 {id:'q312',u:'u3',c:'A',t:'num',p:'A new employee starts at a salary of $25 000/year, with a $1200 raise each year. Find the TOTAL amount earned over the first 15 years (sum of all 15 years’ salaries).',ans:501000,un:'$',h:'This is an arithmetic series with a = 25000, d = 1200, n = 15.',s:['S₁₅ = {15|2}(2(25000) + 14(1200)) = 7.5(50000 + 16800) = 7.5(66800) = 501000.']},
 {id:'q313',u:'u3',c:'A',t:'num',p:'A $12 000 loan at 6%/year compounded monthly is repaid with equal payments at the end of each month for 3 years. Find the monthly payment, to the nearest cent.',ans:365.0632494186685,tol:0.006,un:'$',h:'Solve PV = R·{1 − (1+i)^{−n}|i} for R, with i = {0.06|12}, n = 36.',s:['R = 12000 ÷ {1 − (1.005)^{−36}|0.005} ≈ {12000|32.871016} ≈ $365.06.']},
-{id:'q314',u:'u3',c:'A',t:'num',p:'$100 is deposited at the end of every month into an account earning 5%/year compounded monthly, for 10 years. Find the future value, to the nearest cent.',ans:15528.22794456672,tol:0.006,un:'$',h:'Use FV = R·{(1+i)^{n} − 1|i} with i = {0.05|12}, n = 120.',s:['FV = 100·{(1.0041̴6)^{120} − 1|0.0041̴6} ≈ $15 528.23.']},
+{id:'q314',u:'u3',c:'A',t:'num',p:'$100 is deposited at the end of every month into an account earning 5%/year compounded monthly, for 10 years. Find the future value, to the nearest cent.',ans:15528.22794456672,tol:0.006,un:'$',h:'Use FV = R·{(1+i)^{n} − 1|i} with i = {0.05|12}, n = 120.',s:['i = {0.05|12} ≈ 0.0041667 and n = 10 × 12 = 120.','FV = 100·{(1 + 0.05/12)^{120} − 1|0.05/12} ≈ $15 528.23.']},
 {id:'q315',u:'u3',c:'A',t:'mc',p:'A stadium’s rows have 20 seats in row 1, increasing by 4 seats per row. How many seats are in row 10?',o:['56','60','64','50'],a:0,h:'This is arithmetic with a = 20, d = 4.',s:['t₁₀ = 20 + (10−1)(4) = 20 + 36 = 56.']},
 {id:'q316',u:'u3',c:'A',t:'mc',p:'A ball is dropped and each bounce reaches 70% of the height of the previous bounce. If it is dropped from 5 m, find the height of the 4th bounce, to the nearest hundredth of a metre.',o:['1.72 m','2.45 m','1.20 m','0.86 m'],a:2,h:'This is geometric: the height after the first bounce is t₁ = 5(0.7). Use tₙ = a·r^{n−1} with a = 5(0.7), r = 0.7.',s:['Bounce heights: a = 5(0.7) = 3.5, r = 0.7.','4th bounce: t₄ = 3.5(0.7)^{3} = 3.5(0.343) ≈ 1.20 m.']}
 );
@@ -1179,7 +1179,7 @@ MCR3U.Q.push(
 MCR3U.Q.push(
 {id:'q411',u:'u4',c:'A',t:'num',p:'A flagpole casts an 18 m shadow when the angle of elevation of the sun is 38°. Find the height of the flagpole, to the nearest tenth of a metre.',ans:14.063141277120913,tol:0.06,un:'m',h:'Use tan 38° = {height|18}.',s:['height = 18 tan 38° ≈ 18(0.7813) ≈ 14.1 m.']},
 {id:'q412',u:'u4',c:'A',t:'num',p:'In △ABC, A = 35°, B = 75°, a = 12. Find side b, to two decimal places.',ans:20.208483439816053,tol:0.006,h:'Use the sine law: {b|sin B} = {a|sin A}.',s:['b = {a sin B|sin A} = {12 sin 75°|sin 35°} ≈ {11.59|0.5736} ≈ 20.21.']},
-{id:'q413',u:'u4',c:'A',t:'num',p:'In △ABC, a = 14, b = 20, and the included angle C = 48°. Find side c, to two decimal places.',ans:14.875713779144832,tol:0.006,h:'Use the cosine law: c² = a² + b² − 2ab cos C.',s:['c² = 14² + 20² − 2(14)(20)cos 48° ≈ 196 + 400 − 375.1 ≈ 220.9.','c ≈ √220.9 ≈ 14.88.']},
+{id:'q413',u:'u4',c:'A',t:'num',p:'In △ABC, a = 14, b = 20, and the included angle C = 48°. Find side c, to two decimal places.',ans:14.875713779144832,tol:0.006,h:'Use the cosine law: c² = a² + b² − 2ab cos C.',s:['c² = 14² + 20² − 2(14)(20)cos 48° ≈ 196 + 400 − 374.7 ≈ 221.3.','c ≈ √221.3 ≈ 14.88.']},
 {id:'q414',u:'u4',c:'A',t:'num',p:'In △ABC, a = 10, b = 14, c = 18. Find the measure of angle A, to the nearest tenth of a degree.',ans:33.55730976192071,tol:0.06,un:'°',h:'Use the cosine law solved for cos A: cos A = {b² + c² − a²|2bc}.',s:['cos A = {14² + 18² − 10²|2(14)(18)} = {196 + 324 − 100|504} = {420|504} ≈ 0.8333.','A = cos⁻¹(0.8333) ≈ 33.6°.']},
 {id:'q415',u:'u4',c:'A',t:'mc',p:'A hiker climbs a hill at a constant angle of elevation of 15° for a distance of 500 m along the slope. What is the hiker’s vertical gain in height, to the nearest metre?',o:['129 m','483 m','500 m','75 m'],a:0,h:'The 500 m is the hypotenuse of a right triangle; use sine.',s:['height = 500 sin 15° ≈ 500(0.2588) ≈ 129 m.']},
 {id:'q416',u:'u4',c:'A',t:'mc',p:'Two observers 500 m apart on level ground sight a weather balloon between them. The angle of elevation from observer A is 40°, and from observer B is 55° (both looking toward the balloon, on opposite sides). Find the height of the balloon above the ground, to the nearest metre. (First find the angle at the balloon, then use the sine law to find a slant distance, then right-triangle trig for the height.)',o:['About 264 m','About 300 m','About 180 m','About 420 m'],a:0,h:'The angle at the balloon is 180° − 40° − 55° = 85°. Use the sine law to find the distance from A to the balloon, then multiply by sin 40° for the height.',s:['Angle at balloon = 180 − 40 − 55 = 85°.','Distance from A to balloon: {dA|sin 55°} = {500|sin 85°}, so dA ≈ {409.6|0.9962} ≈ 411.1 m.','Height = dA sin 40° ≈ 411.1(0.6428) ≈ 264 m.']}
@@ -1200,11 +1200,11 @@ MCR3U.Q.push(
 MCR3U.Q.push(
 {id:'q421',u:'u4',c:'A',t:'num',p:'From the top of an 85 m cliff, the angle of depression to a boat is 22°. Find the horizontal distance from the base of the cliff to the boat, to the nearest tenth of a metre.',ans:210.38238254038515,tol:0.06,un:'m',h:'The angle of depression from the top equals the angle of elevation from the boat. Use tan 22° = {85|distance}.',s:['distance = {85|tan 22°} ≈ {85|0.4040} ≈ 210.4 m.']},
 {id:'q422',u:'u4',c:'A',t:'num',p:'In △ABC, A = 50°, C = 65°, c = 18. Find side a, to two decimal places.',ans:15.21425742266518,tol:0.006,h:'Use the sine law: {a|sin A} = {c|sin C}.',s:['a = {c sin A|sin C} = {18 sin 50°|sin 65°} ≈ {13.79|0.9063} ≈ 15.21.']},
-{id:'q423',u:'u4',c:'A',t:'num',p:'In △ABC, a = 9, b = 13, and the included angle C = 72°. Find side c, to two decimal places.',ans:13.330042134826966,tol:0.006,h:'Use the cosine law: c² = a² + b² − 2ab cos C.',s:['c² = 81 + 169 − 2(9)(13)cos 72° ≈ 250 − 72.26 ≈ 177.74.','c ≈ √177.74 ≈ 13.33.']},
+{id:'q423',u:'u4',c:'A',t:'num',p:'In △ABC, a = 9, b = 13, and the included angle C = 72°. Find side c, to two decimal places.',ans:13.330042134826966,tol:0.006,h:'Use the cosine law: c² = a² + b² − 2ab cos C.',s:['c² = 81 + 169 − 2(9)(13)cos 72° ≈ 250 − 72.31 ≈ 177.69.','c ≈ √177.69 ≈ 13.33.']},
 {id:'q424',u:'u4',c:'A',t:'mc',p:'A ladder 6 m long leans against a wall, making an angle of 70° with the ground. How high up the wall does the ladder reach, to the nearest tenth of a metre?',o:['5.6 m','4.1 m','2.1 m','6.0 m'],a:0,h:'The ladder is the hypotenuse; use sine.',s:['height = 6 sin 70° ≈ 6(0.9397) ≈ 5.6 m.']}
 );
 MCR3U.Q.push(
-{id:'q425',u:'u4',c:'T',t:'mc',p:'In △ABC, A = 120°, a = 18, b = 10. How many triangles are possible, and why?',o:['Exactly one, since A is obtuse and a > b','Two, the ambiguous case applies','Zero, since A is obtuse','Cannot be determined'],a:0,h:'When the given angle is obtuse, check whether a > b (otherwise no triangle is possible at all).',s:['Since A = 120° is obtuse and a = 18 > b = 10, exactly one triangle is possible (an obtuse angle leaves no room for a second, supplementary solution to also work).','sin B = {b sin A|a} ≈ 0.4812, giving B ≈ 28.8°, and 120° + 28.8° ≈ 148.8° < 180°, confirming one valid triangle.']},
+{id:'q425',u:'u4',c:'T',t:'mc',p:'In △ABC, A = 120°, a = 18, b = 10. How many triangles are possible, and why?',o:['Exactly one, since A is obtuse and a > b','Two, the ambiguous case applies','Zero, since A is obtuse','Cannot be determined'],a:0,h:'When the given angle is obtuse, check whether a > b (otherwise no triangle is possible at all).',s:['Since A = 120° is obtuse and a = 18 > b = 10, exactly one triangle is possible (an obtuse angle leaves no room for a second, supplementary solution to also work).','sin B = {b sin A|a} ≈ 0.4811, giving B ≈ 28.8°, and 120° + 28.8° ≈ 148.8° < 180°, confirming one valid triangle.']},
 {id:'q426',u:'u4',c:'T',t:'num',p:'In △ABC, a = 5, b = 7, c = 11. Find the measure of the LARGEST angle, to the nearest tenth of a degree.',ans:132.1774186008994,tol:0.06,un:'°',h:'The largest angle is opposite the longest side (c = 11). Use the cosine law solved for cos C.',s:['cos C = {a² + b² − c²|2ab} = {25 + 49 − 121|70} = {−47|70} ≈ −0.6714.','C = cos⁻¹(−0.6714) ≈ 132.2°, confirming this is obtuse, as expected for the largest angle when c² > a² + b².']},
 {id:'q427',u:'u4',c:'T',t:'num',p:'The height of the tide in a harbour follows h(t) = 3cos(30t) + 6 (metres, t in hours, t = 0 at the first high tide). Find the first time after the low tide (t = 6 h) that the tide reaches 7.5 m while RISING.',ans:10,un:'h',h:'Set h(t) = 7.5 and find the solution for 30t in (180°, 360°), since that range corresponds to the rising half of this cycle after the minimum.',s:['Set 3cos(30t) + 6 = 7.5: cos(30t) = 0.5.','In one full cycle, cos(30t) = 0.5 at 30t = 60° (falling, already passed) and 30t = 300° (rising).','30t = 300° gives t = 10. At t = 10 h, the tide reaches 7.5 m while rising.']}
 );
@@ -1785,7 +1785,7 @@ MCR3U.Q = MCR3U.Q.concat([
   ],
   "dx": {
    "1": "That is g(x) − 3, which subtracts 3 from the output instead of the input.",
-   "2": "That is g(x + 3). The sign of the shift is reversed.",
+   "2": "That is g(x) + 3, which adds 3 to the output instead of subtracting 3 from the input.",
    "3": "This forgets to add the 5 after multiplying out 2(x − 3)."
   }
  },
@@ -2100,7 +2100,7 @@ MCR3U.Q = MCR3U.Q.concat([
   "dx": {
    "1": "The exponent −3 belongs to x only, so the 4 stays in the numerator.",
    "2": "A negative exponent means reciprocal, not a negative sign.",
-   "3": "This raises 4 to the power −3 as well, but the 4 is not inside any bracket."
+   "3": "This multiplies the exponent by the 4. The 4 is a coefficient, not a power."
   }
  },
  {
@@ -2411,7 +2411,7 @@ const COURSE_ID = "MCR3U";
 const COURSE_LABEL = "Grade 11 Functions";
 // Keep false until the matching Firestore enrollment rules are deployed and reviewed.
 const PUBLIC_ENROLLMENT_ENABLED = true;
-if (PUBLIC_ENROLLMENT_ENABLED) $("#signin-foot").textContent = "Sign in with Google, then join this course for free. Your progress syncs to your account.";
+if (PUBLIC_ENROLLMENT_ENABLED) $("#signin-foot").textContent = "Sign in with the Google account your teacher added. Your progress syncs to your account.";
 const COLL = "mcr3u";
 
 const UN = Object.fromEntries(D.UNITS.map(u => [u.id, u]));
@@ -2625,13 +2625,7 @@ async function startFirebase(){
         try { await cloud.fns.getDoc(cloud.fns.doc(cloud.db, "users", u.uid)); }
         catch(e){
           if (e.code === "permission-denied"){
-            let settings;
-            try { settings = await enrollmentMod.readCourseSettings({ db: cloud.db, firestore: cloud.fns, courseId: COURSE_ID }); }
-            catch(e2){ signinError("We couldn't load this course's enrollment settings. Please try again later."); return; }
-            showEnrollmentGate(u, settings, async () => {
-              await enrollmentMod.createFreeCourseEnrollment({ db: cloud.db, firestore: cloud.fns, uid: u.uid, courseId: COURSE_ID, profile: { email, displayName: u.displayName || null } });
-              await enterAuthorized();
-            });
+            showEnrollmentGate(u);
             return;
           }
           signinError("We couldn't verify course access. Check your connection and try again.");
@@ -2664,22 +2658,11 @@ async function startFirebase(){
   $("#btn-signout").onclick = () => authMod.signOut(auth).then(() => location.reload());
 }
 function signinError(msg){ const b = $("#signin-err"); b.innerHTML = msg; b.classList.remove("hidden"); }
-function showEnrollmentGate(account, settings, onEnroll){
+function showEnrollmentGate(account){
   $("#app").classList.add("hidden"); $("#tabs").classList.add("hidden"); $("#view-signin").classList.remove("hidden");
   $("#btn-google").classList.add("hidden"); $("#signin-err").classList.add("hidden");
   const box = $("#enrollment-box"); box.classList.remove("hidden");
-  const open = settings?.selfEnrollmentOpen === true && settings?.priceCents === 0;
-  box.innerHTML = `<div class="card" style="padding:18px;text-align:left"><h2 style="font-size:1.2rem;margin:0 0 8px">${esc(settings?.title || COURSE_LABEL)}</h2><p style="margin:0 0 8px">Signed in as <b>${esc(account.email || "")}</b>.</p><p style="margin:0 0 14px">${open ? "This is a free course enrollment. Your lessons, practice, and progress will be saved to your account." : "Self-enrollment is not open for this course right now. Please contact your teacher for access."}</p>${open ? '<button id="btn-enroll-course" class="btn primary" style="width:100%">Join this course</button><div id="enroll-error" class="errbox hidden"></div>' : ""}<p class="note" style="margin:12px 0 0">You can also return to <a href="/">all courses</a>. <a href="/privacy.html">Privacy details</a>.</p></div>`;
-  if (!open) return;
-  $("#btn-enroll-course").onclick = async () => {
-    const button = $("#btn-enroll-course"), error = $("#enroll-error");
-    button.disabled = true; button.textContent = "Joining…"; error.classList.add("hidden");
-    try { await onEnroll(); }
-    catch(e){
-      error.textContent = e.code === "permission-denied" ? "Self-enrollment isn't enabled in Firebase yet. Please try again later." : (e.message || "We couldn't complete enrollment. Please try again.");
-      error.classList.remove("hidden"); button.disabled = false; button.textContent = "Join this course";
-    }
-  };
+  box.innerHTML = `<div class="card" style="padding:18px;text-align:left"><h2 style="font-size:1.2rem;margin:0 0 8px">${esc(COURSE_LABEL)}</h2><p style="margin:0 0 8px">Signed in as <b>${esc(account.email || "")}</b>.</p><p style="margin:0 0 14px">This account hasn't been added to the course yet. Ask your teacher to add this email address, then open this page again.</p><p class="note" style="margin:12px 0 0">You can also return to <a href="/">all courses</a>. <a href="/privacy.html">Privacy details</a>.</p></div>`;
 }
 function showSignin(){ $("#view-signin").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#tabs").classList.add("hidden"); $("#btn-google").classList.remove("hidden"); $("#enrollment-box").classList.add("hidden"); }
 

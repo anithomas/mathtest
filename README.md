@@ -70,7 +70,7 @@ explainer. Every course app's footer links directly to every other live course, 
 - **Test-day tools** — on-screen calculator and Formula Sheet overlay on every question, like the real test's toolbar; per-question calculator/mental-math guidance and 🌱/🌿/🌋 difficulty modes.
 - **Personal** — profile with display name, optional age, preferred difficulty; flexible 8-week plan anchored to your own start date; XP, levels, badges, and streaks.
 - **Private & managed** — Google sign-in and Firestore course data, currently access-managed through the admin allowlist.
-- **Enrollment foundation** — a shared free course-enrollment helper and course-specific join screens are prepared behind `PUBLIC_ENROLLMENT_ENABLED` in each course. The flag remains off until the active Firestore rules are exported, migrated, and reviewed; this preserves the invite-only launch.
+- **Admin-add only** — a student gets into any course only when an administrator adds their Google email. There is no self-enrollment.
 
 ## Stack
 
