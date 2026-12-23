@@ -137,7 +137,7 @@ function score(id) {
   // these fields are shown as plain text
   const plain = (v, w) => { if (/[\^_]\{|\{[^{}]*\|/.test(v || '')) bad.push(`${w}: this field is plain text, so the markup in "${v.slice(0, 50)}" would show raw`); };
   const drawn = f => html.includes(f); // newer pages draw some of them
-  for (const q of Q) { plain(q.un, `${q.id} unit (un)`); if (!drawn('${M(c)}</span></label>')) (q.chk || []).forEach(c => plain(c, `${q.id} checklist`)); }
+  for (const q of Q) { plain(q.un, `${q.id} unit (un)`); if (!/type="checkbox"[^\n]*\$\{M\(c\)\}/.test(html)) (q.chk || []).forEach(c => plain(c, `${q.id} checklist`)); }
   U.forEach(u => { plain(u.name, `${u.id} name`); plain(u.goal, `${u.id} goal`); });
   if (!drawn('"🧩 " : ""}${M(w.t)}')) (d.WORKED || []).forEach(w => plain(w.t, 'worked example title'));
   (d.GUIDED || []).forEach(g => { if (!drawn('${M(x.t)}</button>')) plain(g.t, `guided ${g.id} title`); (g.steps || []).forEach(s => plain(s.un, `guided ${g.id} unit`)); });

@@ -92,7 +92,7 @@ Question fields:
 fraction. A fraction can't go inside another fraction, a superscript or a subscript, and a superscript can't hold a
 subscript: rewrite the line. No LaTeX. Unit names and goals, plan titles and answer units are plain text.
 
-**Tolerance:** state the rounding in the question, and set `tol` to match it. When the answer is close to zero, set `tol`
+**Tolerance:** when a typed answer doesn't terminate, state the rounding in the question, and set `tol` to match it. When the answer is close to zero, set `tol`
 well below the answer, or 0 is marked correct.
 
 **Answer positions:** spread the right choice evenly over the four positions with a script, not by hand.
@@ -105,6 +105,7 @@ well below the answer, or 0 is marked correct.
 - Each one answers a question the student would otherwise get wrong, shows its values as text as well as a picture, works
   with a keyboard and on a phone, and doesn't rely on colour alone.
 - Give each slider an `aria-label`. If the `<output>` comes first inside a `<label>`, the slider has no name.
+- Draw 3D axes right-handed (x cross y points along z), and check the picture against a known cross product.
 - Put the mathematics in a function the audit can call, and add a numeric test to `scripts/audit-course-content.mjs`.
 
 ## Films
