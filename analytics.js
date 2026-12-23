@@ -11,6 +11,7 @@
     catalog: { path: "/", title: "LogicManse Study · Courses" },
     MPT: { path: "/MPT/", title: "MathTest Trail · MPT Prep" },
     MHF4U: { path: "/MHF4U/", title: "MathTest Trail · MHF4U" },
+    MCV4U: { path: "/MCV4U/", title: "MathTest Trail · MCV4U Calculus and Vectors" },
     LMCA: { path: "/LMCA/", title: "MathTest Trail · Lakehead Math Competency" },
     SCH4U: { path: "/SCH4U/", title: "MathTest Trail · SCH4U Chemistry" },
     MCR3U: { path: "/MCR3U/", title: "MathTest Trail · MCR3U Functions" }

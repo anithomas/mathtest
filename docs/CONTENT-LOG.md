@@ -6,6 +6,12 @@
 - **Fixes**: SCH4U calculators failed to open; written-answer checklists showed raw markup; small numeric answers were rounded to 0.01 in reviews; `s315` accepted 0 as correct; `m210` and `w261101c25` repeated another question's wording; MCR3U u3-7 quoted 1.004^120 as 1.614586 (it is 1.614528; the final answer was already right).
 - Arithmetic written in the MPT and LMCA text is recomputed by `scripts/test-prep-kit.mjs`.
 
+## 2026-12-23 (MCV4U second batch, to chemistry's depth per unit)
+MCV4U 307→361 (ids `c161`–`c670`, last two digits 61–70), Challenge 72→114, all indirect. Per unit: seven Challenge questions, one written Communication question and one or two short questions. Also lessons 1.7 and 3.7, five worked examples, six formula cards and one Mistake Clinic card (parallel or perpendicular to a plane). All 255 numeric answers in the course were recomputed in sympy and match.
+
+## 2026-12-23 (new course: MCV4U Calculus and Vectors)
+New course with 307 original questions (ids `c101`–`c651`, first digit = unit): per unit about 14 Knowledge, 16 Application, 7 Thinking, 3 written Communication and 12 indirect Challenge questions. All 210 numeric answers were recomputed from the question wording in a separate sympy script and matched the page data. Problems caught before release: a wrong answer key (c523), two lines that did not meet (c610) and two plane questions with inconsistent numbers (c645, c649).
+
 ## 2026-12-23 (fresh MPT and LMCA questions)
 MPT 228→258, LMCA 114→139. Original questions only. Every wrong choice has a `dx` note (why it is tempting). Computed answers were recomputed separately in Python with exact fractions and matched to the marked choice; conceptual and pedagogy items were reviewed by hand. LMCA items are written to be done without a calculator.
 - **Count fix**: the ten `X01`–`X10` questions in each of these two courses are added in the page's module script, which the audit did not read, so they were live but uncounted (earlier entries say 218 and 104). `scripts/audit-course-content.mjs` now reads them, and the displayed counts include them.

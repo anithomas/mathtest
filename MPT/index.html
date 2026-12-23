@@ -405,7 +405,7 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
   <div class="syncrow"><span id="syncchip" class="syncchip" role="status" aria-live="polite"></span></div>
   <main id="views"></main>
 
-  <footer class="foot">MathTest Trail · MPT · a <b>LogicManse</b> product · <a href="/" style="color:var(--teal);font-weight:600">All courses</a> · Switch: <a href="/MHF4U/" style="color:var(--teal);font-weight:600">MHF4U</a> · <a href="/SCH4U/" style="color:var(--teal);font-weight:600">SCH4U</a> · <a href="/MCR3U/" style="color:var(--teal);font-weight:600">MCR3U</a> · <a href="/LMCA/" style="color:var(--teal);font-weight:600">LMCA</a> · <a href="/privacy.html" style="color:var(--teal);font-weight:600">Privacy</a> · <a href="#" id="link-about" style="color:var(--teal);font-weight:600">About</a></footer>
+  <footer class="foot">MathTest Trail · MPT · a <b>LogicManse</b> product · <a href="/" style="color:var(--teal);font-weight:600">All courses</a> · Switch: <a href="/MHF4U/" style="color:var(--teal);font-weight:600">MHF4U</a> · <a href="/MCV4U/" style="color:var(--teal);font-weight:600">MCV4U</a> · <a href="/SCH4U/" style="color:var(--teal);font-weight:600">SCH4U</a> · <a href="/MCR3U/" style="color:var(--teal);font-weight:600">MCR3U</a> · <a href="/LMCA/" style="color:var(--teal);font-weight:600">LMCA</a> · <a href="/privacy.html" style="color:var(--teal);font-weight:600">Privacy</a> · <a href="#" id="link-about" style="color:var(--teal);font-weight:600">About</a></footer>
 </div>
 
 <nav class="tabs hidden" id="tabs">
@@ -2851,7 +2851,7 @@ function mountAnalytics(){
   card.innerHTML = `<h3 style="margin-bottom:4px">📊 Analytics</h3><p class="note" style="margin:0 0 10px">Class and per-student progress and section use, from students' saved progress. Visible to administrators only.</p><div id="ad-analytics-body"><p class="note">Loading…</p></div>`;
   views.appendChild(card);
   const body = card.querySelector("#ad-analytics-body");
-  const COURSES = [["MPT", "MPT prep", "mpt"], ["MHF4U", "Grade 12 · MHF4U", "mhf4u"], ["MCR3U", "Grade 11 · MCR3U", "mcr3u"], ["SCH4U", "Grade 12 · SCH4U Chemistry", "sch4u"], ["LMCA", "Lakehead Math Competency", "lmca"]];
+  const COURSES = [["MPT", "MPT prep", "mpt"], ["MHF4U", "Grade 12 · MHF4U", "mhf4u"], ["MCV4U", "Grade 12 · MCV4U", "mcv4u"], ["MCR3U", "Grade 11 · MCR3U", "mcr3u"], ["SCH4U", "Grade 12 · SCH4U Chemistry", "sch4u"], ["LMCA", "Lakehead Math Competency", "lmca"]];
   const fetchCourse = async coll => {
     const f = cloud.fns, docs = [], profiles = {};
     (await f.getDocs(f.collection(cloud.db, coll))).forEach(d => docs.push({ uid: d.id, data: d.data() }));
@@ -2875,7 +2875,7 @@ async function renderAdmin(){
   if (!adminMode){ go("home"); return; }
   views.innerHTML = `<div class="viewhead"><h2>Admin</h2><p>Manage who can use MathTest Trail. Access is enforced server-side — removals take effect on the person's next sign-in or data sync.</p></div>
   <div class="card"><div class="emptystate">Loading users…</div></div>`;
-  const COURSE_INFO = [["MPT", "MPT prep"], ["MHF4U", "Grade 12 · MHF4U"], ["SCH4U", "Grade 12 · SCH4U Chemistry"], ["LMCA", "Lakehead Math Competency"], ["MCR3U", "Grade 11 · MCR3U"]];
+  const COURSE_INFO = [["MPT", "MPT prep"], ["MHF4U", "Grade 12 · MHF4U"], ["MCV4U", "Grade 12 · MCV4U"], ["SCH4U", "Grade 12 · SCH4U Chemistry"], ["LMCA", "Lakehead Math Competency"], ["MCR3U", "Grade 11 · MCR3U"]];
   const courseLabel = id => (COURSE_INFO.find(c => c[0] === id) || [id, id])[1];
   let rows = [];
   try {
@@ -2931,7 +2931,7 @@ async function renderAdmin(){
     try {
       const course = $("#ad-course").value;
       await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email),
-        { name: name || null, admin: $("#ad-admin").checked, course, grade: (course === "MHF4U" || course === "SCH4U") ? 12 : course === "MCR3U" ? 11 : null, added: Date.now(), addedBy: user.email });
+        { name: name || null, admin: $("#ad-admin").checked, course, grade: ["MHF4U", "MCV4U", "SCH4U"].includes(course) ? 12 : course === "MCR3U" ? 11 : null, added: Date.now(), addedBy: user.email });
       toast("✓ " + email + " can now sign in");
       renderAdmin();
     } catch(e){ toast("Couldn't add: " + e.message); }
@@ -2948,7 +2948,7 @@ async function renderAdmin(){
   });
   views.querySelectorAll("[data-course-select]").forEach(sel => sel.onchange = async () => {
     const email = sel.dataset.courseSelect, to = sel.value;
-    try { await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { course: to, grade: (to === "MHF4U" || to === "SCH4U") ? 12 : to === "MCR3U" ? 11 : null }, { merge: true }); toast(email + " assigned to " + courseLabel(to)); renderAdmin(); }
+    try { await cloud.fns.setDoc(cloud.fns.doc(cloud.db, "allowedUsers", email), { course: to, grade: ["MHF4U", "MCV4U", "SCH4U"].includes(to) ? 12 : to === "MCR3U" ? 11 : null }, { merge: true }); toast(email + " assigned to " + courseLabel(to)); renderAdmin(); }
     catch(e){ toast("Couldn't update: " + e.message); }
   });
   views.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {

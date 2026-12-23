@@ -13,7 +13,7 @@ function mountAnalytics(){
   card.innerHTML = `<h3 style="margin-bottom:4px">📊 Analytics</h3><p class="note" style="margin:0 0 10px">Class and per-student progress and section use, from students' saved progress. Visible to administrators only.</p><div id="ad-analytics-body"><p class="note">Loading…</p></div>`;
   views.appendChild(card);
   const body = card.querySelector("#ad-analytics-body");
-  const COURSES = [["MPT", "MPT prep", "mpt"], ["MHF4U", "Grade 12 · MHF4U", "mhf4u"], ["MCR3U", "Grade 11 · MCR3U", "mcr3u"], ["SCH4U", "Grade 12 · SCH4U Chemistry", "sch4u"], ["LMCA", "Lakehead Math Competency", "lmca"]];
+  const COURSES = [["MPT", "MPT prep", "mpt"], ["MHF4U", "Grade 12 · MHF4U", "mhf4u"], ["MCV4U", "Grade 12 · MCV4U", "mcv4u"], ["MCR3U", "Grade 11 · MCR3U", "mcr3u"], ["SCH4U", "Grade 12 · SCH4U Chemistry", "sch4u"], ["LMCA", "Lakehead Math Competency", "lmca"]];
   const fetchCourse = async coll => {
     const f = cloud.fns, docs = [], profiles = {};
     (await f.getDocs(f.collection(cloud.db, coll))).forEach(d => docs.push({ uid: d.id, data: d.data() }));
