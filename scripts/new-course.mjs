@@ -254,6 +254,7 @@ page.done();
   out.set(`${ID}/models.js`, `/* ${ID} interactive models and unit concept maps.
    Self-contained (plain SVG + DOM, no dependencies). The course page loads this with a dynamic import and calls
    mountAll(root) after rendering the Study Hub; every model is keyboard-operable through native form controls. */
+import { addPlay } from "../motion.js";
 
 ${helpers.trimEnd()}
 
@@ -266,7 +267,7 @@ ${src.slice(a, b).trimEnd()}
 const MODELS = {};
 
 export function mountAll(root){
-  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); addPlay(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }
 `);
