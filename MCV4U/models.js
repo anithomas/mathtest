@@ -131,7 +131,7 @@ function baseModel(el){
       <g clip-path="url(#bs-${n})"><path d="${path(x => b ** x)}" class="mdl-curve main"/><path d="${path(x => m * b ** x)}" class="mdl-curve cool" stroke-dasharray="6 4"/>
       <line x1="${X(-2.5)}" y1="${Y(1 - 2.5 * m)}" x2="${X(2.5)}" y2="${Y(1 + 2.5 * m)}" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(0)}" cy="${Y(1)}" r="5" class="mdl-dot now"/></g>
       <text x="30" y="22" class="mdl-lbl b">solid: y = bˣ</text><text x="30" y="38" class="mdl-lbl b">dashed: its derivative</text>`;
-    q("[data-r]").innerHTML = `Slope at (0, 1): ln ${b.toFixed(2)} = <b>${fmt(m, 3)}</b>. So (bˣ)′ = ${fmt(m, 3)} × bˣ.<br>${Math.abs(b - Math.E) < 0.006 ? "The two curves now lie on top of each other. This base is <b>e ≈ 2.718</b>: eˣ is its own derivative." : m < 1 ? "The derivative is below the curve. Try a larger base." : "The derivative is above the curve. Try a smaller base."}`;
+    q("[data-r]").innerHTML = `Slope at (0, 1): ln ${b.toFixed(2)} = <b>${fmt(m, 3)}</b>. So (bˣ)′ = ${fmt(m, 3)} × bˣ.<br>${Math.abs(b - Math.E) < 0.006 ? "The two curves now lie on top of each other, because this base is almost exactly <b>e ≈ 2.718</b>. For b = e the slope is exactly 1, so eˣ is its own derivative." : m < 1 ? "The derivative is below the curve. Try a larger base." : "The derivative is above the curve. Try a smaller base."}`;
   }
   q("[data-x]").addEventListener("input", draw);
   draw();
@@ -215,7 +215,7 @@ function spaceModel(el){
     <p>The plane is x + y + 2z = 2. Choose a line, then turn the view to see how the two are related.</p>
     <div class="mdl-controls two">
       <label>Line<select data-c>${Object.entries(LINES).map(([k, c]) => `<option value="${k}">${c.l}</option>`).join("")}</select></label>
-      <label>Turn the view: <output data-ao></output>°<input data-a type="range" min="0" max="360" step="5" value="25"></label>
+      <label>Turn the view: <output data-ao></output>°<input data-a type="range" min="0" max="360" step="5" value="235"></label>
     </div>
     <svg viewBox="0 0 380 270" role="img" aria-label="Plane, line and axes in space" class="mdl-svg" data-s></svg>
     <div class="mdl-readout" data-r aria-live="polite"></div>`;
@@ -223,8 +223,8 @@ function spaceModel(el){
   function draw(){
     const line = LINES[q("[data-c]").value], deg = +q("[data-a]").value, r = deg * Math.PI / 180, m = meet(line);
     q("[data-ao]").textContent = deg;
-    const P = ([x, y, z]) => { const a = x * Math.cos(r) - y * Math.sin(r), b = x * Math.sin(r) + y * Math.cos(r); return [190 + a * 34, 150 + b * 34 * Math.sin(tilt) - z * 34 * Math.cos(tilt)]; };
-    const poly = [[-3, -3], [3, -3], [3, 3], [-3, 3]].map(([x, y]) => P([x, y, (2 - x - y) / 2]).map(v => v.toFixed(1)).join(",")).join(" ");
+    const P = ([x, y, z]) => { const a = x * Math.cos(r) - y * Math.sin(r), b = x * Math.sin(r) + y * Math.cos(r); return [190 + a * 27, 150 - b * 27 * Math.sin(tilt) - z * 27 * Math.cos(tilt)]; };
+    const poly = [[-2.6, -2.6], [2.6, -2.6], [2.6, 2.6], [-2.6, 2.6]].map(([x, y]) => P([x, y, (2 - x - y) / 2]).map(v => v.toFixed(1)).join(",")).join(" ");
     const at = t => line.p.map((v, i) => v + t * line.d[i]), L = Math.hypot(...line.d), A = P(at(-5.5 / L)), B = P(at(5.5 / L));
     const axis = (v, name) => { const a = P([0, 0, 0]), b = P(v), c = P(v.map(k => k * 1.12)); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="mdl-axis"/><text x="${c[0]}" y="${c[1] + 4}" text-anchor="middle" class="mdl-lbl b">${name}</text>`; };
     const n0 = [1 / 3, 1 / 3, 2 / 3], nA = P(n0), nB = P(n0.map((v, i) => v + PLANE.n[i] * 0.7)), H = m.at && P(m.at);

@@ -10,6 +10,12 @@ A private study platform with a course catalogue at **https://mathtest.logicmans
 engine, sign-in and allowlist, with 43 lessons, worked examples, 337 practice questions (including a 100-question Challenge tier), interactive graphing
 tools, a Ferris-wheel model in lesson 3.10, step-checked guided problems, spaced-review flashcards, unit concept maps, a chalkboard film on the laws of logarithms (lesson 4.4) and an 8-week plan. See [MHF4U-SETUP.md](MHF4U-SETUP.md).
 
+**Grade 12 Calculus and Vectors (MCV4U):** https://mathtest.logicmanse.ca/MCV4U/. Same engine, sign-in and
+allowlist, with 41 lessons in six units, 19 worked examples, 307 practice questions (including a 72-question Challenge
+tier), seven interactive models (limits, tangent and derivative, the number e, motion, optimization, dot product, line
+and plane in space), a vector calculator, 18 Mistake Clinic cards, guided problems, spaced-review flashcards, unit
+concept maps, two chalkboard films and an 8-week plan. See [MCV4U-SETUP.md](MCV4U-SETUP.md).
+
 **Lakehead Math Competency (LMCA):** https://mathtest.logicmanse.ca/LMCA/. An independent study aid for
 Lakehead University's Mathematics Competency Assessment (Primary/Junior division, EDUC 0450) — Grade 6/7-level
 math practice across the five strands named in Lakehead's own prep materials (Number Sense & Numeration,
@@ -49,7 +55,7 @@ explainer. Every course app's footer links directly to every other live course, 
 - **Cheatsheet** — the MPT Formula Sheet (2D + 3D) plus quick-reference facts for every strand and the pedagogy component.
 - **Score tracking** — every session saved, strand-mastery bars, history, synced across devices via Firestore.
 - **Study Hub** — key concepts per strand, official EQAO practice tests and framework, pedagogy source documents (Growing Success, Learning for All), and curated free resources.
-- **Concept visuals** — MHF4U interactive function graphs; SCH4U equilibrium concentration and particle-flow model; MPT and LMCA equal-part fraction bars; MCR3U sign-chart tool for polynomial/rational inequalities. The models are optional and labelled to explain their limits.
+- **Concept visuals** — MHF4U interactive function graphs; MCV4U limit, tangent, motion, optimization and vector models; SCH4U equilibrium concentration and particle-flow model; MPT and LMCA equal-part fraction bars; MCR3U sign-chart tool for polynomial/rational inequalities. The models are optional and labelled to explain their limits.
 - **Course library** — the root catalogue reads each student's own Firestore progress (read-only) and shows it directly on every course card they have access to, once they sign in with the same Google account used in the course apps.
 - **Test-day tools** — on-screen calculator and Formula Sheet overlay on every question, like the real test's toolbar; per-question calculator/mental-math guidance and 🌱/🌿/🌋 difficulty modes.
 - **Personal** — profile with display name, optional age, preferred difficulty; flexible 8-week plan anchored to your own start date; XP, levels, badges, and streaks.
@@ -60,7 +66,7 @@ explainer. Every course app's footer links directly to every other live course, 
 
 Static HTML with no build step · GitHub Pages · Firebase Auth + Firestore · Cloudflare DNS (DNS-only, not proxied).
 
-The site uses system fonts, LogicManse branding and a teal / coral / sage / gold palette on warm parchment. MHF4U links to the optional Desmos graphing calculator; opening it contacts Desmos directly.
+The site uses system fonts, LogicManse branding and a teal / coral / sage / gold palette on warm parchment. MHF4U and MCV4U link to the optional Desmos graphing calculator; opening it contacts Desmos directly.
 
 ## Analytics and privacy
 
@@ -108,7 +114,7 @@ model and written-response strategies to support the real assessment format.
 The MHF4U and SCH4U banks contain 337 and 386 questions, respectively, balanced across their five in-app
 units that map to the official course strands. The MCR3U bank contains 266 questions, balanced across its four
 in-app units (44 each, including 13 Challenge items). Run
-`node scripts/audit-course-content.mjs` to check all five banks for unique IDs, valid answer structures, distinct
+`node scripts/audit-course-content.mjs` to check all six banks for unique IDs, valid answer structures, distinct
 answer choices, supported quiz strands and inline JavaScript syntax, and it exercises the slider-driven learning
 visuals.
 
