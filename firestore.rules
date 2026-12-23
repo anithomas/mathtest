@@ -109,6 +109,14 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    match /mcv4u/{uid} {
+      allow read, write: if isSignedIn()
+        && request.auth.uid == uid
+        && hasCourseAccess('MCV4U');
+      // Course administrators can read students' saved progress for the Admin > Analytics tab (never write it).
+      allow read: if isAdmin();
+    }
+
     match /profiles/{uid} {
       allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
       allow list: if isAdmin();
