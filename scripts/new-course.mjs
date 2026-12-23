@@ -190,6 +190,8 @@ page.one('const D = SCH4U;', `const D = ${ID};`)
   .one('course: "SCH4U", store:', `course: "${ID}", store:`)
   .one('"/SCH4U/media/"', `"/${ID}/media/"`)
   .one('<h2 style="font-size:2rem">MathTest Trail · SCH4U</h2>', `<h2 style="font-size:2rem">MathTest Trail · ${ID}</h2>`);
+// every course is admin-only, so the sign-in page must not offer free enrollment (soft: the source page may already say so)
+page.all('textContent = "Sign in with Google, then join this course for free. Your progress syncs to your account.";', 'textContent = "Sign in with the Google account your administrator added. Your progress syncs to your account.";', true);
 page.s = page.s.replace(/const UNIT_ICON = \{[^}]*\};/, () => `const UNIT_ICON = ${js(Object.fromEntries(units.map(u => [u.id, u.icon])))};`);
 page.s = page.s.replace(/const MODEL_LIST = \[[^\n]*\];/, 'const MODEL_LIST = [];').replace(/let modelSel = "[^"]*"/, 'let modelSel = MODEL_LIST.length ? MODEL_LIST[0][0] : ""');
 
@@ -335,13 +337,13 @@ if (!exists(`${ID}-SETUP.md`)) out.set(`${ID}-SETUP.md`, `# ${ID} course: setup
 The ${ID} course (${spec.label}) lives at **https://mathtest.logicmanse.ca/${ID}/** (the file \`${ID}/index.html\`).
 It uses the same Firebase project, Google sign-in and \`allowedUsers\` allowlist as the other courses.
 
-## Two Firebase steps before students can use it
+## Before students can use it
 
 1. **Rules.** Progress is saved in \`${COLL}/{uid}\`. Publish the checked-in [\`firestore.rules\`](firestore.rules)
    (\`firebase deploy --only firestore:rules\`, or paste the file into the console's Rules tab). Until then, invited
    accounts save to a \`${COLL}\` field in their \`users/{uid}\` record, which moves across at the next sign-in.
-2. **Open enrollment.** Create the document \`courseSettings/${ID}\` with \`selfEnrollmentOpen: true\` (boolean) and
-   \`priceCents: 0\` (number). Without it, only invited accounts and administrators can open the course.
+2. **Access is admin-only.** Only students an administrator adds can open the course. Don't create a
+   \`courseSettings/${ID}\` document: that is what opens self-enrollment.
 
 ## Assigning a student
 

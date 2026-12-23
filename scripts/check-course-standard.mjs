@@ -232,6 +232,7 @@ function score(id) {
     const open = arr.filter(x => record[x.id] !== x.print).map(x => x.id);
     if (open.length) bad.push(`${open.length} ${what} not confirmed since they were written or changed: ${open.slice(0, 8).join(', ')}${open.length > 8 ? ' …' : ''}`);
   }
+  if (/join this course for free/i.test(html)) bad.push('the sign-in page offers to join for free, but every course is admin-only');
   // portal wiring
   const wired = [['analytics.js', `${id}: {`], ['404.html', `"/${id}/"`], ['firestore.rules', `match /${id.toLowerCase()}/{uid}`], ['index.html', `href="/${id}/"`], ['scripts/audit-course-content.mjs', `'${id}/index.html'`], ['scripts/test-admin-analytics.mjs', `'${id}'`], ['README.md', `/${id}/`], ['docs/PRODUCT-DESIGN-NOTES.md', id], ['docs/MISTAKE-CLINIC.md', id]];
   wired.forEach(([f, s]) => { if (!read(f).includes(s)) bad.push(`${f}: not wired (${s} not found)`); });
