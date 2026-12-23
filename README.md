@@ -96,12 +96,12 @@ Do not commit Firebase tokens, service-account keys, or other credentials.
 
 ## Question bank
 
-200 original questions in the MPT bank: Number 52 · Algebra 32 · Data & Probability 23 · Spatial Sense 33 ·
-Financial Literacy 18 · Pedagogy 42. The new fraction model and practice-habit card are in the Study Hub.
+258 original questions in the MPT bank: Number 69 · Algebra 41 · Data & Probability 32 · Spatial Sense 42 ·
+Financial Literacy 26 · Pedagogy 48. The new fraction model and practice-habit card are in the Study Hub.
 
 Questions are written for this app — official EQAO practice questions stay on [mathproficiencytest.ca](https://mathproficiencytest.ca), where the Study Hub links to them.
 
-104 original questions in the LMCA bank, covering Grade 6/7-level Ontario elementary math across Lakehead's
+139 original questions in the LMCA bank, covering Grade 6/7-level Ontario elementary math across Lakehead's
 five named strands. Its Study Hub includes an interactive equal-parts fraction
 model and written-response strategies to support the real assessment format.
 
