@@ -1,5 +1,24 @@
 # Weekly content log
 
+## 2026-12-23 (fresh MPT and LMCA questions)
+MPT 228→258, LMCA 114→139. Original questions only. Every wrong choice has a `dx` note (why it is tempting). Computed answers were recomputed separately in Python with exact fractions and matched to the marked choice; conceptual and pedagogy items were reviewed by hand. LMCA items are written to be done without a calculator.
+- **Count fix**: the ten `X01`–`X10` questions in each of these two courses are added in the page's module script, which the audit did not read, so they were live but uncounted (earlier entries say 218 and 104). `scripts/audit-course-content.mjs` now reads them, and the displayed counts include them.
+
+**MPT** (`w261223m01`–`m30`)
+- Number: m01–m05
+- Algebra: m06–m10
+- Spatial Sense: m11–m15
+- Data & Probability: m16–m20
+- Financial Literacy: m21–m24
+- Pedagogy: m25–m30
+
+**LMCA** (`w261223l01`–`l25`)
+- Number Sense & Numeration: l01–l05
+- Measurement: l06–l10
+- Patterning & Algebra: l11–l15
+- Data Management & Probability: l16–l20
+- Commercial & Financial Math: l21–l25
+
 ## 2026-12-21 (weekly content refresh)
 MHF4U 327→337, MCR3U 258→266, SCH4U 376→386. One indirect Challenge (`h2:1`, `ind:1`) and one Application question per unit. All numeric answers independently recomputed in Python (sympy) and checked against the page data; several first-draft questions were swapped out before shipping because they duplicated existing ones.
 

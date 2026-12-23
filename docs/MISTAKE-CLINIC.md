@@ -30,7 +30,7 @@ No new collections and no rule changes: the rules are per-document. Nothing is s
 | MHF4U | 16 | 32 | yes | |
 | MCR3U | 17 | 34 | yes | |
 | MPT | 14 | 28 | no | bank-style course: cards sit at the top of the Study Hub |
-| LMCA | 12 | 24 | no | same as MPT |
+| LMCA | 12 | 26 | no | same as MPT |
 
 MPT and LMCA have no lesson pages, so cards are linked to strands instead of lessons.
 
