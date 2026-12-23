@@ -55,7 +55,9 @@ These are minimums, not a reason to pad. If a unit is small, say so in the cours
 
 ## Content fields
 
-All content is in `var <ID> = {}` inside `<ID>/index.html`. MPT and LMCA are question-bank pages with a different layout.
+All content is in `var <ID> = {}` inside `<ID>/index.html`. MPT and LMCA prepare for one
+test and are organized by strand: see [PREP-KIT.md](PREP-KIT.md). For those two, the checker reads the study content and the
+browser script opens each tab; `node scripts/test-prep-kit.mjs` checks their questions and arithmetic.
 
 | List | One entry |
 |---|---|
@@ -111,7 +113,7 @@ well below the answer, or 0 is marked correct.
 ## Films
 
 One or two for the course's hardest ideas; more is overkill. They are short and silent, never start by themselves,
-and have a poster and a text description. Source goes in [`films/chalk/`](../films/chalk/README.md) or
+and have a poster and a text description. `films/chalk/render.mjs` renders them. Source goes in [`films/chalk/`](../films/chalk/README.md) or
 [`remotion/`](../remotion/README.md).
 
 ## Correctness

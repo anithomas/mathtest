@@ -32,7 +32,10 @@ function load(id) {
   const run = (src, tail) => { const ctx = { console, module: { exports: {} } }; ctx.globalThis = ctx; ctx.window = ctx; vm.runInNewContext(src + tail, ctx, { timeout: 5000 }); return ctx; };
   const block = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(b => b.includes(`var ${id} = {}`));
   if (block) return { html, prep: false, d: run(block, `\n;globalThis.__d = ${id};`).__d };
-  if (has(id, 'course.js')) return { html, prep: true, d: run(read(id, 'course.js'), '').PREP };
+  if (has(id, 'course.js')) { // prep courses (docs/PREP-KIT.md): study content in course.js, Mistake Clinic cards in the page
+    const d = run(read(id, 'course.js'), '').PREP, cards = html.match(/\nconst MISTAKES = (\[[\s\S]*?\n\]);/);
+    return { html, prep: true, d: { ...d, MISTAKES: cards ? vm.runInNewContext(`(${cards[1]})`) : [], PLAN8: (d.PLAN8 || []).map(w => Array.isArray(w) ? { lessons: w } : w) } };
+  }
   return { html, prep: true, d: null };
 }
 const clean = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -41,7 +44,8 @@ const tolOf = q => q.tol || Math.max(0.005, 0.001 * Math.abs(q.ans)); // same ru
 /* ---------- independent answer check ---------- */
 if (args.includes('--blind') || args.includes('--key')) {
   const { d } = load(course), items = [];
-  d.Q.forEach(q => { if (q.t !== 'write') items.push({ id: q.id, u: q.u, p: q.p, o: q.o, un: q.un, right: q.t === 'mc' ? q.o[q.a] : q.ans, tol: q.t === 'num' ? tolOf(q) : undefined }); });
+  (d.CHALLENGE || []).forEach(q => items.push({ id: q.id, u: (d.UNITS.find(u => u.s === q.strand) || {}).id, p: q.q, o: q.opts, right: q.opts[q.ans] })); // prep courses
+  (d.Q || []).forEach(q => { if (q.t !== 'write') items.push({ id: q.id, u: q.u, p: q.p, o: q.o, un: q.un, right: q.t === 'mc' ? q.o[q.a] : q.ans, tol: q.t === 'num' ? tolOf(q) : undefined }); });
   d.LESSONS.forEach(l => items.push({ id: `${l.id}:check`, u: l.u, p: l.check.p, o: l.check.o, un: l.check.un, right: l.check.o ? l.check.o[l.check.a] : l.check.ans, tol: l.check.o ? undefined : tolOf(l.check) }));
   (d.MISTAKES || []).forEach(m => items.push({ id: `${m.id}:redo`, u: m.u, p: m.redo.p, o: m.redo.o, right: m.redo.o[m.redo.a] }));
   (d.GUIDED || []).forEach(g => g.steps.forEach((s, i) => items.push({ id: `${g.id}:${i + 1}`, u: g.u, p: `${g.p} || Step ${i + 1}: ${s.q}`, un: s.un, right: s.ans, tol: tolOf(s) })));
@@ -75,9 +79,14 @@ function score(id) {
   }
   // amount overall
   const listed = (name, src) => { const m = src.match(new RegExp(`const ${name} = (\\[[^\\n]*\\]);`)); return m ? vm.runInNewContext(m[1]) : []; };
-  const models = listed('MODEL_LIST', html).map(x => x[0]), tools = listed('TOOLS', html).map(x => x[0]);
+  const models = (prep ? d.MODELS || [] : listed('MODEL_LIST', html)).map(x => x[0]), tools = listed('TOOLS', html).map(x => x[0]);
   const total = { lessons: L.length, guided: (d.GUIDED || []).length, glossary: (d.GLOSSARY || []).length, planWeeks: (d.PLAN8 || []).length };
   if (!prep) Object.assign(total, { interactives: models.length + tools.length, films: L.filter(l => l.vid).length, wordProblems: Q.filter(q => q.w).length, strategies: (d.STRATEGIES || []).length });
+  if (prep) { // the plan is as long as the time before that test, so its length isn't scored
+    delete total.planWeeks; total.interactives = models.length;
+    if (!d.PLAN8.length) bad.push('no study plan');
+    for (const u of U) if (!(d.CHALLENGE || []).some(q => q.strand === u.s)) bad.push(`${u.id}: no Challenge questions`);
+  }
   for (const [k, v] of Object.entries(total)) if (v < want('total', k)) bad.push(`${v} ${k}, target ${want('total', k)}`);
 
   // every lesson complete, every link leads somewhere
@@ -90,7 +99,7 @@ function score(id) {
   for (const l of L) {
     for (const [ok, what] of [[l.t, 'title'], [l.big, 'explanation (big)'], [l.how?.length >= 3, 'at least 3 steps (how)'], [l.ex?.p && l.ex?.s?.length >= 2, 'worked example (ex)'], [l.watch, 'watch-out'], [l.check?.why || numeric(l), 'quick check with a reason']]) if (!ok) bad.push(`lesson ${l.id}: no ${what}`);
     if (l.check && !numeric(l)) mc(l.check.o, l.check.a, `lesson ${l.id} check`);
-    if (!/^u\d-\d+$/.test(l.id) || l.id.split('-')[0] !== l.u) bad.push(`lesson ${l.id}: id must be <unit>-<number>`);
+    if (!(prep ? /^[a-z]+\d*-\d+$/ : /^u\d-\d+$/).test(l.id) || l.id.split('-')[0] !== l.u) bad.push(`lesson ${l.id}: id must be <unit>-<number>`);
     (Array.isArray(l.mx) ? l.mx : l.mx ? [l.mx] : []).forEach(m => { if (!cards.has(m)) bad.push(`lesson ${l.id}: Mistake Clinic card ${m} does not exist`); });
     if (l.model && !models.includes(l.model)) bad.push(`lesson ${l.id}: model "${l.model}" is not in MODEL_LIST`);
     if (l.vid) {
@@ -99,9 +108,9 @@ function score(id) {
     }
   }
   const planned = new Set((d.PLAN8 || []).flatMap(w => w.lessons || []));
-  planned.forEach(x => { if (!lessonIds.has(x)) bad.push(`8-week plan links to ${x}, which does not exist`); });
+  planned.forEach(x => { if (!lessonIds.has(x)) bad.push(`study plan links to ${x}, which does not exist`); });
   const unplanned = L.filter(l => !planned.has(l.id)).map(l => l.id);
-  if (unplanned.length) bad.push(`not in the 8-week plan: ${unplanned.join(', ')}`);
+  if (unplanned.length) bad.push(`not in the study plan: ${unplanned.join(', ')}`);
   for (const m of d.MISTAKES || []) {
     if (m.l && !lessonIds.has(m.l)) bad.push(`${m.id}: links to lesson ${m.l}, which does not exist`);
     if (m.redo) mc(m.redo.o, m.redo.a, `${m.id} redo`); else bad.push(`${m.id}: no redo question`);
