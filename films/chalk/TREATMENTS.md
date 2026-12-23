@@ -75,6 +75,7 @@ None: the portal plays these lesson clips silent.
 | `backwards` | 23 ÷ 2 − 5 | undo the last step first: − 5, then ÷ 2 | 23 − 5 = 18, 18 ÷ 2 = 9, check 9 × 2 + 5 = 23 | the unknown start |
 | `mean` | "mean is about 5" | mean = 50 ÷ 5 = 10; median = 5 | dot plot 0–30, median and mean marked; an outlier drags the mean | the outlier 30 |
 | `markup` | "markup = margin = 25%" | markup = 10 ÷ 40 = 25%; margin = 10 ÷ 50 = 20% | markup ÷ cost, margin ÷ selling price | the divisor |
+| `workers` | 3 people take "4.5 hours" (4 take 6) | work: 4 × 6 = 24; 24 ÷ 3 = 8 hours | the same 24 squares as 4 rows of 6 and 3 rows of 8 | the unknown time, 8 |
 
 Each matches a heading in the LMCA Study Hub notes and is placed under it.
 

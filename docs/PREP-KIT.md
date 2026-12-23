@@ -20,6 +20,8 @@ Markup is `{top|bottom}`, `^{sup}` and `_{sub}`. Don't put a fraction inside a f
 
 ## Adding questions to MPT or LMCA
 
+**LMCA stops at Ontario Grade 7.** Lakehead sets its assessment at a Grade 6/7 level. Leave out Grade 8+ work: multiplying or dividing negative numbers, expanding with a negative, exponent laws, slope, spheres and the Pythagorean theorem. The kindergarten to Grade 6 range is what graduates teach, not the level of the test.
+
 1. Add the question to the bank in `<COURSE>/index.html` as before.
 2. Give it a hint: `h:'…'` on the question, or an entry in `HINTS` in `<COURSE>/course.js`. The hint names the first idea to try and never states the answer.
 3. Update the counts shown on the course sign-in page and on the root catalogue card. They include Challenge and written questions.
