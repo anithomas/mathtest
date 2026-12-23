@@ -166,6 +166,7 @@ new rule at once. The skill's own text needs a change only when the order of the
 | 2026-12-23 | Every course has chemistry's interactions, study material, cheat sheet and difficulty levels | Whole page |
 | 2026-12-23 | Motion graphics and interactives in every course | Interactives; Films |
 | 2026-12-23 | Questions and answers thoroughly checked before release | Correctness |
+| 2026-12-23 | No free sign-up in any course; only students an admin adds | Where a course is wired |
 | 2026-12-23 | Requests that apply to the skill are added to it automatically | This section |
 
 ## Where a course is wired
@@ -179,8 +180,10 @@ By hand: a "coming soon" card that names this course and others, `README.md`, `d
 service, and the lesson, question and worked-example counts: sign-in card, catalogue card (attributes, `aria-label` and
 visible numbers), README, setup file and design notes.
 
-In Firebase, by an administrator: publish the rules, then create `courseSettings/<ID>` with `selfEnrollmentOpen: true` and
-`priceCents: 0`. Without the second step only invited accounts can join.
+In Firebase, by an administrator: publish the rules.
+
+**Access is admin-only in every course.** Students get in only when an administrator adds them in **Admin**. Don't create a
+`courseSettings/<ID>` document with `selfEnrollmentOpen: true`, and don't offer free enrollment on any page.
 
 ## Before it goes live
 
