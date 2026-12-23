@@ -47,3 +47,8 @@ Build MathTest Trail as a LogicManse-branded study product that helps students u
 ## MPT and LMCA questions
 
 Every question in the MPT and LMCA banks needs a hint: put `h:'…'` on the question, or add it to `HINTS` in the course's `course.js`. Then update the displayed counts and run `node scripts/audit-course-content.mjs` and `node scripts/test-prep-kit.mjs`. See `docs/PREP-KIT.md`.
+
+## Rules that hold for every course
+
+- Before a course or a new question goes live, confirm every answer by an independent solve and record it (`docs/COURSE-STANDARD.md`, "Correctness").
+- When the owner asks for a change in one course that should hold for all of them, also add it to `docs/COURSE-STANDARD.md` in the same pull request, without being asked. Add it to the check scripts and `scripts/new-course.mjs` where they can cover it.

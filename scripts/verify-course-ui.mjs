@@ -94,6 +94,17 @@ const exercise = async (scope, label) => { // move every control to both ends an
   for (const c of await box.locator('input[type=checkbox]').all()) { controls++; await c.click(); changed ||= (await box.innerHTML()) !== before; await badText(page, scope); }
   for (const c of await box.locator('select').all()) { controls++; for (const v of await c.locator('option').evaluateAll(o => o.map(x => x.value))) { await c.selectOption(v); changed ||= (await box.innerHTML()) !== before; await badText(page, scope); } }
   const buttons = await box.locator('button').count(); for (let i = 0; i < buttons; i++) { controls++; const b = box.locator('button').nth(i); if (await b.count() && await b.isEnabled()) { await b.click(); changed ||= (await box.innerHTML()) !== before; await badText(page, scope); } }
+  if (await box.locator('.mdl-play').count()) { // Play must move the picture by itself, and Pause must stop it
+    const play = box.locator('.mdl-play'), picture = () => box.evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('.mdl-play').forEach(b => b.remove()); return c.innerHTML; });
+    await page.emulateMedia({ reducedMotion: 'no-preference' }); await box.locator('input[type=range]').evaluateAll(els => els.forEach(e => { e.value = e.min; e.dispatchEvent(new Event('input', { bubbles: true })); }));
+    if (/Pause/.test(await play.innerText())) await play.click();
+    await play.click(); const from = await picture(); let moved = false;
+    for (let i = 0; i < 25 && !moved; i++) { await page.waitForTimeout(80); moved = (await picture()) !== from; }
+    if (!moved) fail(`${label}: Play does not move anything`);
+    if (/Pause/.test(await play.innerText())) await play.click();
+    const still = await picture(); await page.waitForTimeout(150); if ((await picture()) !== still) fail(`${label}: Pause does not stop it`);
+    await badText(page, scope); await page.emulateMedia({ reducedMotion: 'reduce' });
+  }
   if (!controls && !(await box.locator('input').count())) fail(`${label} has nothing to interact with`); else if (controls && !changed) fail(`${label} does not respond to its controls`);
   const unnamed = await box.locator('input,select').evaluateAll(els => els.filter(e => !e.labels?.length && !e.getAttribute('aria-label')).length); if (unnamed) fail(`${label}: ${unnamed} control(s) have no name for a screen reader (inside a label that holds an <output> first, the label names the output: add aria-label)`);
   for (const s of await box.locator('svg').all()) if (!(await s.evaluate(e => e.getAttribute('aria-hidden') === 'true' || !!e.querySelector('title') || !!e.getAttribute('aria-label') || !!e.closest('[role=img]')))) fail(`${label}: a drawing has no text title`);
@@ -110,6 +121,7 @@ else if (part === 'study') {
     else { await page.locator(`[data-sec="${u}"] .cm-node`).first().focus(); await page.keyboard.press('Enter'); }
     for (const b of await page.locator(`[data-sec="${u}"] [data-wa]`).evaluateAll(b => b.map(x => x.dataset.wa))) await page.click(`[data-wa="${b}"]`);
     for (const m of await page.locator(`[data-sec="${u}"] [data-model]`).evaluateAll(e => e.map(x => x.dataset.model))) await exercise(`[data-sec="${u}"] [data-model="${m}"]`, `in-lesson model "${m}"`);
+    if (!(await page.locator(`[data-sec="${u}"]`).locator('video, .mdl-play, [data-moves]').count())) fail('nothing in this unit moves: add a film or a model with a Play button');
     await shot(page, `unit-${u}`);
   });
   await step('lesson quick check', async () => { await openSec(data.units[0]); await page.locator('[data-lc]').first().click(); if (!(await page.locator('.qcheck .explain').count())) fail('no feedback after answering'); });

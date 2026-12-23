@@ -1,5 +1,6 @@
 /* Calculus interactive models (limits, tangents, the number e, motion, optimization, dot products, lines and planes) and concept maps. Self-contained SVG + DOM; the course
    page loads this with a dynamic import and calls mountAll(root) after rendering the Study Hub. */
+import { addPlay } from "../motion.js";
 const fmt = (v, d = 2) => { const r = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d); return (Number(r) === 0 ? (0).toFixed(d) : r).replace("-", "−"); };
 
 /* ---------------- Tangent explorer: the slope of f is the height of f′ ---------------- */
@@ -286,6 +287,6 @@ function conceptMap(el){
 }
 
 export function mountAll(root){
-  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); addPlay(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }

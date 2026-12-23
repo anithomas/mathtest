@@ -1,6 +1,7 @@
 /* SCH4U interactive models: energy diagrams, titration curves, galvanic cells, VSEPR shapes and unit concept maps.
    Self-contained (plain SVG + DOM, no dependencies). The course page loads this with a dynamic import and calls
    mountAll(root) after rendering the Study Hub; every model is keyboard-operable through native form controls. */
+import { addPlay } from "../motion.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const fmt = (v, d = 2) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
@@ -100,7 +101,7 @@ function titrationModel(el){
     <div class="mdl-controls">
       <div class="lenrow" role="group" aria-label="Acid type"><button class="lenbtn sel" data-acid="weak">Weak acid</button><button class="lenbtn" data-acid="strong">Strong acid (HCl)</button></div>
       <label id="ti-pka-l">Weak acid pK<sub>a</sub> <output id="ti-pka-o">4.74</output> (4.74 = acetic acid)<input id="ti-pka" type="range" min="3" max="7" step="0.01" value="4.74"></label>
-      <label>NaOH added <output id="ti-v-o">12.50</output> mL<input id="ti-v" type="range" min="0" max="50" step="0.25" value="12.5"></label>
+      <label>NaOH added <output id="ti-v-o">12.50</output> mL<input id="ti-v" data-play type="range" min="0" max="50" step="0.25" value="12.5"></label>
     </div>
     <svg id="ti-svg" viewBox="0 0 380 240" role="img" aria-labelledby="ti-t" class="mdl-svg"><title id="ti-t">Titration curve of pH against volume of base added</title></svg>
     <div class="mdl-readout" id="ti-read" aria-live="polite"></div>`;
@@ -148,6 +149,7 @@ function cellModel(el){
     </div>
     <svg id="gc-svg" viewBox="0 0 380 230" role="img" aria-labelledby="gc-t" class="mdl-svg"><title id="gc-t">Galvanic cell diagram</title></svg>
     <div class="mdl-readout" id="gc-read" aria-live="polite"></div>`;
+  el.dataset.moves = "1"; // the electrons move by CSS animation (.mdl-flow), so there is no Play button
   const a = el.querySelector("#gc-a"), b = el.querySelector("#gc-b");
   function draw(){
     const m1 = METALS.find(m => m[0] === a.value), m2 = METALS.find(m => m[0] === b.value);
@@ -323,7 +325,7 @@ function bufferModel(el){
     <p>Two beakers hold 1.0 L each: pure water, and a buffer of ethanoic acid (CH<sub>3</sub>COOH) with sodium ethanoate (CH<sub>3</sub>COO<sup>−</sup>), K<sub>a</sub> = 1.8 × 10<sup>−5</sup>. Add strong acid or strong base and compare the pH.</p>
     <div class="mdl-controls two">
       <label>Buffer strength: <output id="bf-c-o">0.10</output> mol of each<input id="bf-c" type="range" min="0.02" max="0.30" step="0.01" value="0.10"></label>
-      <label>Added: <output id="bf-n-o">none</output><input id="bf-n" type="range" min="-0.40" max="0.40" step="0.005" value="0" aria-describedby="bf-n-h"></label>
+      <label>Added: <output id="bf-n-o">none</output><input id="bf-n" data-play type="range" min="-0.40" max="0.40" step="0.005" value="0" aria-describedby="bf-n-h"></label>
     </div>
     <p class="note" id="bf-n-h">Slide left to add HCl (strong acid), right to add NaOH (strong base).</p>
     <svg id="bf-svg" viewBox="0 0 380 240" role="img" aria-labelledby="bf-t" class="mdl-svg"><title id="bf-t">pH against moles of strong acid or base added, for the buffer and for pure water</title></svg>
@@ -406,7 +408,7 @@ function nameControls(el){
   });
 }
 export function mountAll(root){
-  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); addPlay(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }
 export { titrationPH, tailFraction, bufferPH, waterPH };

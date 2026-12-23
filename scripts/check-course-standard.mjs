@@ -5,10 +5,14 @@
 //   node scripts/check-course-standard.mjs SBI4U              full report; exits 1 if a "full" target or a rule is missed
 //   node scripts/check-course-standard.mjs SBI4U --level floor   the lower targets agreed for the older courses
 //   node scripts/check-course-standard.mjs SBI4U --blind [u1]    questions without answers, for an independent solve
-//   node scripts/check-course-standard.mjs SBI4U --key key.json  compare that solve ({"id": number or option text}) with the page
+//   node scripts/check-course-standard.mjs SBI4U --review [u1]   model answers and worked examples, to read line by line
+//   node scripts/check-course-standard.mjs SBI4U --key key.json [--record]   compare {"id": number, option text, or "ok"
+//       for a text that was read} with the page; --record saves what agreed in scripts/answer-checks/SBI4U.json
+//   Add --new to --blind or --review for only what is not confirmed yet.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,7 +24,7 @@ if (!['full', 'floor'].includes(level)) { console.error('--level is "full" or "f
 // "full" is what chemistry has in its thinnest unit (except Mistake Clinic cards and guided problems, where MHF4U
 // covers every unit and chemistry does not). "floor" is the minimum agreed for bringing the older courses up.
 const TARGETS = {
-  unit: { lessons: [7, 4], worked: [4, 2], formulas: [9, 6], questions: [60, 0], challenge: [19, 1], indirect: [6, 0], written: [4, 0], mistakes: [3, 0], guided: [1, 0] },
+  unit: { lessons: [7, 4], worked: [4, 2], formulas: [9, 6], questions: [60, 0], challenge: [19, 1], indirect: [6, 0], written: [4, 0], mistakes: [3, 0], guided: [1, 0], models: [1, 0], moving: [1, 1] },
   total: { lessons: [32, 0], guided: [6, 5], glossary: [50, 40], interactives: [6, 6], films: [2, 1], wordProblems: [20, 0], strategies: [8, 0], planWeeks: [8, 8] },
 };
 const want = (group, key) => TARGETS[group][key][level === 'full' ? 0 : 1];
@@ -41,25 +45,65 @@ function load(id) {
 const clean = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const tolOf = q => q.tol || Math.max(0.005, 0.001 * Math.abs(q.ans)); // same rule as the pages
 
-/* ---------- independent answer check ---------- */
-if (args.includes('--blind') || args.includes('--key')) {
-  const { d } = load(course), items = [];
-  (d.CHALLENGE || []).forEach(q => items.push({ id: q.id, u: (d.UNITS.find(u => u.s === q.strand) || {}).id, p: q.q, o: q.opts, right: q.opts[q.ans] })); // prep courses
-  (d.Q || []).forEach(q => { if (q.t !== 'write') items.push({ id: q.id, u: q.u, p: q.p, o: q.o, un: q.un, right: q.t === 'mc' ? q.o[q.a] : q.ans, tol: q.t === 'num' ? tolOf(q) : undefined }); });
-  d.LESSONS.forEach(l => items.push({ id: `${l.id}:check`, u: l.u, p: l.check.p, o: l.check.o, un: l.check.un, right: l.check.o ? l.check.o[l.check.a] : l.check.ans, tol: l.check.o ? undefined : tolOf(l.check) }));
-  (d.MISTAKES || []).forEach(m => items.push({ id: `${m.id}:redo`, u: m.u, p: m.redo.p, o: m.redo.o, right: m.redo.o[m.redo.a] }));
-  (d.GUIDED || []).forEach(g => g.steps.forEach((s, i) => items.push({ id: `${g.id}:${i + 1}`, u: g.u, p: `${g.p} || Step ${i + 1}: ${s.q}`, un: s.un, right: s.ans, tol: tolOf(s) })));
-  if (args.includes('--blind')) {
-    const unit = opt('--blind');
-    for (const { id, u, p, o, un } of items) if (!unit || unit === u) console.log(JSON.stringify({ id, u, p, o: o && [...o].sort(), un }));
+/* ---------- independent answer check ----------
+   answers: solved again from the wording alone. texts: model answers and worked examples, read line by line.
+   Each has a fingerprint of its wording and answer, so a question that changes after it was confirmed needs a new check. */
+function checkable(d, html) {
+  const answers = [], texts = [], units = d.UNITS || [];
+  const strand = q => (units.find(u => u.s === q.strand) || {}).id;
+  if (!d.Q) { // prep courses keep their bank in the page
+    const block = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]), main = block.find(b => b.includes('const BANK')) || '';
+    const ctx = { module: { exports: {} }, console }; ctx.globalThis = ctx;
+    if (main) {
+      vm.runInNewContext(main + '\n;globalThis.BANK = BANK;', ctx, { timeout: 5000 });
+      for (const m of block.join('\n').matchAll(/BANK\.push\([\s\S]*?\n\]?\);/g)) if (!main.includes(m[0])) vm.runInNewContext(m[0], ctx, { timeout: 5000 });
+    }
+    for (const q of [...(ctx.BANK || []), ...(d.CHALLENGE || [])]) answers.push({ id: q.id, u: strand(q), p: q.q, o: q.opts, right: q.opts[q.ans] });
+    for (const q of d.WRITTEN || []) texts.push({ id: q.id, u: strand(q), text: q });
+  }
+  for (const q of d.Q || []) {
+    if (q.t === 'write') texts.push({ id: q.id, u: q.u, text: { p: q.p, model: q.model, chk: q.chk } });
+    else answers.push({ id: q.id, u: q.u, p: q.p, o: q.o, un: q.un, right: q.t === 'mc' ? q.o[q.a] : q.ans, tol: q.t === 'num' ? tolOf(q) : undefined });
+  }
+  for (const l of d.LESSONS || []) answers.push({ id: `${l.id}:check`, u: l.u, p: l.check.p, o: l.check.o, un: l.check.un, right: l.check.o ? l.check.o[l.check.a] : l.check.ans, tol: l.check.o ? undefined : tolOf(l.check) });
+  for (const m of d.MISTAKES || []) if (m.redo) answers.push({ id: `${m.id}:redo`, u: m.u, p: m.redo.p, o: m.redo.o, right: m.redo.o[m.redo.a] });
+  for (const g of d.GUIDED || []) g.steps.forEach((s, i) => answers.push({ id: `${g.id}:${i + 1}`, u: g.u, p: `${g.p} || Step ${i + 1}: ${s.q}`, un: s.un, right: s.ans, tol: tolOf(s) }));
+  for (const l of d.LESSONS || []) texts.push({ id: `${l.id}:example`, u: l.u, text: l.ex });
+  (d.WORKED || []).forEach(w => texts.push({ id: `worked:${w.u}:${clean(w.t)}`, u: w.u, text: { p: w.p, s: w.s, m: w.m } }));
+  const print = v => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 12);
+  answers.forEach(x => { x.print = print([x.p, x.o && [...x.o].sort(), x.right, x.un, x.tol]); });
+  texts.forEach(x => { x.print = print(x.text); });
+  return { answers, texts };
+}
+const recordFile = id => at('scripts', 'answer-checks', `${id}.json`);
+const readRecord = id => fs.existsSync(recordFile(id)) ? JSON.parse(fs.readFileSync(recordFile(id), 'utf8')) : null;
+
+if (['--blind', '--review', '--key'].some(f => args.includes(f))) {
+  if (!course || !courses.includes(course)) { console.error('Name a course first, such as: check-course-standard.mjs MCV4U --blind u1'); process.exit(2); }
+  const { d, html } = load(course), { answers, texts } = checkable(d, html);
+  const listing = args.includes('--blind') ? '--blind' : args.includes('--review') ? '--review' : null;
+  if (listing) {
+    const unit = opt(listing) && !opt(listing).startsWith('--') ? opt(listing) : null, done = args.includes('--new') ? readRecord(course) || {} : {};
+    const pick = arr => arr.filter(x => (!unit || x.u === unit) && done[x.id] !== x.print);
+    if (listing === '--blind') for (const { id, u, p, o, un } of pick(answers)) console.log(JSON.stringify({ id, u, p, o: o && [...o].sort(), un }));
+    else for (const { id, u, text } of pick(texts)) console.log(JSON.stringify({ id, u, ...text }));
     process.exit(0);
   }
-  const key = JSON.parse(fs.readFileSync(opt('--key'), 'utf8'));
-  const missing = items.filter(x => !(x.id in key)), wrong = items.filter(x => x.id in key && (typeof x.right === 'number' ? !(Math.abs(Number(key[x.id]) - x.right) <= x.tol) : clean(key[x.id]) !== clean(x.right)));
-  wrong.forEach(x => console.log(`DIFFERS ${x.id}: page says ${JSON.stringify(x.right)}, your solve says ${JSON.stringify(key[x.id])}`));
-  if (missing.length) console.log(`NOT SOLVED (${missing.length}): ${missing.map(x => x.id).join(', ')}`);
-  console.log(`${items.length - missing.length - wrong.length} of ${items.length} answers agree.`);
-  process.exit(wrong.length || missing.length ? 1 : 0);
+  const key = JSON.parse(fs.readFileSync(opt('--key'), 'utf8')), record = readRecord(course) || {};
+  const agrees = x => x.text ? key[x.id] === 'ok' : typeof x.right === 'number' ? key[x.id] !== '' && key[x.id] !== null && Math.abs(Number(key[x.id]) - x.right) <= x.tol : clean(key[x.id]) === clean(x.right);
+  const all = [...answers, ...texts], ids = new Set(all.map(x => x.id)), given = all.filter(x => x.id in key), wrong = given.filter(x => !agrees(x));
+  Object.keys(key).filter(k => !ids.has(k)).forEach(k => console.log(`UNKNOWN ${k}: no such question`));
+  wrong.forEach(x => console.log(x.text ? `NOT OK ${x.id}: ${key[x.id]}` : `DIFFERS ${x.id}: page says ${JSON.stringify(x.right)}, your solve says ${JSON.stringify(key[x.id])}`));
+  if (args.includes('--record')) {
+    given.forEach(x => { if (agrees(x)) record[x.id] = x.print; else delete record[x.id]; });
+    const kept = Object.fromEntries(Object.entries(record).filter(([k]) => ids.has(k)).sort(([a], [b]) => a < b ? -1 : 1));
+    fs.mkdirSync(path.dirname(recordFile(course)), { recursive: true });
+    fs.writeFileSync(recordFile(course), JSON.stringify(kept, null, 1) + '\n');
+    Object.assign(record, kept);
+  }
+  const open = all.filter(x => record[x.id] !== x.print && !(x.id in key && agrees(x)));
+  console.log(`${given.length - wrong.length} of ${given.length} in this key agree. ${open.length} of ${all.length} in the course still to confirm${open.length ? `: ${open.slice(0, 12).map(x => x.id).join(', ')}${open.length > 12 ? ' …' : ''}` : ''}.`);
+  process.exit(wrong.length || open.length ? 1 : 0);
 }
 
 /* ---------- score one course ---------- */
@@ -70,9 +114,12 @@ function score(id) {
   const by = (arr, u, f = x => x.u) => (arr || []).filter(x => f(x) === u);
 
   // amount per unit
+  const plays = /addPlay\(/.test(prep ? read('prep-models.js') : modelsSrc);
   for (const u of U) {
     const q = by(Q, u.id), row = { unit: u.id, lessons: by(L, u.id).length, worked: by(d.WORKED, u.id).length, formulas: by(d.FORMULAS, u.id, x => x[0]).length };
     if (!prep) Object.assign(row, { questions: q.length, challenge: q.filter(x => x.h2).length, indirect: q.filter(x => x.ind).length, written: q.filter(x => x.t === 'write').length, mistakes: by(d.MISTAKES, u.id).length, guided: by(d.GUIDED, u.id).length });
+    const lessons = by(L, u.id), withModel = lessons.filter(l => l.model).length; // a slider model plays through /motion.js
+    Object.assign(row, { models: withModel, moving: lessons.filter(l => l.vid).length + (plays ? withModel : 0) });
     table.push(row);
     for (const k of Object.keys(row).slice(1)) if (row[k] < want('unit', k)) bad.push(`${u.id}: ${row[k]} ${k}, target ${want('unit', k)}`);
     if (!prep) for (const c of 'KATC') if (!q.some(x => x.c === c)) bad.push(`${u.id}: no ${c} questions`);
@@ -172,6 +219,13 @@ function score(id) {
     }
     if (id !== 'SCH4U' && /wireEquilibriumModel|ATOMIC_MASS|chemistry calculators|Interactive Chemistry Tools/.test(engine)) bad.push('the page code still has chemistry text or tools');
     if (new RegExp(`const COLL = "${id.toLowerCase()}"`).test(html) === false) bad.push('COLL must be this course\'s own collection');
+  }
+  // every answer confirmed by an independent solve, and not changed since
+  const record = readRecord(id), toConfirm = checkable(d, html);
+  if (!record) (level === 'full' ? bad : warn).push('no answer-check record: solve every question from --blind, read --review, then --key … --record');
+  else for (const [what, arr] of [['answer(s)', toConfirm.answers], ['model answer(s) or example(s)', toConfirm.texts]]) {
+    const open = arr.filter(x => record[x.id] !== x.print).map(x => x.id);
+    if (open.length) bad.push(`${open.length} ${what} not confirmed since they were written or changed: ${open.slice(0, 8).join(', ')}${open.length > 8 ? ' …' : ''}`);
   }
   // portal wiring
   const wired = [['analytics.js', `${id}: {`], ['404.html', `"/${id}/"`], ['firestore.rules', `match /${id.toLowerCase()}/{uid}`], ['index.html', `href="/${id}/"`], ['scripts/audit-course-content.mjs', `'${id}/index.html'`], ['scripts/test-admin-analytics.mjs', `'${id}'`], ['README.md', `/${id}/`], ['docs/PRODUCT-DESIGN-NOTES.md', id], ['docs/MISTAKE-CLINIC.md', id]];

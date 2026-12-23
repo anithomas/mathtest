@@ -1,6 +1,7 @@
 /* MCR3U interactive models: function transformations, the discriminant, exponential growth, sequences & series,
    the sine-law ambiguous case, angles in standard position and sinusoids, plus unit concept maps.
    Self-contained (plain SVG + DOM, no dependencies). The course page loads this with a dynamic import and calls mountAll(root) after rendering the Study Hub. */
+import { addPlay } from "../motion.js";
 
 const fmt = (v, d = 2) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
 const num = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : fmt(v, 2)).replace("-", "−");
@@ -26,7 +27,7 @@ function frame(x0, x1, y0, y1, W = 360, H = 260, pad = 26){
   const axes = `${x0 < 0 && x1 > 0 ? `<line x1="${X(0)}" y1="${pad}" x2="${X(0)}" y2="${H - pad}" class="mdl-axis"/>` : ""}${y0 < 0 && y1 > 0 ? `<line x1="${pad}" y1="${Y(0)}" x2="${W - pad}" y2="${Y(0)}" class="mdl-axis"/>` : ""}`;
   return { X, Y, path, grid, axes, W, H, pad };
 }
-const slider = (id, label, min, max, step, val) => `<label>${label} <output id="${id}-o">${val}</output><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+const slider = (id, label, min, max, step, val, play) => `<label>${label} <output id="${id}-o">${val}</output><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"${play ? " data-play" : ""}></label>`;
 
 /* ---------------- 1. Transformations explorer ---------------- */
 const PARENTS = {
@@ -81,7 +82,7 @@ function growthModel(el){
     <div class="mdl-controls two">
       ${slider("gr-p", "Principal $", 500, 10000, 500, 5000)}
       ${slider("gr-r", "Annual rate %", 1, 12, 0.25, 6)}
-      ${slider("gr-t", "Years", 1, 40, 1, 20)}
+      ${slider("gr-t", "Years", 1, 40, 1, 20, true)}
       <label>Compounding<select id="gr-n" class="field"><option value="1">annually</option><option value="2">semi-annually</option><option value="4">quarterly</option><option value="12" selected>monthly</option><option value="365">daily</option></select></label>
     </div>
     <svg id="gr-svg" viewBox="0 0 360 240" role="img" aria-labelledby="gr-tt" class="mdl-svg"><title id="gr-tt">Growth of an investment over time</title></svg>
@@ -118,7 +119,7 @@ function seriesModel(el){
       ${slider("se-a", "First term a", -10, 20, 1, 3)}
       <label id="se-d-l">Common difference d <output id="se-d-o">2</output><input id="se-d" type="range" min="-5" max="5" step="1" value="2"></label>
       <label id="se-r-l" style="display:none">Common ratio r <output id="se-r-o">0.5</output><input id="se-r" type="range" min="-2" max="2" step="0.1" value="0.5"></label>
-      ${slider("se-n", "Number of terms n", 2, 20, 1, 10)}
+      ${slider("se-n", "Number of terms n", 2, 20, 1, 10, true)}
     </div>
     <svg id="se-svg" viewBox="0 0 360 240" role="img" aria-labelledby="se-t" class="mdl-svg"><title id="se-t">Terms and partial sums</title></svg>
     <div class="mdl-readout" id="se-read" aria-live="polite"></div>`;
@@ -337,6 +338,6 @@ function nameControls(el){
   });
 }
 export function mountAll(root){
-  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); } });
+  root.querySelectorAll("[data-model]").forEach(el => { if (!el.dataset.mounted && MODELS[el.dataset.model]){ el.dataset.mounted = "1"; MODELS[el.dataset.model](el); nameControls(el); addPlay(el); } });
   root.querySelectorAll("[data-cmap]").forEach(el => { if (!el.dataset.mounted){ el.dataset.mounted = "1"; conceptMap(el); } });
 }
