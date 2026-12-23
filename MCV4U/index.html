@@ -1495,13 +1495,7 @@ async function startFirebase(){
         try { await cloud.fns.getDoc(cloud.fns.doc(cloud.db, "users", u.uid)); }
         catch(e){
           if (e.code === "permission-denied"){
-            let settings;
-            try { settings = await enrollmentMod.readCourseSettings({ db: cloud.db, firestore: cloud.fns, courseId: COURSE_ID }); }
-            catch(e2){ signinError("We couldn't load this course's enrollment settings. Please try again later."); return; }
-            showEnrollmentGate(u, settings, async () => {
-              await enrollmentMod.createFreeCourseEnrollment({ db: cloud.db, firestore: cloud.fns, uid: u.uid, courseId: COURSE_ID, profile: { email, displayName: u.displayName || null } });
-              await enterAuthorized();
-            });
+            showEnrollmentGate(u);
             return;
           }
           signinError("We couldn't verify course access. Check your connection and try again.");
@@ -1534,22 +1528,11 @@ async function startFirebase(){
   $("#btn-signout").onclick = () => authMod.signOut(auth).then(() => location.reload());
 }
 function signinError(msg){ const b = $("#signin-err"); b.innerHTML = msg; b.classList.remove("hidden"); }
-function showEnrollmentGate(account, settings, onEnroll){
+function showEnrollmentGate(account){
   $("#app").classList.add("hidden"); $("#tabs").classList.add("hidden"); $("#view-signin").classList.remove("hidden");
   $("#btn-google").classList.add("hidden"); $("#signin-err").classList.add("hidden");
   const box = $("#enrollment-box"); box.classList.remove("hidden");
-  const open = settings?.selfEnrollmentOpen === true && settings?.priceCents === 0;
-  box.innerHTML = `<div class="card" style="padding:18px;text-align:left"><h2 style="font-size:1.2rem;margin:0 0 8px">${esc(settings?.title || COURSE_LABEL)}</h2><p style="margin:0 0 8px">Signed in as <b>${esc(account.email || "")}</b>.</p><p style="margin:0 0 14px">${open ? "This is a free course enrollment. Your lessons, practice, and progress will be saved to your account." : "Self-enrollment is not open for this course right now. Please contact your teacher for access."}</p>${open ? '<button id="btn-enroll-course" class="btn primary" style="width:100%">Join this course</button><div id="enroll-error" class="errbox hidden"></div>' : ""}<p class="note" style="margin:12px 0 0">You can also return to <a href="/">all courses</a>. <a href="/privacy.html">Privacy details</a>.</p></div>`;
-  if (!open) return;
-  $("#btn-enroll-course").onclick = async () => {
-    const button = $("#btn-enroll-course"), error = $("#enroll-error");
-    button.disabled = true; button.textContent = "Joining…"; error.classList.add("hidden");
-    try { await onEnroll(); }
-    catch(e){
-      error.textContent = e.code === "permission-denied" ? "Self-enrollment isn't enabled in Firebase yet. Please try again later." : (e.message || "We couldn't complete enrollment. Please try again.");
-      error.classList.remove("hidden"); button.disabled = false; button.textContent = "Join this course";
-    }
-  };
+  box.innerHTML = `<div class="card" style="padding:18px;text-align:left"><h2 style="font-size:1.2rem;margin:0 0 8px">${esc(COURSE_LABEL)}</h2><p style="margin:0 0 8px">Signed in as <b>${esc(account.email || "")}</b>.</p><p style="margin:0 0 14px">This account hasn't been added to the course yet. Ask your teacher to add this email address, then open this page again.</p><p class="note" style="margin:12px 0 0">You can also return to <a href="/">all courses</a>. <a href="/privacy.html">Privacy details</a>.</p></div>`;
 }
 function showSignin(){ $("#view-signin").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#tabs").classList.add("hidden"); $("#btn-google").classList.remove("hidden"); $("#enrollment-box").classList.add("hidden"); }
 
