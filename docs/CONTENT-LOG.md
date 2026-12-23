@@ -1,5 +1,8 @@
 # Weekly content log
 
+## 2026-12-23 (MCV4U second batch, to chemistry's depth per unit)
+MCV4U 307→361 (ids `c161`–`c670`, last two digits 61–70), Challenge 72→114, all indirect. Per unit: seven Challenge questions, one written Communication question and one or two short questions. Also lessons 1.7 and 3.7, five worked examples, six formula cards and one Mistake Clinic card (parallel or perpendicular to a plane). All 255 numeric answers in the course were recomputed in sympy and match.
+
 ## 2026-12-23 (new course: MCV4U Calculus and Vectors)
 New course with 307 original questions (ids `c101`–`c651`, first digit = unit): per unit about 14 Knowledge, 16 Application, 7 Thinking, 3 written Communication and 12 indirect Challenge questions. All 210 numeric answers were recomputed from the question wording in a separate sympy script and matched the page data. Problems caught before release: a wrong answer key (c523), two lines that did not meet (c610) and two plane questions with inconsistent numbers (c645, c649).
 

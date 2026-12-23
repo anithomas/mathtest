@@ -11,9 +11,9 @@ engine, sign-in and allowlist, with 43 lessons, worked examples, 337 practice qu
 tools, a Ferris-wheel model in lesson 3.10, step-checked guided problems, spaced-review flashcards, unit concept maps, a chalkboard film on the laws of logarithms (lesson 4.4) and an 8-week plan. See [MHF4U-SETUP.md](MHF4U-SETUP.md).
 
 **Grade 12 Calculus and Vectors (MCV4U):** https://mathtest.logicmanse.ca/MCV4U/. Same engine, sign-in and
-allowlist, with 41 lessons in six units, 19 worked examples, 307 practice questions (including a 72-question Challenge
+allowlist, with 43 lessons in six units, 24 worked examples, 361 practice questions (including a 114-question Challenge
 tier), seven interactive models (limits, tangent and derivative, the number e, motion, optimization, dot product, line
-and plane in space), a vector calculator, 18 Mistake Clinic cards, guided problems, spaced-review flashcards, unit
+and plane in space), a vector calculator, 19 Mistake Clinic cards, guided problems, spaced-review flashcards, unit
 concept maps, two chalkboard films and an 8-week plan. See [MCV4U-SETUP.md](MCV4U-SETUP.md).
 
 **Lakehead Math Competency (LMCA):** https://mathtest.logicmanse.ca/LMCA/. An independent study aid for
