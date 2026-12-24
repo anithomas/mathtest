@@ -12,7 +12,7 @@ The MCV4U Calculus and Vectors course lives at **https://mathtest.logicmanse.ca/
 
 Without the rules, progress stays on the student's device only.
 
-To add a student, open **Admin** in any course, enter their Google email and choose **Grade 12 · MCV4U**.
+To add a student, open **Admin** in any course, enter their Google email and tick **Grade 12 · MCV4U**. Students can open only the courses ticked for them.
 Student names and emails live only in Firestore, never in this public repo.
 
 ## Content

@@ -35,7 +35,7 @@ setup.
 ## Assigning a Grade 12 student
 
 1. Sign in (MPT, MHF4U or SCH4U) and open **Admin**.
-2. Enter the student's Google sign-in email and name, choose **Grade 12 · SCH4U Chemistry**, and click **Add**.
+2. Enter the student's Google sign-in email and name, tick **Grade 12 · SCH4U Chemistry**, and click **Add**.
    For someone already on the list, use the course dropdown next to their email to reassign them to SCH4U.
 3. Share the course URL directly: `https://mathtest.logicmanse.ca/SCH4U/`. The root URL is now a course catalogue;
    MHF4U lives at `https://mathtest.logicmanse.ca/MHF4U/` and MPT prep at `https://mathtest.logicmanse.ca/MPT/`.
@@ -100,9 +100,8 @@ each such question's hint spells out the expected entry format.
 
 Each course has its own URL and app folder (for example, `/MPT/`, `/MHF4U/` and `/SCH4U/`). To add a course, create a
 new folder with its own `index.html`, course content and progress collection, then add an available course card to
-the root `index.html`. Before inviting students into multiple courses, update the allowlist from the current single
-`course` field to a `courses` array and enforce each course's entitlement in Firestore rules. A URL by itself is
-navigation, not access control.
+the root `index.html`. A student opens only the
+courses ticked for them in **Admin** (the `courses` list on their `allowedUsers` record), and `firestore.rules` enforces it.
 
 When copying an existing course file as the starting point for a new one, every persistence reference must use the
 new course's own `const COLL = "<newcourseid>"` (set once, near `COURSE_ID`) — never a hardcoded collection-name
