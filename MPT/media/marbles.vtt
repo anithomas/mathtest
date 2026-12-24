@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00.500 --> 00:01.217
+8 marbles:
+
+00:01.217 --> 00:02.220
+5 red, 3 blue.
+
+00:02.220 --> 00:05.517
+You take 2 without looking, and you keep them.
+
+00:05.517 --> 00:08.540
+What is the chance that both are blue?
+
+00:08.690 --> 00:09.659
+First draw:
+
+00:09.659 --> 00:11.421
+3 of the 8 are blue.
+
+00:11.421 --> 00:12.073
+3/8.
+
+00:12.223 --> 00:13.252
+Say you get one.
+
+00:13.252 --> 00:14.388
+It stays out.
+
+00:14.788 --> 00:16.906
+It is easy to use 3/8 again.
+
+00:16.906 --> 00:19.097
+But look at what is left.
+
+00:19.397 --> 00:21.989
+7 marbles, and only 2 are blue.
+
+00:21.989 --> 00:24.630
+So the second chance is 2/7.
+
+00:24.930 --> 00:28.635
+Both must happen, so multiply.
+
+00:28.635 --> 00:31.106
+6/56, which is 3/28.
+
+00:31.106 --> 00:32.641
+About 11%.
+
+00:33.041 --> 00:36.675
+If you keep the first one, count again before the second.

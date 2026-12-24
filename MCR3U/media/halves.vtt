@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.500 --> 00:03.128
+Add 1/2, 1/4, 1/8, and never stop.
+
+00:03.128 --> 00:05.592
+Does the total grow forever?
+
+00:05.742 --> 00:08.183
+Here is a tray that holds exactly 1.
+
+00:08.183 --> 00:10.992
+Start with half a block of chocolate.
+
+00:11.192 --> 00:14.084
+1/4 fills half of the space that is left.
+
+00:14.084 --> 00:17.346
+1/8 fills half of what is left after that.
+
+00:17.446 --> 00:19.324
+Every new piece does the same.
+
+00:19.324 --> 00:22.130
+It fills half of the gap, and only half.
+
+00:22.930 --> 00:26.886
+So the pieces never run out, but the tray never overflows.
+
+00:26.886 --> 00:29.982
+The total gets as close to 1 as you like.
+
+00:30.282 --> 00:32.462
+That is the formula:
+
+00:32.462 --> 00:35.187
+first term ÷ (1 − ratio).
+
+00:35.187 --> 00:37.448
+1/2 over 1/2 is 1.
+
+00:37.648 --> 00:41.628
+It only works when the ratio is between −1 and 1.

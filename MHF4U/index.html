@@ -9,6 +9,7 @@
 <script src="/usage.js"></script>
 <script>window.LMUsage = window.LMUsage || { SECTIONS: [], bump: function () {}, merge: function (a, b) { return Object.assign({}, a, b); } };</script>
 <script src="/hints.js"></script>
+<script src="/narrate.js" defer></script>
 <script>window.LMHints = window.LMHints || { list: function (q) { return q && typeof q.h === "string" && q.h ? [q.h] : Array.isArray(q && q.h) ? q.h.filter(function (x) { return typeof x === "string" && x; }) : []; }, canMore: function (q, n) { return (n | 0) < window.LMHints.list(q).length; }, boxHtml: function (q, n, M) { var l = window.LMHints.list(q); return (n | 0) > 0 && l.length ? '<div class="explain hintbox"><b>\u{1F4A1} Hint</b><br><span class="m">' + M(l.slice(0, n).join(" ")) + "</span></div>" : ""; }, noticeHtml: function () { return ""; } };</script>
 <title>MathTest Trail · MHF4U Advanced Functions</title>
 <style>
@@ -844,7 +845,7 @@ MHF4U.LESSONS = [
  watch:'Multiplying {x + 1|x − 2} ≤ 3 through by (x − 2) flips the answer for every x < 2.',
  check:{p:'Solve {x − 1|x + 4} < 0.',o:['x < −4 or x > 1','−4 < x < 1','−4 ≤ x ≤ 1','x > 1'],a:1,why:'Critical values −4 and 1. The fraction is negative between them. Neither endpoint counts: −4 makes it undefined and 1 makes it 0.'}},
 /* ---------- Unit 3 ---------- */
-{id:'u3-1',u:'u3',model:'radian',mx:["mx-radian-arc"],t:'Radians, arc length and angular velocity',
+{id:'u3-1',u:'u3',vid:{f:'radian',snd:1,alt:'What does one radian look like?',desc:'A strap as long as the wheel’s radius is laid along the rim. The angle it covers is 1 radian, about 57.3°. A second strap, a third strap and another 0.14 of a strap reach exactly half way round, so half a turn, 180°, is π radians. A wheel 1.5 times as big appears beside the first. Its strap is 1.5 times as long, and it covers the same angle, 1 radian. In general, radians = arc length ÷ radius.'},model:'radian',mx:["mx-radian-arc"],t:'Radians, arc length and angular velocity',
  big:'A radian is the angle that cuts off an arc exactly as long as the radius. Once around a circle is 2π radians, so π radians = 180°. Radians make arc length and speed formulas simple.',
  how:['Degrees to radians: multiply by {π|180}. Radians to degrees: multiply by {180|π}.','Arc length: a = rθ, with θ in radians.','Angular velocity: ω = {θ|t}, in radians per second (or minute).','One revolution is 2π radians, so n revolutions per minute is 2πn rad/min.'],
  ex:{p:'Convert 225° to radians. Then find the arc length on a circle of radius 8 cm for θ = {3π|4}.',s:['225 × {π|180} = {5π|4}.','a = rθ = 8 × {3π|4} = 6π ≈ 18.85 cm.']},
@@ -918,7 +919,7 @@ MHF4U.LESSONS = [
  watch:'For y = log(5 − x), the argument must be positive: 5 − x > 0, so x < 5.',
  check:{p:'What is the domain of y = log(5 − x)?',o:['x > 5','x < 5','x > −5','all real numbers'],a:1,why:'5 − x > 0 gives x < 5.'}},
 {id:'u4-4',u:'u4',mx:["mx-log-laws"],t:'Laws of logarithms',
- vid:{f:'logs',alt:'Animation: is log a + log b the same as log(a + b)?',desc:'A chalkboard asks what log a + log b equals. A pupil writes log(a + b). That is wiped and replaced with log(a × b), with the a, × and b in orange, and the line "adding logs = multiplying". The second board checks it with numbers: log 100 + log 1000 = 2 + 3 = 5, and log(100 × 1000) = log 100000 = 5, which matches. In the pupil\'s hand: but log 1100 is only about 3, so log(a + b) does not work.'},
+ vid:{f:'logs',snd:1,alt:'Animation: is log a + log b the same as log(a + b)?',desc:'A chalkboard asks what log a + log b equals. A pupil writes log(a + b). That is wiped and replaced with log(a × b), with the a, × and b in orange, and the line "adding logs = multiplying". The second board checks it with numbers: log 100 + log 1000 = 2 + 3 = 5, and log(100 × 1000) = log 100000 = 5, which matches. In the pupil\'s hand: but log 1100 is only about 3, so log(a + b) does not work.'},
  big:'Because logs are exponents, the exponent laws turn into log laws. They let you combine several logs into one, or split one log apart.',
  how:['Product: log_{b}(xy) = log_{b} x + log_{b} y.','Quotient: log_{b}({x|y}) = log_{b} x − log_{b} y.','Power: log_{b}(x^{n}) = n log_{b} x.','Change of base: log_{b} x = {log x|log b}, for calculator work.'],
  ex:{p:'Evaluate log_{2} 12 + log_{2} 6 − log_{2} 9.',s:['Combine: log_{2}({12 × 6|9}).','= log_{2}({72|9}) = log_{2} 8.','= 3.']},
@@ -3732,8 +3733,8 @@ const workedShown = {};
 /* Short self-hosted chalkboard animation (source: /films/chalk). Never autoplays; has controls, a poster and a text description. */
 function videoHTML(v){
   const src = "/MHF4U/media/" + v.f;
-  return `<figure class="lm-vid"><video controls muted playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">Your browser can't play this animation. Read the text description below instead.</video>
-    <figcaption><b>🎬 Watch:</b> ${M(v.alt)}</figcaption>
+  return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt"${v.cap === 0 ? "" : " default"}>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
+    <figcaption><b>${v.snd ? "🔊 Watch and listen:" : "🎬 Watch:"}</b> ${M(v.alt)}</figcaption>
     <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
 }
 function lessonHTML(l){

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.453
+What happens to a graph when x becomes 2x?
+
+00:00:03.503 --> 00:00:08.597
+We multiplied by 2, so it looks as if the graph should be twice as wide.
+
+00:00:08.647 --> 00:00:09.932
+It is the opposite.
+
+00:00:09.932 --> 00:00:11.942
+The graph is half as wide.
+
+00:00:11.992 --> 00:00:14.731
+Every x value is divided by 2.
+
+00:00:16.392 --> 00:00:19.173
+Let’s test it with a parabola:
+
+00:00:19.173 --> 00:00:20.071
+y = x².
+
+00:00:20.121 --> 00:00:22.784
+And in orange, y = (2x)².
+
+00:00:22.784 --> 00:00:24.632
+It is narrower.
+
+00:00:24.682 --> 00:00:26.337
+Look at a height of 16.
+
+00:00:26.337 --> 00:00:29.392
+The first curve gets there when x is 4.
+
+00:00:29.442 --> 00:00:32.249
+The orange one is there when x is only 2.
+
+00:00:32.249 --> 00:00:34.348
+It needs half the distance.

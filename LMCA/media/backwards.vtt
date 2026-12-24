@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.626
+A mystery number is doubled.
+
+00:00:02.626 --> 00:00:05.896
+Then 5 is added, and the answer is 23.
+
+00:00:05.946 --> 00:00:10.774
+It is tempting to undo the steps in the same order:
+
+00:00:10.774 --> 00:00:12.349
+÷ 2, then − 5.
+
+00:00:12.399 --> 00:00:15.869
+But the last thing done is the first thing to undo.
+
+00:00:15.919 --> 00:00:19.604
+So subtract 5 first, and then divide by 2.
+
+00:00:20.219 --> 00:00:22.076
+23 − 5 is 18.
+
+00:00:22.076 --> 00:00:24.611
+Half of 18 is 9.
+
+00:00:24.661 --> 00:00:26.115
+Now check it.
+
+00:00:26.115 --> 00:00:29.274
+9 × 2 is 18, plus 5 is 23.
+
+00:00:29.324 --> 00:00:30.319
+Work backwards:
+
+00:00:30.319 --> 00:00:32.229
+undo the last step first.

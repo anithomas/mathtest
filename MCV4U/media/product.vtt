@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.561
+Here is a product:
+
+00:00:02.561 --> 00:00:03.771
+x² × x³.
+
+00:00:03.821 --> 00:00:05.571
+What is its derivative?
+
+00:00:05.621 --> 00:00:10.037
+It is tempting to take the derivative of each part, and multiply.
+
+00:00:10.087 --> 00:00:11.443
+That does not work.
+
+00:00:11.443 --> 00:00:12.977
+We need two terms.
+
+00:00:13.027 --> 00:00:16.138
+In the first term, only x² changes.
+
+00:00:16.138 --> 00:00:19.144
+In the second, only x³ changes.
+
+00:00:19.194 --> 00:00:23.110
+One factor changes at a time, while the other one waits.
+
+00:00:25.294 --> 00:00:27.348
+Let’s check it.
+
+00:00:27.348 --> 00:00:29.515
+x² × x³ is x⁵.
+
+00:00:29.565 --> 00:00:32.348
+Its derivative is 5x⁴.
+
+00:00:32.398 --> 00:00:36.435
+Our two terms are 2x⁴ + 3x⁴.
+
+00:00:36.435 --> 00:00:38.164
+That is 5x⁴.
+
+00:00:38.164 --> 00:00:40.000
+They match.
+
+00:00:40.050 --> 00:00:44.932
+Multiplying the two derivatives gives 6x³, and that is wrong.
+
+00:00:45.050 --> 00:00:46.833
+That is the product rule.

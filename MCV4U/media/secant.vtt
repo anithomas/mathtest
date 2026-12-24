@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.334
+How steep is the curve y = x²
+
+00:00:03.384 --> 00:00:05.396
+at the point where x is 1?
+
+00:00:05.446 --> 00:00:07.354
+A slope needs two points.
+
+00:00:07.354 --> 00:00:11.801
+With only one, we get 0 ÷ 0, and that tells us nothing.
+
+00:00:11.851 --> 00:00:14.849
+So add a second point, a small step away.
+
+00:00:14.899 --> 00:00:16.390
+Call that step h.
+
+00:00:18.499 --> 00:00:21.427
+Draw the curve, and a line through both points.
+
+00:00:21.699 --> 00:00:24.221
+When h is 1, the slope is 3.
+
+00:00:24.271 --> 00:00:25.522
+Make h 0.5.
+
+00:00:25.522 --> 00:00:27.705
+The slope is 2.5.
+
+00:00:27.755 --> 00:00:30.530
+Now make h equal to 0.01.
+
+00:00:30.530 --> 00:00:32.778
+The slope is 2.01.
+
+00:00:32.828 --> 00:00:36.227
+As h shrinks to 0, the slope closes in on 2.
+
+00:00:36.227 --> 00:00:39.027
+That is the slope of the tangent.
+
+00:00:39.077 --> 00:00:41.420
+And that is what a derivative is.

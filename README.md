@@ -10,13 +10,13 @@ LMCA share one study engine: see [docs/PREP-KIT.md](docs/PREP-KIT.md).
 
 **Grade 12 Advanced Functions (MHF4U):** https://mathtest.logicmanse.ca/MHF4U/. It has the same
 engine, sign-in and allowlist, with 43 lessons, 20 worked examples, 337 practice questions (including a 100-question Challenge tier), interactive graphing
-tools, six interactive models inside lessons (zeros and multiplicity, holes and asymptotes, radians, exponential and log mirror, secant to tangent, Ferris wheel), step-checked guided problems, spaced-review flashcards, unit concept maps, a chalkboard film on the laws of logarithms (lesson 4.4) and an 8-week plan. See [MHF4U-SETUP.md](MHF4U-SETUP.md).
+tools, six interactive models inside lessons (zeros and multiplicity, holes and asymptotes, radians, exponential and log mirror, secant to tangent, Ferris wheel), step-checked guided problems, spaced-review flashcards, unit concept maps, a chalkboard film on the laws of logarithms (lesson 4.4), a narrated 3D film on the radian (lesson 3.1, source in [films/studio/](films/studio/README.md)) and an 8-week plan. See [MHF4U-SETUP.md](MHF4U-SETUP.md).
 
 **Grade 12 Calculus and Vectors (MCV4U):** https://mathtest.logicmanse.ca/MCV4U/. Same engine, sign-in and
 allowlist, with 43 lessons in six units, 24 worked examples, 361 practice questions (including a 114-question Challenge
 tier), seven interactive models (limits, tangent and derivative, the number e, motion, optimization, dot product, line
 and plane in space), a vector calculator, 19 Mistake Clinic cards, guided problems, spaced-review flashcards, unit
-concept maps, two chalkboard films and an 8-week plan. See [MCV4U-SETUP.md](MCV4U-SETUP.md).
+concept maps, two chalkboard films, a narrated 3D film on optimization (lesson 4.6, source in [films/studio/](films/studio/README.md)) and an 8-week plan. See [MCV4U-SETUP.md](MCV4U-SETUP.md).
 
 **Grade 12 Data Management (MDM4U):** https://mathtest.logicmanse.ca/MDM4U/. Same engine, sign-in and
 allowlist, with 43 lessons in six units, 24 worked examples, 360 practice questions (including a 114-question Challenge
@@ -34,18 +34,18 @@ Lakehead's own "Making Sense of the MCA" materials) to be 15 open-response quest
 (45 marks total), 2 hours, no calculator or formula sheet, with manipulatives provided and a 75% pass line —
 this app has original multiple-choice questions for quick self-checking and 27 original written questions with a
 3-mark self-marking checklist and a 15-question written simulation. None of them is a copy of an official question.
-It also has 27 lessons, 11 worked examples, guided problems, interactive models, flashcards and a Challenge level. Five short chalkboard films in the Study Hub (fractions, percents,
-working backwards, the mean and outliers, markup vs margin) take on common mistakes, and a percent slider shows why +50% then −50% does not return to the start; source in [films/chalk/](films/chalk/README.md).
+It also has 27 lessons, 11 worked examples, guided problems, interactive models, flashcards and a Challenge level. Five short chalkboard films in the Study Hub (more people and less time, percents,
+working backwards, the mean and outliers, markup vs margin) and two narrated 3D films (comparing fractions, volume of a can) take on common mistakes, and a percent slider shows why +50% then −50% does not return to the start; source in [films/chalk/](films/chalk/README.md) and [films/studio/](films/studio/README.md).
 
 **Grade 12 University Chemistry (SCH4U):** https://mathtest.logicmanse.ca/SCH4U/. Same engine, sign-in and
 allowlist, with 47 lessons, 22 worked examples, 386 practice questions, interactive chemistry calculators,
 interactive models (energy diagrams, titration curves, galvanic cells, VSEPR shapes, buffer vs water, unit concept maps),
-step-checked guided problems, spaced-review flashcards, a score-trend chart, an 8-week plan and eight short lesson animations
-(six rendered with Remotion, source in [remotion/](remotion/README.md); two chalkboard films, source in [films/chalk/](films/chalk/README.md)). See [SCH4U-SETUP.md](SCH4U-SETUP.md).
+step-checked guided problems, spaced-review flashcards, a score-trend chart, an 8-week plan and nine short lesson animations
+(six rendered with Remotion, source in [remotion/](remotion/README.md); two chalkboard films, source in [films/chalk/](films/chalk/README.md); one narrated 3D film on dynamic equilibrium, source in [films/studio/](films/studio/README.md)). See [SCH4U-SETUP.md](SCH4U-SETUP.md).
 
 **Grade 11 Functions (MCR3U):** https://mathtest.logicmanse.ca/MCR3U/. Same engine, sign-in and allowlist, with
 32 lessons, 16 worked examples, 266 practice questions (including a 80-question Challenge tier), an interactive
-sign-chart tool, seven interactive models inside lessons, a chalkboard film on f(2x), guided problems, spaced-review flashcards and an 8-week plan. Works
+sign-chart tool, seven interactive models inside lessons, a chalkboard film on f(2x), a narrated 3D film on infinite series (lesson 3.5, source in [films/studio/](films/studio/README.md)), guided problems, spaced-review flashcards and an 8-week plan. Works
 entirely in degrees (no radians, logarithms, or compound/double-angle identities — those arrive next year in
 MHF4U) and covers the sine law, cosine law, sequences/series, and financial math that MHF4U does not revisit in
 the same depth. See [MCR3U-SETUP.md](MCR3U-SETUP.md).

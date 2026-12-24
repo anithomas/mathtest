@@ -9,6 +9,7 @@
 <script src="/usage.js"></script>
 <script>window.LMUsage = window.LMUsage || { SECTIONS: [], bump: function () {}, merge: function (a, b) { return Object.assign({}, a, b); } };</script>
 <script src="/hints.js"></script>
+<script src="/narrate.js" defer></script>
 <script>window.LMHints = window.LMHints || { list: function (q) { return q && typeof q.h === "string" && q.h ? [q.h] : Array.isArray(q && q.h) ? q.h.filter(function (x) { return typeof x === "string" && x; }) : []; }, canMore: function (q, n) { return (n | 0) < window.LMHints.list(q).length; }, boxHtml: function (q, n, M) { var l = window.LMHints.list(q); return (n | 0) > 0 && l.length ? '<div class="explain hintbox"><b>\u{1F4A1} Hint</b><br><span class="m">' + M(l.slice(0, n).join(" ")) + "</span></div>" : ""; }, noticeHtml: function () { return ""; } };</script>
 <title>MathTest Trail · MDM4U Data Management</title>
 <style>
@@ -2386,7 +2387,7 @@ const workedShown = {};
 /* Short self-hosted animation (rendered from /remotion). Never autoplays; has controls, a poster and a text description. */
 function videoHTML(v){
   const src = "/MDM4U/media/" + v.f;
-  return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt" default>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
+  return `<figure class="lm-vid"><video controls ${v.snd ? "" : "muted "}playsinline preload="none" poster="${src}.jpg" aria-label="${esc(plain(v.alt))}"><source src="${src}.mp4" type="video/mp4">${v.snd ? `<track kind="captions" srclang="en" label="English" src="${src}.vtt"${v.cap === 0 ? "" : " default"}>` : ""}Your browser can't play this animation. Read the text description below instead.</video>
     <figcaption><b>${v.snd ? "🔊 Watch and listen:" : "🎬 Watch:"}</b> ${M(v.alt)}</figcaption>
     <details class="lm-vid-desc"><summary>Text description of the animation</summary><p class="m">${M(v.desc)}</p></details></figure>`;
 }
