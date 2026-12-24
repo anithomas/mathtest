@@ -170,6 +170,7 @@ new rule at once. The skill's own text needs a change only when the order of the
 | 2026-12-23 | Motion graphics and interactives in every course | Interactives; Films |
 | 2026-12-23 | Questions and answers thoroughly checked before release | Correctness |
 | 2026-12-23 | No free sign-up in any course; only students an admin adds | Where a course is wired |
+| 2026-12-23 | A student can open only the courses assigned to them | Where a course is wired |
 | 2026-12-23 | Requests that apply to the skill are added to it automatically | This section |
 
 ## Where a course is wired
@@ -187,6 +188,16 @@ In Firebase, by an administrator: publish the rules.
 
 **Access is admin-only in every course.** Students get in only when an administrator adds them in **Admin**. Don't create a
 `courseSettings/<ID>` document with `selfEnrollmentOpen: true`, and don't offer free enrollment on any page.
+
+**A student opens only the courses assigned to them.** Admin saves the ticked courses in `allowedUsers/{email}.courses`, a list
+of course ids. Administrators open every course. A new course gets this from the generator, and the checker confirms it:
+
+- its progress rule in `firestore.rules` uses `hasCourseAccess('<ID>')`, with its own id. Never open it to everyone on the list.
+- its page asks for the student's own record in this course at sign-in, and shows the "not added yet" card if the rules refuse.
+- it is in the Admin course lists of every page, so an administrator can tick it.
+
+After any other change to `firestore.rules`, also run `node scripts/test-firestore-rules.mjs <emulator jar>`. It finds the
+courses in the rules by itself. It needs Java and Google's Firestore emulator, so ask Ani before installing the emulator.
 
 ## Before it goes live
 

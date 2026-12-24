@@ -112,7 +112,8 @@ if (fs.existsSync(path.join(ROOT, ID, 'index.html'))) { console.error(`${ID}/ind
 const coursePages = fs.readdirSync(ROOT, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(ROOT, d.name, 'index.html')) && /Switch: /.test(read(`${d.name}/index.html`))).map(d => d.name);
 const LINK = (id) => `<a href="/${id}/" style="color:var(--teal);font-weight:600">${id}</a>`;
 function addGrade(line) { // (course === "SCH4U" ...) ? 12 : course === "MCR3U" ? 11 : null
-  if (spec.grade === 12 && /"SCH4U"\]\.includes/.test(line)) return line.replace(/"SCH4U"\]\.includes/g, `"SCH4U", "${ID}"].includes`); // ["MHF4U", "SCH4U"].includes(course) ? 12
+  const list = /(\["[^\]]*"SCH4U"[^\]]*)\]\.includes/g; // ["MHF4U", "SCH4U", "MDM4U"].includes(course) ? 12, whatever the order
+  if (spec.grade === 12 && line.search(list) >= 0) return line.replace(list, (m, items) => `${items}, "${ID}"].includes`);
   if (spec.grade === 12) return line.replace(/(\w+) === "SCH4U"/g, (m, v) => `${m} || ${v} === "${ID}"`);
   if (spec.grade === 11) return line.replace(/(\w+) === "MCR3U" \? 11/g, (m, v) => `(${v} === "MCR3U" || ${v} === "${ID}") ? 11`);
   return line.replace(/\? 11 : null/g, () => `? 11 : ${/to === /.test(line) ? 'to' : 'course'} === "${ID}" ? ${Number(spec.grade) || 'null'} : null`);
@@ -122,11 +123,11 @@ for (const c of coursePages) edit(`${c}/index.html`, d => {
   let lists = 0, grades = 0;
   d.s = d.s.split('\n').map(line => {
     if (/const (COURSES|COURSE_INFO|courseInfo) = \[\[/.test(line)) { lists++; return line.replace(/\]\];/, () => `], [${js(ID)}, ${js(spec.menuLabel)}${/const COURSES/.test(line) ? `, ${js(COLL)}` : ''}]];`); }
-    if (/\? 11 : null/.test(line) && /"SCH4U"/.test(line)) { grades++; return addGrade(line); }
+    if (/\? 11 : null/.test(line) && /"SCH4U"/.test(line)) { const next = addGrade(line); if (next !== line) grades++; return next; }
     return line;
   }).join('\n');
   if (lists !== 2) d.fail(`expected 2 Admin course lists, found ${lists}`);
-  if (!grades && !/courseGrade|GRADE_OF/.test(d.s)) d.fail('Admin grade lookup not found');
+  if (!grades) d.fail('Admin grade lookup not found');
 });
 
 /* ---------- 2. the new course page, from the live chemistry engine ---------- */
@@ -340,14 +341,17 @@ It uses the same Firebase project, Google sign-in and \`allowedUsers\` allowlist
 ## Before students can use it
 
 1. **Rules.** Progress is saved in \`${COLL}/{uid}\`. Publish the checked-in [\`firestore.rules\`](firestore.rules)
-   (\`firebase deploy --only firestore:rules\`, or paste the file into the console's Rules tab). Until then, invited
-   accounts save to a \`${COLL}\` field in their \`users/{uid}\` record, which moves across at the next sign-in.
-2. **Access is admin-only.** Only students an administrator adds can open the course. Don't create a
+   (\`firebase deploy --only firestore:rules\`, or paste the file into the console's Rules tab). Until then
+   nobody can open the course, because the page asks the rules for access.
+2. **Access is admin-only.** Only students an administrator assigns to this course can open it; being assigned to
+   another course isn't enough. Administrators can open every course. Don't create a
    \`courseSettings/${ID}\` document: that is what opens self-enrollment.
 
 ## Assigning a student
 
-Sign in, open **Admin**, enter the student's Google sign-in email, choose **${spec.menuLabel}** and select **Add**.
+Sign in, open **Admin**, enter the student's Google sign-in email, tick **${spec.menuLabel}** and any other
+course the student takes, and select **Add**. For a student already on the list, tick it beside their name. The ticked
+courses are saved as a list in \`allowedUsers/{email}.courses\`.
 Student names and emails live only in the private Firestore allowlist, never in this public repo.
 
 ## Content

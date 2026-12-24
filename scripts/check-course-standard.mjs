@@ -233,6 +233,12 @@ function score(id) {
     if (open.length) bad.push(`${open.length} ${what} not confirmed since they were written or changed: ${open.slice(0, 8).join(', ')}${open.length > 8 ? ' …' : ''}`);
   }
   if (/join this course for free/i.test(html)) bad.push('the sign-in page offers to join for free, but every course is admin-only');
+  // a student opens only the courses assigned to them: the rules decide, the page asks them, Admin sets the list
+  const rule = (read('firestore.rules').match(new RegExp(`match /${id.toLowerCase()}/\\{uid\\} \\{[\\s\\S]*?\\n    \\}`)) || [''])[0].replace(/\/\/.*/g, '');
+  const own = rule.match(/allow read, write: if ([^;]*);/), other = rule.replace(/allow read, write: if [^;]*;/, '').replace('allow read: if isAdmin();', '');
+  if (!own || !/request\.auth\.uid == uid/.test(own[1]) || !own[1].includes(`&& hasCourseAccess('${id}')`) || own[1].includes('||') || /allow/.test(other)) bad.push(`firestore.rules: /${id.toLowerCase()} must open only to its own student with hasCourseAccess('${id}'), and to administrators to read`);
+  if (!/const PUBLIC_ENROLLMENT_ENABLED = true;/.test(html) || !/getDoc\(cloud\.fns\.doc\(cloud\.db, (COLL|LMCA_COLLECTION), u\.uid\)\)/.test(html)) bad.push('sign-in must ask for this course\'s own record before opening the page');
+  if (!/data-user-courses/.test(html)) bad.push('Admin has no course tick boxes for each student');
   // portal wiring
   const wired = [['analytics.js', `${id}: {`], ['404.html', `"/${id}/"`], ['firestore.rules', `match /${id.toLowerCase()}/{uid}`], ['index.html', `href="/${id}/"`], ['scripts/audit-course-content.mjs', `'${id}/index.html'`], ['scripts/test-admin-analytics.mjs', `'${id}'`], ['README.md', `/${id}/`], ['docs/PRODUCT-DESIGN-NOTES.md', id], ['docs/MISTAKE-CLINIC.md', id]];
   wired.forEach(([f, s]) => { if (!read(f).includes(s)) bad.push(`${f}: not wired (${s} not found)`); });
