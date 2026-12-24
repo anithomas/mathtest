@@ -65,7 +65,7 @@ export function speak(source, course = '') {
   s = mapRun(mapRun(s, SUP, '^'), SUB, '_').replace(/[’']/g, '’').replace(/[“”"]/g, '').replace(/[∎✓✔]/g, '');
   s = s.replace(/^\(([a-d])\) /, 'Part $1: ').replace(/([.;?]) \(([a-d])\) /g, '$1 Part $2: ').replace(/\b(sigma|pi|theta|mu|delta) \([σπθμΔ]\)/g, '$1').replace(/(\d) (\d{3})(?!\d)/g, '$1$2');
   s = s.replace(/″/g, '′′');
-  s = s.replace(/\be\.g\.,?/g, 'for example').replace(/\bi\.e\.,?/g, 'that is');
+  s = s.replace(/\be\.g\.,?/g, 'for example').replace(/\bi\.e\.,?/g, 'that is').replace(/\btwo hundredths grids\b/g, 'two grids of one hundred squares');
   if (CHEM.has(course)) s = chemistryFirst(s);
   if (VECTORS.has(course)) s = calculus(s);
   s = s.replace(/lim_\{(\w) ?→ ?([^{}]*)\}/g, (_, x, a) => `the limit, as ${x} goes to ${a}, of `).replace(/→ ±∞/g, 'goes to plus or minus infinity').replace(/\bQ([1-4])\b/g, POLY.has(course) ? 'quadrant $1' : 'Q $1');
