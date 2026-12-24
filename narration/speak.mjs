@@ -60,11 +60,20 @@ function calculus(s) {
   return s.replace(/((?<![\w ][a-z])\b[a-wA-Z]|\)|_\{\d\}) · (?=\(|[a-zA-Z]\b(?![′(]))/g, '$1 dot ');
 }
 
-export function speak(source, course = '') {
+/* The letter A as a name (a variable, a tower, an event). The voice reads a bare "a" as the "uh" of "a dog", so a name
+   is spelled "eigh", which it always says as the letter. The words around it decide which one it is. */
+const NAME_AFTER = 'equals|plus(?! sign)|minus(?! sign)|and|times|is|to|of|squared|cubed|prime|into|dot|hours|from|stretches|has|are|or|over|by|when|but|as|with|does|in|on|if|for|only|changes|also|flips|shrinks|itself|approaches|always|everywhere|happened|happening|before|out|makes|pays|sets|exists|decreases|still|raised|sub|double prime|log base|first\\.|cross(?! product)|given(?= [a-zA-Z]\\b)|greater than|0(?![.\\d])|\\d(?=,? (?:equals|and|times|all)\\b)|(?![pdsf] (?:value|orbital|subshell|electron)|N H 2)[a-zA-Z](?![-\\w’])';
+const NAME_BEFORE = '[Tt]ower|[Ss]ine|[Cc]osine|[Tt]angent|naught';
+export const nameA = s => s.replace(new RegExp(`(?<![-’\\w])([aA])(?= (?:${NAME_AFTER})(?![-\\w]))`, 'g'), 'eigh').replace(new RegExp(`\\b(${NAME_BEFORE}) ([aA])(?= )`, 'g'), '$1 eigh').replace(/\b(?<![Pp]art )(?<![-’])[aA](?=[.,:;?]|$)/g, 'eigh');
+
+export const speak = (source, course = '') => nameA(spoken(source, course));
+
+function spoken(source, course) {
   let s = source.replace(/<\/?[a-z][a-z0-9]*(?: [^<>]*)?>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, 'and');
   s = mapRun(mapRun(s, SUP, '^'), SUB, '_').replace(/[’']/g, '’').replace(/[“”"]/g, '').replace(/[∎✓✔]/g, '');
   s = s.replace(/^\(([a-d])\) /, 'Part $1: ').replace(/([.;?]) \(([a-d])\) /g, '$1 Part $2: ').replace(/\b(sigma|pi|theta|mu|delta) \([σπθμΔ]\)/g, '$1').replace(/(\d) (\d{3})(?!\d)/g, '$1$2');
   s = s.replace(/″/g, '′′');
+  s = s.replace(/\b([NS])(\d+)°([EW])\b/g, (_, a, n, b) => `${{ N: 'north', S: 'south' }[a]} ${n} degrees ${{ E: 'east', W: 'west' }[b]}`);
   s = s.replace(/\be\.g\.,?/g, 'for example').replace(/\bi\.e\.,?/g, 'that is').replace(/\btwo hundredths grids\b/g, 'two grids of one hundred squares');
   if (CHEM.has(course)) s = chemistryFirst(s);
   if (VECTORS.has(course)) s = calculus(s);

@@ -81,8 +81,8 @@ export const FILMS = {
     [29.0, 'And that is what a derivative is.'] ] },
   logs: { course: 'MHF4U', lines: [
     [.4, 'What is log a, plus log b?', 'What is log a + log b?'],
-    [2.1, 'It looks like it should be the log of a plus b. But it is not.', 'It looks like it should be log(a + b). But it is not.'],
-    [6.5, 'It is the log of a times b.', 'It is log(a × b).'],
+    [2.1, 'It looks like it should be the log of eigh plus b. But it is not.', 'It looks like it should be log(a + b). But it is not.'],
+    [6.5, 'It is the log of eigh times b.', 'It is log(a × b).'],
     [8.1, 'When you add logs, you multiply the numbers inside.'],
     [13.8, 'Try it. The log of one hundred is two, and the log of one thousand is three.', 'Try it. log 100 is 2, and log 1000 is 3.'],
     [15.6, 'Two plus three is five.', '2 + 3 is 5.'],
