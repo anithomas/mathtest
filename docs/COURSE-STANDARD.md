@@ -75,7 +75,7 @@ browser script opens each tab; `node scripts/test-prep-kit.mjs` checks their que
 | `Q` | see below |
 
 Lesson parts: `big` is the idea in one or two sentences, `how` the method, `ex` one solved example, `watch` the usual
-slip. `vid` is `{f, alt, desc}` for `/<ID>/media/<f>.mp4` and `.jpg`. `model` names an entry in `MODELS`.
+slip. `vid` is `{f, snd: 1, alt, desc}` for `/<ID>/media/<f>.mp4`, `.jpg` and `.vtt` (see Films). `model` names an entry in `MODELS`.
 
 Question fields:
 
@@ -125,10 +125,20 @@ halfway between two, which gives two defensible answers.
 
 ## Films
 
-One or two for the course's hardest ideas; more is overkill. They are short, never start by themselves, and have a
-poster, a text description, captions and the tutor's voice (`am_michael`, the same male tutor in every course: `films/studio/` for new
-films, `films/narrate/` for ones made without sound). `films/chalk/render.mjs` renders them. Source goes in [`films/chalk/`](../films/chalk/README.md) or
-[`remotion/`](../remotion/README.md).
+Two per new course, on its hardest ideas (floor: one). More only when a lesson needs it. Make new ones in `films/studio/`: its
+[README](../films/studio/README.md) has the rules, the steps and the checks before release.
+
+- **What:** 30 to 45 seconds. One common slip and one worked example, shown with a real object that students can count or measure.
+- **Sound:** the tutor's voice (`am_michael`, the same male tutor in every course) and effects that have a cause on screen. No
+  music and no paid credits. The effects may go inside a film, but not into this public repo as loose files.
+- **Player:** a film never starts by itself. It has a poster (`.jpg`), captions (`.vtt`) and a text description (`desc`).
+- **Lesson field:** `vid: {f, snd: 1, alt, desc}`. `snd: 1` turns on the sound and captions. Add `cap: 0` when the film already
+  shows its words, so that captions start off.
+- **Check it:** solve the example again, compare the numbers in the voice, the screen, the captions and the description, and
+  look at a still of every beat.
+
+Older films keep their source in [`films/chalk/`](../films/chalk/README.md) or [`remotion/`](../remotion/README.md);
+[`films/narrate/`](../films/narrate/README.md) gives a silent one the voice and captions.
 
 ## The tutor's voice
 
@@ -136,8 +146,10 @@ Every lesson and worked example has a **Listen to the tutor** button (`/narrate.
 line being read is highlighted, and it never starts by itself. How it works: [`narration/README.md`](../narration/README.md).
 
 1. `node narration/build.mjs --text <ID>`: read the whole spoken script before recording. Fix wording in `speak.mjs`.
+   For a new subject, check how names, formulas and abbreviations are said; `SOUND` there corrects a word.
 2. `node narration/build.mjs <ID>`: record what is new or changed.
-3. Load the player in the course page, once it has recordings: `<script src="/narrate.js" defer></script>`.
+3. The page loads the player with `<script src="/narrate.js" defer></script>`, which a generated course already has. It
+   shows no button until there are recordings.
 
 Record again after any edit to a lesson or worked example, including by the weekly refresh. `--check` finds the ones that
 no longer match.
@@ -183,6 +195,7 @@ new rule at once. The skill's own text needs a change only when the order of the
 | 2026-12-23 | Motion graphics and interactives in every course | Interactives; Films |
 | 2026-12-23 | Questions and answers thoroughly checked before release | Correctness |
 | 2026-12-23 | No free sign-up in any course; only students an admin adds | Where a course is wired |
+| 2026-12-23 | Professional motion graphics with sound and real objects | Films |
 | 2026-12-23 | One proper male tutor voice on every film, lesson and worked example (Ani chose "Michael", `am_michael`) | The tutor's voice; Films |
 | 2026-12-23 | A student can open only the courses assigned to them | Where a course is wired |
 | 2026-12-23 | Requests that apply to the skill are added to it automatically | This section |
@@ -190,7 +203,7 @@ new rule at once. The skill's own text needs a change only when the order of the
 ## Where a course is wired
 
 `scripts/new-course.mjs` does these: root `index.html` card, `404.html`, `analytics.js`, `firestore.rules`, the footer and
-Admin lists of every course, the course lists in `scripts/`, and `<ID>-SETUP.md`. It also removes the course's own "coming
+Admin lists of every course, the course lists in `scripts/` and `narration/`, and `<ID>-SETUP.md`. It also removes the course's own "coming
 soon" card.
 
 By hand: a "coming soon" card that names this course and others, `README.md`, `docs/PRODUCT-DESIGN-NOTES.md`, `docs/CONTENT-LOG.md`,
@@ -226,4 +239,4 @@ node scripts/check-course-standard.mjs <ID>
 node scripts/verify-course-ui.mjs <ID>
 ```
 
-All five pass before a merge. A missed content target may stay if the setup file says why. An unconfirmed answer may not.
+All six pass before a merge. A missed content target may stay if the setup file says why. An unconfirmed answer may not.
