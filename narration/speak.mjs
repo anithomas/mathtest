@@ -42,6 +42,7 @@ function chemistry(s) {
 
 /* Chemistry shorthand that would be read wrongly by the general rules */
 function chemistryFirst(s) {
+  s = s.replace(/(^|[\s("“])[-−](?=(ol|al|yl|oic|oate|amine|amide|ane|ene)\b)/g, '$1').replace(/(^|[\s("“])[-−]one\b/g, '$1own').replace(/ -e ending/g, ' final letter E'); // name endings: "-ol"
   s = s.replace(/\bC=C\b(?!_)/g, 'carbon to carbon double bond').replace(/\bC=O\b/g, 'C double bond O').replace(/\[HA\]_\{0\}/g, ' the initial concentration of H A').replace(/K_\{a\} ?(?=\[| the initial)/g, 'K_{a} times ').replace(/\(Cl\)−(?= )/g, '(Cl)').replace(/(^|\s)[−-](?=[ey]ne\b)/g, '$1').replace(/mol\/L × L = mol\b/g, 'moles per litre times litres equals moles').replace(/\b([Aa]n?) ([\d.]+) mol\/L/g, '$1 $2 mole per litre');
   s = s.replace(/J\/\(g ?· ?°C\)/g, 'joules per gram degree Celsius').replace(/mol\/\(L ?· ?s\)/g, 'moles per litre per second').replace(/(^|[^\d.}] ?)kJ\/mol/g, '$1kilojoules per mole').replace(/\bmol\/L(?=[),])/g, m => (/\d ?mol\/L/.test(s) ? m : 'moles per litre'));
   s = s.replace(/mol e\^\{−\}/g, 'mol of electrons').replace(/(\d) mol of (electrons)/g, (_, n) => `${n} ${n === '1' ? 'mole' : 'moles'} of electrons`).replace(/\bper mol (?=[A-Z])/g, 'per mole of ').replace(/\bn\(e\^\{−\}\)/g, 'n of electrons').replace(/\bn\(([A-Z][a-z]?)\)/g, 'n of $1');
@@ -62,18 +63,33 @@ function calculus(s) {
 
 /* The letter A as a name (a variable, a tower, an event). The voice reads a bare "a" as the "uh" of "a dog", so a name
    is spelled "eigh", which it always says as the letter. The words around it decide which one it is. */
-const NAME_AFTER = 'equals|plus(?! sign)|minus(?! sign)|and|times|is|to|of|squared|cubed|prime|into|dot|hours|from|stretches|has|are|or|over|by|when|but|as|with|does|in|on|if|for|only|changes|also|flips|shrinks|itself|approaches|always|everywhere|happened|happening|before|out|makes|pays|sets|exists|decreases|still|raised|sub|double prime|log base|first\\.|cross(?! product)|given(?= [a-zA-Z]\\b)|greater than|0(?![.\\d])|\\d(?=,? (?:equals|and|times|all)\\b)|(?![pdsf] (?:value|orbital|subshell|electron)|N H 2)[a-zA-Z](?![-\\w’])';
+const NAME_AFTER = 'equals|plus(?! sign)|minus(?! sign)|and|times|is|to|of|squared|cubed|prime|into|dot|hours|from|stretches|has|are|or|over|by|when|but|as|with|does|in|on|if|for|only|changes|also|flips|shrinks|itself|approaches|always|everywhere|happened|happening|before|out|makes|pays|sets|exists|decreases|still|raised|sub|double prime|log base|first\\.|cross(?! product)|given(?= [a-zA-Z]\\b)|greater than|0(?! in the|[.\\d])|\\d(?=,? (?:equals|and|times|all)\\b)|(?![pdsf] (?:value|orbital|subshell|electron)|N H 2|C O O H|C L, two)[a-zA-Z](?![-\\w’])';
 const NAME_BEFORE = '[Tt]ower|[Ss]ine|[Cc]osine|[Tt]angent|naught';
 export const nameA = s => s.replace(new RegExp(`(?<![-’\\w])([aA])(?= (?:${NAME_AFTER})(?![-\\w]))`, 'g'), 'eigh').replace(new RegExp(`\\b(${NAME_BEFORE}) ([aA])(?= )`, 'g'), '$1 eigh').replace(/\b(?<![Pp]art )(?<![-’])[aA](?=[.,:;?]|$)/g, 'eigh');
 
-export const speak = (source, course = '') => nameA(spoken(source, course));
+/* Words the voice says wrongly, with the right sound in the International Phonetic Alphabet (films/studio/tts.py reads it). */
+const SOUND = {
+  IUPAC: 'ˈaɪjuːpˌæk', VSEPR: 'vˈɛspɚ', ICE: 'ˈaɪs', amine: 'ɐmˈiːn', amines: 'ɐmˈiːnz', diamine: 'dˈaɪɐmˌiːn', amide: 'ˈæmaɪd', amides: 'ˈæmaɪdz',
+  'tert-butyl': 'tˈɜːtbjˈuːɾəl', alkyl: 'ˈælkəl', phenyl: 'fˈɛnəl', phenylheptane: 'fˌɛnəlhˈɛpteɪn', carbonyl: 'kˈɑːɹbənˌɪl', 'carbonyl’s': 'kˈɑːɹbənˌɪlz',
+  propanal: 'pɹˈoʊpənˌæl', methylpropanal: 'mˌɛθəlpɹˈoʊpənˌæl', butanal: 'bjˈuːtənˌæl', ethanoate: 'ɛθˈænoʊˌeɪt', oate: 'ˈoʊˌeɪt', oic: 'ˈoʊɪk', diol: 'dˈaɪˌɑːl', propene: 'pɹˈoʊpiːn',
+  methoxyethane: 'mɛθˈɑːksiˌɛθeɪn', fluoromethane: 'flˌʊɹoʊmˈɛθeɪn', 'fluoromethane’s': 'flˌʊɹoʊmˈɛθeɪnz', 'Chatelier’s': 'ʃɑːtˈɛljeɪz', Broglie: 'bɹˈɔɪ', Arrhenius: 'ɚɹˈiːniəs',
+  Pauli: 'pˈaʊli', Aufbau: 'ˈaʊfbaʊ', Hasselbalch: 'hˈæsəlbˌɑːk', covalent: 'koʊvˈeɪlənt', electronegativity: 'ᵻlˌɛktɹoʊnˌɛɡətˈɪvᵻɾi', exothermic: 'ˌɛksoʊθˈɜːmɪk',
+  'n-th': 'ˈɛnθ', nth: 'ˈɛnθ', 'm-th': 'ˈɛmθ', PINs: 'pˈɪnz', IEPs: 'ˌaɪˌiːpˈiːz', As: 'ˈeɪz', Ns: 'ˈɛnz',
+};
+const LETTERS = { AAS: 'eigh eigh S', ASA: 'eigh S eigh', SAS: 'S eigh S', AF: 'eigh F', UDL: 'U D L', dy: 'd y', dx: 'd x', ns: 'n s', ku: 'k u', kv: 'k v', Ax: 'eigh x', Cz: 'C z' };
+const SOUNDS = new RegExp(`(?:(?<=\\w)-|(?<![-\\w’⟨]))(${Object.keys(SOUND).sort((a, b) => b.length - a.length).join('|')})(?![\\w’])`, 'gi');
+export const pronounce = s => s.replace(/\b(\d) As\b/g, '$1 As⟨ˈeɪz⟩').replace(/(\d)-one\b/g, '$1 one⟨ˈoʊn⟩')
+  .replace(new RegExp(`\\b(${Object.keys(LETTERS).join('|')})\\b`, 'g'), w => LETTERS[w]).replace(/ sub eq\b/g, ' at equilibrium').replace(/\bAe(?= to the)/g, 'eigh e').replace(/\bplus By plus\b/g, 'plus B y plus')
+  .replace(SOUNDS, (all, w) => { const own = SOUND[w] ?? SOUND[w.toLowerCase()] ?? SOUND[w[0].toUpperCase() + w.slice(1)]; return own && (!/^(as|ns|ice)$/i.test(w) || SOUND[w] && w !== 'As') ? `${all === w ? '' : ' '}${w}⟨${own}⟩` : all; });
+
+export const speak = (source, course = '') => pronounce(nameA(spoken(source, course)));
 
 function spoken(source, course) {
   let s = source.replace(/<\/?[a-z][a-z0-9]*(?: [^<>]*)?>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, 'and');
   s = mapRun(mapRun(s, SUP, '^'), SUB, '_').replace(/[’']/g, '’').replace(/[“”"]/g, '').replace(/[∎✓✔]/g, '');
   s = s.replace(/^\(([a-d])\) /, 'Part $1: ').replace(/([.;?]) \(([a-d])\) /g, '$1 Part $2: ').replace(/\b(sigma|pi|theta|mu|delta) \([σπθμΔ]\)/g, '$1').replace(/(\d) (\d{3})(?!\d)/g, '$1$2');
   s = s.replace(/″/g, '′′');
-  s = s.replace(/\b([NS])(\d+)°([EW])\b/g, (_, a, n, b) => `${{ N: 'north', S: 'south' }[a]} ${n} degrees ${{ E: 'east', W: 'west' }[b]}`);
+  s = s.replace(/\b([NS])(\d+(?:\.\d+)?)°([EW])\b/g, (_, a, n, b) => `${{ N: 'north', S: 'south' }[a]} ${n} degrees ${{ E: 'east', W: 'west' }[b]}`);
   s = s.replace(/\be\.g\.,?/g, 'for example').replace(/\bi\.e\.,?/g, 'that is').replace(/\btwo hundredths grids\b/g, 'two grids of one hundred squares');
   if (CHEM.has(course)) s = chemistryFirst(s);
   if (VECTORS.has(course)) s = calculus(s);

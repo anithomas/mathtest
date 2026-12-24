@@ -22,3 +22,8 @@ costs nothing to run. The voice is Kokoro's `am_michael`, the same tutor as in t
 
 If a line sounds wrong, fix the rule in `speak.mjs`, not the lesson, and read the `--text` output of the other courses too:
 the rules are shared.
+
+A word the voice says badly goes in the `SOUND` table there, with its sound in the International Phonetic Alphabet. In
+`--text` output such a word looks like `amine⟨ɐmˈiːn⟩`, and the letter A as a variable is spelled `eigh`, because the
+voice reads a bare "a" as in "a dog". For a new subject, check its technical words before recording: names, formulas and
+abbreviations are where the voice goes wrong.

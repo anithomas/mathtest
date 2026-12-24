@@ -169,7 +169,7 @@ export const FILMS = {
     [.1, 'Here are four ethene molecules. Each one has a double bond.', 'Here are 4 ethene molecules. Each one has a double bond.'],
     [1.6, 'One bond of each pair opens, and the molecules link into a chain.'],
     [7.2, 'Nothing is lost. This is addition polymerization.'],
-    [8.05, 'Now take two different monomers: a diacid, and a diamine.', 'Now take 2 different monomers: a diacid, and a diamine.'],
+    [8.05, 'Now take two different monomers: a diacid, and a diamine⟨dˈaɪɐmˌiːn⟩.', 'Now take 2 different monomers: a diacid, and a diamine.'],
     [11.6, 'Each time two of them join, a water molecule is released.'],
     [14.4, 'This is condensation polymerization. Look for the small molecule that leaves. It tells the two types apart.'] ] },
 };
