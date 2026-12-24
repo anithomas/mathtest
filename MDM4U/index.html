@@ -1448,7 +1448,7 @@ async function startFirebase(){
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = authMod.getAuth(app);
   const db = fsMod.getFirestore(app);
-  const enrollmentMod = PUBLIC_ENROLLMENT_ENABLED ? await import("/enrollment.js") : null;
+  const enrollmentMod = PUBLIC_ENROLLMENT_ENABLED ? await import("/enrollment.js?v=2") : null;
   cloud = { db, fns: { doc: fsMod.doc, getDoc: fsMod.getDoc, setDoc: fsMod.setDoc, collection: fsMod.collection, getDocs: fsMod.getDocs, deleteDoc: fsMod.deleteDoc, runTransaction: fsMod.runTransaction, serverTimestamp: fsMod.serverTimestamp } };
 
   const enterAuthorized = async () => {
@@ -2662,7 +2662,7 @@ async function renderAdmin(){
   views.innerHTML = `<div class="viewhead"><h2>Admin</h2><p>Loading users…</p></div>`;
   const COURSE_INFO = [["MPT", "MPT prep"], ["MHF4U", "Grade 12 · MHF4U"], ["MCV4U", "Grade 12 · MCV4U"], ["SCH4U", "Grade 12 · SCH4U Chemistry"], ["LMCA", "Lakehead Math Competency"], ["MCR3U", "Grade 11 · MCR3U"], ["MDM4U", "Grade 12 · MDM4U Data Management"]];
   const courseGrade = course => ["MHF4U", "MCV4U", "SCH4U", "MDM4U"].includes(course) ? 12 : course === "MCR3U" ? 11 : null;
-  const { assignedCourses, coursePicker, pickedCourses } = await import("/enrollment.js");
+  const { assignedCourses, coursePicker, pickedCourses } = await import("/enrollment.js?v=2");
   let rows = [];
   try {
     const snap = await cloud.fns.getDocs(cloud.fns.collection(cloud.db, "allowedUsers"));
