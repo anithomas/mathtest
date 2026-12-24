@@ -327,6 +327,10 @@ for (const f of ['scripts/test-challenge-hints.mjs', 'scripts/list-challenge.mjs
   if (!n) d.fail('no course list found');
 });
 
+edit('narration/lessons.mjs', d => { // the courses the tutor can record
+  const m = d.s.match(/export const COURSES = \[[^\]]*'SCH4U'[^\]]*(?=\];)/);
+  if (m) d.s = d.s.replace(m[0], () => `${m[0]}, '${ID}'`); else d.fail('course list not found');
+});
 edit('scripts/wire-admin-analytics.py', d => {
   if (!/const COURSES = \[\[[^\n]*\]\];/.test(d.s)) return d.fail('course list not found');
   d.s = d.s.replace(/(const COURSES = \[\[[^\n]*\])\];/, (_, a) => `${a}, [${js(ID)}, ${js(spec.menuLabel)}, ${js(COLL)}]];`);

@@ -11,6 +11,7 @@
 //   Add --new to --blind or --review for only what is not confirmed yet.
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -150,10 +151,15 @@ function score(id) {
     (Array.isArray(l.mx) ? l.mx : l.mx ? [l.mx] : []).forEach(m => { if (!cards.has(m)) bad.push(`lesson ${l.id}: Mistake Clinic card ${m} does not exist`); });
     if (l.model && !models.includes(l.model)) bad.push(`lesson ${l.id}: model "${l.model}" is not in MODEL_LIST`);
     if (l.vid) {
-      for (const ext of ['mp4', 'jpg']) if (!has(id, 'media', `${l.vid.f}.${ext}`)) bad.push(`lesson ${l.id}: ${id}/media/${l.vid.f}.${ext} is missing`);
+      for (const ext of ['mp4', 'jpg', 'vtt']) if (!has(id, 'media', `${l.vid.f}.${ext}`)) bad.push(`lesson ${l.id}: ${id}/media/${l.vid.f}.${ext} is missing`);
       if (!l.vid.alt || !l.vid.desc) bad.push(`lesson ${l.id}: film needs a caption (alt) and a text description (desc)`);
+      if (!l.vid.snd) bad.push(`lesson ${l.id}: film has no voice (snd: 1), see "Films" in the standard`);
     }
   }
+  // the tutor's voice: the player is loaded, and every lesson and worked example has a recording that matches its text
+  if (!html.includes('<script src="/narrate.js"')) bad.push('the page does not load /narrate.js, the tutor\'s voice');
+  const voice = spawnSync(process.execPath, [at('narration', 'build.mjs'), '--check', id], { encoding: 'utf8' });
+  if (voice.status !== 0) bad.push(`tutor's voice: ${(voice.stderr.match(/^(?:Error: .*|\w+: .*)$/m) || ['narration/build.mjs --check failed'])[0].slice(0, 200)}`);
   const planned = new Set((d.PLAN8 || []).flatMap(w => w.lessons || []));
   planned.forEach(x => { if (!lessonIds.has(x)) bad.push(`study plan links to ${x}, which does not exist`); });
   const unplanned = L.filter(l => !planned.has(l.id)).map(l => l.id);
