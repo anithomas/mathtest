@@ -1,5 +1,44 @@
 # Weekly content log
 
+## 2026-12-28 (weekly content refresh, +28 questions)
+Each unit gets one indirect Challenge question and one standard Thinking question. Every numeric and multiple-choice answer was recomputed in a separate Python script from the wording alone.
+
+**MHF4U** (`w261228h01`–`h10`)
+- h01 (u1): P(1) + P(2) from quotient and remainder
+- h02 (u1): other zeros after non-monic factor
+- h03 (u2): maximum of reciprocal of quadratic
+- h04 (u2): average cost below $8, smallest quantity
+- h05 (u3): intersections of tan x and 2 sin x
+- h06 (u3): sum of solutions of csc x = −2
+- h07 (u4): y-intercept after log graph x-intercept
+- h08 (u4): time to reach $6000, semi-annual compounding
+- h09 (u5): combined average rate over two intervals
+- h10 (u5): find a from secant slope of x cubed
+
+**MCR3U** (`w261228f01`–`f08`)
+- f01 (u1): largest rectangle under a line
+- f02 (u1): f(3) from vertex and stretch factor
+- f03 (u2): moon distance from period, rational exponent
+- f04 (u2): yearly percent loss from car value
+- f05 (u3): number of terms of 3+5+7+… summing to 168
+- f06 (u3): two geometric means between 4 and 108
+- f07 (u4): altitude of triangle from ASA data
+- f08 (u4): quadrant III angle from cosine −0.4
+
+**SCH4U** (`w261228c01`–`c10`)
+- c01 (u1): alkene giving a single HBr product
+- c02 (u1): ethene mass from ethanol, 80% yield
+- c03 (u2): BF3 versus ClF3 shape and polarity
+- c04 (u2): p electrons in ground-state chlorine
+- c05 (u3): first-order concentration after 150 s
+- c06 (u3): energy to vaporize water by Hess
+- c07 (u4): pH after mixing Ba(OH)2 with HCl
+- c08 (u4): pH of NaCN from Ka of HCN
+- c09 (u5): anode metal from E° cell value
+- c10 (u5): average oxidation number of carbon in ethanol
+
+Bank sizes now: MHF4U 347 (105 Challenge), MCR3U 274 (84 Challenge), SCH4U 396 (109 Challenge).
+
 ## 2026-12-23 (narrated 3D films with sound)
 New film kit in `films/studio/` (HyperFrames, three.js, Kokoro voice): real objects, a spoken explanation, sound effects and captions. No paid services.
 - **MPT**: `cone` (volume, s-3), `marbles` (two events without putting back, d-4). **LMCA**: `pizza` (1/3 or 1/4, n-1; replaces the silent `fractions` film in the lesson), `cylinder` (across is not the radius, m-6).
