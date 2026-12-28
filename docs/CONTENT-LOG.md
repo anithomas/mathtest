@@ -1,5 +1,24 @@
 # Weekly content log
 
+## 2026-12-28 (MPT and LMCA weekly questions, +10)
+Every computed answer was solved again from the wording in a separate Python script with exact fractions. The pedagogy question was reviewed by hand. None dropped.
+
+**MPT** (`w261228m01`–`m05`)
+- m01 (Algebra): where a line crosses the x-axis
+- m02 (Data & Probability): Venn diagram, students who do neither
+- m03 (Spatial Sense): interior angle of a regular octagon
+- m04 (Financial Literacy): credit card balance after interest and payment
+- m05 (Pedagogy): misconception about what the equal sign means
+
+**LMCA** (`w261228l01`–`l05`)
+- l01 (Number Sense): identical packs using greatest common factor
+- l02 (Measurement): square with same perimeter as rectangle
+- l03 (Patterning & Algebra): gift card inequality, whole packs only
+- l04 (Data Management): circle graph percents to student count
+- l05 (Commercial & Financial): percent saved, buy 3 get 1
+
+Totals now: MPT 287 (263 bank), LMCA 200 (153 bank).
+
 ## 2026-12-28 (weekly content refresh, +28 questions)
 Each unit gets one indirect Challenge question and one standard Thinking question. Every numeric and multiple-choice answer was recomputed in a separate Python script from the wording alone.
 

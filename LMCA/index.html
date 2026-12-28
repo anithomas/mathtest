@@ -369,7 +369,7 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
     <h1>MathTest Trail</h1>
     <p>Practice up to Grade 7, the level Lakehead sets for its Primary/Junior Mathematics Competency Assessment (EDUC 0450) — the real exam is 15 open-response questions in 2 hours, no calculator. Quizzes, practice sets, and progress tracking — one gentle step at a time.</p>
     <p class="note" style="margin:-16px 0 20px;font-size:.78rem">Independent study aid · not affiliated with or endorsed by Lakehead University · practice here mixes quick multiple-choice checks with written questions you mark yourself.</p>
-    <div class="signin-proof" aria-label="Course contents"><span><b>27</b> lessons</span><span><b>195</b> questions</span><span><b>11</b> worked examples</span></div>
+    <div class="signin-proof" aria-label="Course contents"><span><b>27</b> lessons</span><span><b>200</b> questions</span><span><b>11</b> worked examples</span></div>
     <button id="btn-google" class="gbtn">
       <img alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
       Continue with Google
@@ -1383,6 +1383,15 @@ BANK.push(
  {id:"w261223s09",sec:"content",strand:"Patterning & Algebra",grade:"7",q:"A graph shows a pattern as points: (1, 7), (2, 10), (3, 13). The first number is the term number and the points keep to a straight line. What is the value of term 20?",opts:["60", "64", "67", "140"],ans:1,exp:"The value goes up 3 for each term, and 3 × 1 + 4 = 7, so the rule is 3n + 4. Term 20: 3 × 20 + 4 = 64.",h:"How much does the value rise for each step to the right?",dx:{0:"This is 3 × 20. The rule also adds 4.",2:"This is 7 + 3 × 20. There are only 19 steps from term 1 to term 20.",3:"This multiplies the first value by 20, but the pattern adds 3 each time."}}
 );
 
+// Weekly additions 2026-12-28
+BANK.push(
+ {id:"w261228l01",sec:"content",strand:"Number Sense & Numeration",grade:"6",q:"A teacher has 60 pencils and 36 erasers. She makes identical packs and uses everything. What is the greatest number of packs she can make?",opts:["6", "12", "24", "180"],ans:1,h:"The number of packs must divide evenly into both amounts.",exp:"The number of packs must be a factor of both 60 and 36. The greatest common factor is 12. Each of the 12 packs has 60 ÷ 12 = 5 pencils and 36 ÷ 12 = 3 erasers.",dx:{0:"6 packs would work, but 6 is not the greatest common factor.",2:"This subtracts 60 − 36 = 24. But 60 pencils can't be shared equally among 24 packs.",3:"180 is the lowest common multiple. The number of packs must be a factor of both amounts."}},
+ {id:"w261228l02",sec:"content",strand:"Measurement",grade:"6",q:"A rectangle is 9 cm long and 5 cm wide. A square has the same perimeter as the rectangle. What is the area of the square?",opts:["28 cm²", "45 cm²", "49 cm²", "196 cm²"],ans:2,h:"Use the perimeter to find one side of the square first.",exp:"The perimeter of the rectangle is 2 × (9 + 5) = 28 cm. Each side of the square is 28 ÷ 4 = 7 cm. The area of the square is 7 × 7 = 49 cm².",dx:{0:"28 is the perimeter in centimetres, not the area.",1:"45 cm² is the area of the rectangle. Shapes with the same perimeter can have different areas.",3:"This uses 28 ÷ 2 = 14 cm as the side. A square has 4 equal sides, so divide by 4."}},
+ {id:"w261228l03",sec:"content",strand:"Patterning & Algebra",grade:"7",q:"Zoe has a $50 gift card. She buys a hat for $15 and spends the rest on sticker packs that cost $4 each. What is the greatest number of packs she can buy? (Prices include tax.)",opts:["8", "9", "12", "16"],ans:0,h:"Write an inequality: the hat plus n packs can cost at most $50.",exp:"15 + 4n ≤ 50, so 4n ≤ 35 and n ≤ 8.75. She can only buy whole packs, so the greatest number is 8. Check: 15 + 4 × 8 = $47.",dx:{1:"This rounds 8.75 up. But 15 + 4 × 9 = $51, which is more than $50.",2:"This leaves out the hat: 50 ÷ 4 = 12.5.",3:"This adds the $15 to the $50 instead of subtracting it: 65 ÷ 4 = 16.25."}},
+ {id:"w261228l04",sec:"content",strand:"Data Management & Probability",grade:"7",q:"A circle graph shows how 80 students get to school. 45% take the bus, one quarter walk, and the rest come by car. How many students come by car?",opts:["56", "44", "30", "24"],ans:3,h:"The whole circle is 100%, so find the percent that is left for cars.",exp:"One quarter is 25%, so 100% − 45% − 25% = 30% come by car. 10% of 80 is 8, so 30% of 80 is 3 × 8 = 24 students.",dx:{0:"56 is the number who take the bus or walk: 36 + 20.",1:"This subtracts only the bus riders: 80 − 36 = 44. Subtract the walkers as well.",2:"30 is the percent who come by car. Find 30% of 80 students."}},
+ {id:"w261228l05",sec:"content",strand:"Commercial & Financial Math",grade:"7",q:"Socks cost $6 a pair. A store offers “buy 3 pairs, get the 4th pair free”. If you take 4 pairs, what percent do you save on the regular price of the 4 pairs?",opts:["18%", "25%", "33 1/3%", "75%"],ans:1,h:"Compare the money saved with the regular price of all 4 pairs.",exp:"The regular price of 4 pairs is 4 × $6 = $24. You save $6. 6/24 = 1/4 = 25%.",dx:{0:"$18 is the amount you pay in dollars, not a percent saved.",2:"This compares the free pair with the 3 pairs you pay for: 6/18 = 1/3. Compare it with all 4 pairs.",3:"75% is the part you still pay: 18/24. The question asks for the part you save."}}
+);
+
 </script>
 
 <!-- APP LOGIC -->
@@ -1691,7 +1700,7 @@ function go(view, opt){
 }
 
 /* ================= difficulty ================= */
-const TOUGH_IDS = new Set(["NS05","NS09","NS16","ME05","ME06","ME10","ME11","PA04","PA05","PA09","DM06","DM11","DM12","CF08","CF10","CF16","w261223l03","w261223l07","w261223l09","w261223l14","w261223l15","w261223l16","w261223l18","w261223l21","w261223l22"]);
+const TOUGH_IDS = new Set(["NS05","NS09","NS16","ME05","ME06","ME10","ME11","PA04","PA05","PA09","DM06","DM11","DM12","CF08","CF10","CF16","w261223l03","w261223l07","w261223l09","w261223l14","w261223l15","w261223l16","w261223l18","w261223l21","w261223l22","w261228l02","w261228l03","w261228l04"]);
 function qDiff(q){ return q.h2 ? 4 : TOUGH_IDS.has(q.id) ? 3 : (q.grade === "6" ? 1 : 2); }
 const DIFF_LABEL = {1:"🌱 easy", 2:"🌿 medium", 3:"🌋 tough", 4:"🔥 Challenge"};
 

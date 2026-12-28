@@ -4,7 +4,7 @@
 
 A private study platform with a course catalogue at **https://mathtest.logicmanse.ca**. A [LogicManse](https://logicmanse.ca) product.
 
-**MPT prep:** https://mathtest.logicmanse.ca/MPT/. 32 lessons (math strands and pedagogy), 12 worked examples, 282 practice
+**MPT prep:** https://mathtest.logicmanse.ca/MPT/. 32 lessons (math strands and pedagogy), 12 worked examples, 287 practice
 questions with hints, a Challenge level, guided problems, interactive models, concept maps, flashcards and an 8-week plan. MPT and
 LMCA share one study engine: see [docs/PREP-KIT.md](docs/PREP-KIT.md).
 
@@ -112,13 +112,13 @@ Do not commit Firebase tokens, service-account keys, or other credentials.
 
 ## Question bank
 
-282 original questions for MPT: a 258-question bank (Number 69 · Algebra 41 · Data & Probability 32 · Spatial Sense 42 ·
-Financial Literacy 26 · Pedagogy 48) that feeds quizzes and mocks, plus 24 Challenge questions, 4 per strand.
+287 original questions for MPT: a 263-question bank (Number 69 · Algebra 42 · Data & Probability 33 · Spatial Sense 43 ·
+Financial Literacy 27 · Pedagogy 49) that feeds quizzes and mocks, plus 24 Challenge questions, 4 per strand.
 
 Questions are written for this app — official EQAO practice questions stay on [mathproficiencytest.ca](https://mathproficiencytest.ca), where the Study Hub links to them.
 
-195 original questions for LMCA, covering Grade 6/7-level Ontario elementary math across Lakehead's
-five named strands: a 148-question bank, 20 Challenge questions and 27 written questions. Its Study Hub includes an interactive equal-parts fraction
+200 original questions for LMCA, covering Grade 6/7-level Ontario elementary math across Lakehead's
+five named strands: a 153-question bank, 20 Challenge questions and 27 written questions. Its Study Hub includes an interactive equal-parts fraction
 model and written-response strategies to support the real assessment format.
 
 The MHF4U and SCH4U banks contain 347 and 396 questions, respectively, balanced across their five in-app

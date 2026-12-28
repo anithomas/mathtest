@@ -367,7 +367,7 @@ nav.tabs button.active{color:#fff;background:#246b55;box-shadow:inset 3px 0 #d8b
     </svg>
     <h1>MathTest Trail</h1>
     <p>Your study companion for the Ontario Mathematics Proficiency Test. Quizzes, mock tests, and progress tracking — one gentle step at a time.</p>
-    <div class="signin-proof" aria-label="Course contents"><span><b>32</b> lessons</span><span><b>282</b> questions</span><span><b>12</b> worked examples</span></div>
+    <div class="signin-proof" aria-label="Course contents"><span><b>32</b> lessons</span><span><b>287</b> questions</span><span><b>12</b> worked examples</span></div>
     <button id="btn-google" class="gbtn">
       <img alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
       Continue with Google
@@ -1603,6 +1603,15 @@ BANK.push(
  {id:"w261223m30",sec:"pedagogy",strand:"Pedagogy",grade:"—",q:"A student claims, \"Multiplying always makes a number bigger.\" Which response best develops mathematical reasoning?",opts:["Say the claim is false and move on", "Agree, because it works for the whole numbers they have used", "Ask the class to test the claim with examples such as 8 × 1/2 and then revise it", "Give the class a times-table quiz"],ans:2,exp:"Testing a claim, finding a counterexample (8 × 1/2 = 4) and revising the claim is reasoning and proving in action.",dx:{0:"This corrects the statement but takes the reasoning away from students.",1:"Agreeing lets an overgeneralization grow into a lasting misconception.",3:"Fact recall does not address the claim."}}
 );
 
+// Weekly additions 2026-12-28
+BANK.push(
+ {id:"w261228m01",sec:"content",strand:"Algebra",grade:"7–9",q:"At which point does the line y = −3x + 12 cross the x-axis?",opts:["(4, 0)", "(0, 12)", "(−4, 0)", "(0, 4)"],ans:0,h:"Think about what the y-value must be at every point on the x-axis.",exp:"Every point on the x-axis has y = 0. So 0 = −3x + 12, which gives 3x = 12 and x = 4. The line crosses at (4, 0).",dx:{1:"This is where the line crosses the y-axis, because it uses x = 0.",2:"A sign was lost while solving. Check: −3 × (−4) + 12 = 24, not 0.",3:"The 4 is right, but the coordinates are reversed. The x-value comes first."}},
+ {id:"w261228m02",sec:"content",strand:"Data & Probability",grade:"7–9",q:"In a class of 30 students, 17 play a sport, 12 play an instrument, and 5 of these students do both. How many students do neither?",opts:["1", "11", "6", "24"],ans:2,h:"Sketch a Venn diagram and fill in the overlap first.",exp:"The 5 students who do both are counted in the 17 and in the 12. So 17 + 12 − 5 = 24 students do at least one activity. That leaves 30 − 24 = 6 who do neither.",dx:{0:"17 + 12 = 29 counts the 5 students who do both twice.",1:"This leaves out the students who do both: 12 do only a sport, 7 do only an instrument, and 30 − 19 = 11.",3:"24 is the number who do at least one activity. Subtract it from 30."}},
+ {id:"w261228m03",sec:"content",strand:"Spatial Sense",grade:"7–9",q:"What is the measure of each interior angle of a regular octagon (8 equal sides and 8 equal angles)?",opts:["45°", "135°", "157.5°", "180°"],ans:1,h:"Draw diagonals from one corner to split the shape into triangles.",exp:"Diagonals from one corner split an octagon into 8 − 2 = 6 triangles. The angles add to 6 × 180° = 1080°. Each angle is 1080° ÷ 8 = 135°.",dx:{0:"360° ÷ 8 = 45° is the exterior angle. The interior angle is 180° − 45°.",2:"This uses 7 triangles: 7 × 180° ÷ 8 = 157.5°. An octagon splits into 6 triangles from one corner.",3:"This uses 8 triangles. An angle of 180° would be a straight line, not a corner."}},
+ {id:"w261228m04",sec:"content",strand:"Financial Literacy",grade:"7–9",q:"Sam owes $800 on a credit card. At the end of the month, 1.5% interest on the $800 is added. Then Sam pays $100 and buys nothing new. How much does Sam still owe?",opts:["$700.00", "$710.50", "$712.00", "$820.00"],ans:2,h:"Follow the order of events: the interest is added before the payment.",exp:"Interest: 0.015 × $800 = $12, so the balance becomes $812. After the payment, Sam owes $812 − $100 = $712.",dx:{0:"This leaves out the interest: 800 − 100 = 700.",1:"This takes off the $100 first and charges interest on $700. The interest is on the full $800.",3:"This uses 15% instead of 1.5%. As a decimal, 1.5% is 0.015."}},
+ {id:"w261228m05",sec:"pedagogy",strand:"Pedagogy",grade:"—",q:"Several students write 12 in the blank for 8 + 4 = ___ + 5. Which next step best addresses the misconception?",opts:["Assign more questions such as 8 + 4 = ___ to build fluency", "Tell the students that the answer is 7 and move on", "Give a timed quiz on addition facts", "Model both sides on a balance scale and ask what makes them equal"],ans:3,h:"Decide what these students seem to think the equal sign means.",exp:"The students added 8 + 4 correctly but read the equal sign as “the answer comes next”. A balance model shows that it means both sides have the same value: 12 = 7 + 5, so the blank is 7.",dx:{0:"Questions in this form can strengthen the idea that the equal sign means “write the answer”.",1:"This gives the answer but does not reveal or change how students understand the equal sign.",2:"The students already added 8 + 4 correctly. Fact recall is not the issue."}}
+);
+
 </script>
 
 <!-- APP LOGIC -->
@@ -1929,7 +1938,7 @@ function go(view, opt){
 }
 
 /* ================= difficulty ================= */
-const TOUGH_IDS = new Set(["N07","N12","N26","N30","N36","N43","N45","N46","A12","A15","A16","A21","A26","A27","D11","D12","D13","D19","S08","S09","S16","S22","S23","S25","S26","S28","S29","F04","F09","F18","P25","P26","P35","P40","w261223m03","w261223m04","w261223m06","w261223m10","w261223m13","w261223m15","w261223m16","w261223m18","w261223m22"]);
+const TOUGH_IDS = new Set(["N07","N12","N26","N30","N36","N43","N45","N46","A12","A15","A16","A21","A26","A27","D11","D12","D13","D19","S08","S09","S16","S22","S23","S25","S26","S28","S29","F04","F09","F18","P25","P26","P35","P40","w261223m03","w261223m04","w261223m06","w261223m10","w261223m13","w261223m15","w261223m16","w261223m18","w261223m22","w261228m02","w261228m04"]);
 function qDiff(q){ return q.h2 ? 4 : TOUGH_IDS.has(q.id) ? 3 : (q.grade === "3–6" ? 1 : 2); }
 const DIFF_LABEL = {1:"🌱 easy", 2:"🌿 medium", 3:"🌋 tough", 4:"🔥 Challenge"};
 
@@ -1937,7 +1946,7 @@ const DIFF_LABEL = {1:"🌱 easy", 2:"🌿 medium", 3:"🌋 tough", 4:"🔥 Chal
 // Questions where reaching for the calculator is realistic on test day.
 // (On the real MPT the calculator is available on EVERY question — these badges
 // are practice guidance: build number sense on the rest.)
-const CALC_IDS = new Set(["N13","N22","N23","N30","N33","N43","N48","N49","S05","S06","S07","S08","S09","S16","S23","S25","S26","S28","S29","S30","F01","F02","F03","F04","F05","F06","F09","F10","F11","F14","F15","F18","D11","D20","D22","A25","w261223m02","w261223m04","w261223m12","w261223m13","w261223m20","w261223m21","w261223m22","w261223m24"]);
+const CALC_IDS = new Set(["N13","N22","N23","N30","N33","N43","N48","N49","S05","S06","S07","S08","S09","S16","S23","S25","S26","S28","S29","S30","F01","F02","F03","F04","F05","F06","F09","F10","F11","F14","F15","F18","D11","D20","D22","A25","w261223m02","w261223m04","w261223m12","w261223m13","w261223m20","w261223m21","w261223m22","w261223m24","w261228m03","w261228m04"]);
 function initTools(){
   const panel = $("#calc"), disp = $("#calc-disp");
   let expr = "", justEval = false;
@@ -2962,7 +2971,7 @@ function renderAbout(){
   <div class="card cheat-card">
     <h3>⛰ The app</h3>
     <p style="font-size:.93rem">MathTest Trail is a private study companion for Ontario's <b>Mathematics Proficiency Test (MPT)</b> — the certification test administered by EQAO for the Ontario College of Teachers. It mirrors the real test faithfully: the same two-component format (50 math content + 21 pedagogy scored questions, 70% needed on each), the same on-screen calculator and Formula Sheet, and questions aligned to the official MPT Framework.</p>
-    <p style="font-size:.93rem;margin-top:8px">But it walks its own path: a 258-question original bank that never repeats until exhausted, difficulty modes from 🌱 easy to 🌋 tough, an honest readiness report, and a trail of XP, levels, and badges — because steady, kind practice is what actually gets people over the line.</p>
+    <p style="font-size:.93rem;margin-top:8px">But it walks its own path: a 263-question original bank that never repeats until exhausted, difficulty modes from 🌱 easy to 🌋 tough, an honest readiness report, and a trail of XP, levels, and badges — because steady, kind practice is what actually gets people over the line.</p>
   </div>
   <div class="card cheat-card">
     <h3>🧭 The philosophy</h3>
